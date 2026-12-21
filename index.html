@@ -1738,6 +1738,165 @@
       border-radius: 999px; transition: width 0.35s ease;
     }
 
+
+    /* === IN-GAME TOP-LEFT DIFFICULTY SELECTOR === */
+    .play-left-meta {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .play-tier-select {
+      appearance: none; -webkit-appearance: none;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 3px solid #38bdf8; color: #0369a1;
+      font-weight: 900; font-size: 13px; font-family: inherit;
+      padding: 6px 28px 6px 12px; border-radius: 999px;
+      cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 3px 0 rgba(2,132,199,0.25);
+      background-image: linear-gradient(45deg, transparent 50%, #0369a1 50%),
+                        linear-gradient(135deg, #0369a1 50%, transparent 50%),
+                        linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%, 0 0;
+      background-size: 5px 5px, 5px 5px, 100% 100%;
+      background-repeat: no-repeat;
+    }
+    .play-tier-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(56,189,248,0.35); }
+    body.theme-girl .play-tier-select {
+      border-color: #f472b6; color: #9d174d;
+      background-image: linear-gradient(45deg, transparent 50%, #9d174d 50%),
+                        linear-gradient(135deg, #9d174d 50%, transparent 50%),
+                        linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+      box-shadow: 0 3px 0 rgba(219,39,119,0.22);
+    }
+
+
+    /* === v2.0 MAX BOARDS, BIG SWATCHES, BIG ARABIC CARDS, STUDIO PIANO === */
+    .maze-grid {
+      max-width: 960px !important;
+      width: 100% !important;
+      gap: 3px !important;
+      padding: 6px !important;
+    }
+    .maze-cell { border-radius: 7px !important; font-size: clamp(14px, 2.4vw, 28px) !important; }
+    .cod-grid {
+      max-width: 940px !important;
+      width: 100% !important;
+      gap: 5px !important;
+      padding: 8px !important;
+    }
+    .cod-cell {
+      font-size: clamp(20px, 3.2vw, 38px) !important;
+      min-height: 44px;
+    }
+    .en-color-dot {
+      width: 86px !important;
+      height: 86px !important;
+      border-width: 5px !important;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.22), inset 0 -6px 10px rgba(0,0,0,0.14) !important;
+    }
+    @media (max-width: 480px) {
+      .en-color-dot { width: 68px !important; height: 68px !important; }
+    }
+    .ar-letter {
+      font-size: 58px !important;
+      font-size: clamp(44px, 9.5vw, 72px) !important;
+      line-height: 1 !important;
+      font-weight: 900 !important;
+    }
+    /* Studio 2-octave piano */
+    .piano-studio-wrap {
+      width: 100%; max-width: 980px; margin: 0 auto;
+    }
+    .piano-ctrl-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; margin: 6px auto 10px;
+    }
+    .piano-inst-btn {
+      padding: 7px 12px; border-radius: 999px; border: 2px solid #cbd5e1;
+      background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 13px;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .piano-inst-btn.active {
+      background: #7c3aed; color: #fff; border-color: #5b21b6;
+      box-shadow: 0 3px 0 #4c1d95;
+    }
+    .piano-keyboard-scroll {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding: 10px 6px 14px; background: #1e293b; border-radius: 22px;
+      border: 4px solid #334155; box-shadow: 0 10px 24px rgba(15,23,42,0.28);
+    }
+    .piano-keys-stage {
+      position: relative; display: flex; min-width: 720px; width: 100%; height: 196px;
+      user-select: none;
+    }
+    .pw-key {
+      flex: 1 1 0; height: 100%; border-radius: 0 0 12px 12px;
+      border: 2px solid #0f172a; color: #fff; font-weight: 900; font-size: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding-bottom: 10px; cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.35); transition: transform .07s ease, filter .07s ease;
+      position: relative;
+    }
+    .pw-key.hit { transform: translateY(4px); filter: brightness(1.28); }
+    .pw-key.guide-now {
+      outline: 4px solid #facc15; outline-offset: -4px;
+      box-shadow: 0 0 22px #facc15, inset 0 0 18px rgba(255,255,255,0.5);
+    }
+    .pw-key small { font-size: 10px; opacity: 0.85; font-weight: 800; }
+    .pb-key {
+      position: absolute; top: 0; height: 58%; border-radius: 0 0 9px 9px;
+      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+      border: 2px solid #020617; color: #e2e8f0; font-size: 9px; font-weight: 800;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7px;
+      cursor: pointer; touch-action: manipulation; z-index: 4;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.45);
+    }
+    .pb-key.hit { transform: translateY(3px); background: #475569; }
+    .pb-key.guide-now { outline: 3px solid #facc15; box-shadow: 0 0 16px #facc15; }
+    .piano-upload-status {
+      font-size: 13px; font-weight: 800; color: #0369a1; background: #e0f2fe;
+      border: 2px solid #7dd3fc; padding: 6px 14px; border-radius: 999px;
+      display: inline-block; margin: 4px auto 8px;
+    }
+    .piano-upload-status.hidden { display: none; }
+    .piano-rec-dot { color: #ef4444; font-weight: 900; }
+
+
+    /* === ENHANCED BENİM SESİM PANEL === */
+    .vcustom-controls {
+      display: flex; flex-direction: column; gap: 8px;
+      background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .vcustom-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 800; color: #0f172a;
+    }
+    .vcustom-fx-row {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    }
+    .vfx-btn {
+      padding: 6px 11px; border-radius: 999px; border: 2px solid #cbd5e1;
+      background: #fff; color: #334155; font-size: 12px; font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .vfx-btn.active {
+      background: #0284c7; color: #fff; border-color: #0369a1;
+    }
+    .vcustom-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 8px;
+    }
+    .rec-badge-count {
+      display: inline-block; background: #dcfce7; color: #166534;
+      border: 2px solid #86efac; font-size: 12px; font-weight: 900;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .btn-clear-recs {
+      padding: 6px 12px; border-radius: 999px; border: 2px solid #fecaca;
+      background: #fef2f2; color: #b91c1c; font-size: 12px; font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .rec-list { max-height: 310px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
+
   </style>
 </head>
 <body>
@@ -1755,10 +1914,10 @@
       <button class="icon-btn" id="btn-map" aria-label="Harita" title="Harita">🗺️</button>
       <button class="icon-btn" id="btn-stickers" aria-label="Rozetler" title="Rozetler">🏅</button>
     </div>
-    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 645</span></div>
+    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 660</span></div>
     <div class="timer-wrap">
       <button type="button" class="math-timer-pill" id="math-timer-pill" title="Süreyi değiştirmek için dokun (Matematik sorusu sorulur)">⏱️ 45:00</button>
-      <span class="timer-hint">Dokun → Süreyi değiştir</span>
+      <span class="timer-hint">Süreyi Değiştir</span>
     </div>
     <div class="right-controls">
       <div class="streak-pill">🔥 <span id="streak-count">0</span></div>
@@ -1804,7 +1963,7 @@
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
         </div>
-        <p class="subtitle">43 Farklı Oyun • 5 Zorluk Seviyesi • 645 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
+        <p class="subtitle">44 Farklı Oyun • 5 Zorluk Seviyesi • 660 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
 
         <div class="home-btns">
           <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
@@ -1816,14 +1975,7 @@
     <!-- Map (16 Games x 5 Levels = 80 Stages / 240 Stars!) -->
     <section class="screen" id="screen-map">
       <div class="panel">
-        <h2 class="stage-title">Macera Haritası (43 Oyun)</h2>
-        <div class="tier-tabs" role="tablist" aria-label="Zorluk seviyesi">
-          <button class="tier-btn active" data-tier="0">🌱 1. Çok Kolay</button>
-          <button class="tier-btn" data-tier="1">⭐ 2. Kolay</button>
-          <button class="tier-btn" data-tier="2">⭐⭐ 3. Orta</button>
-          <button class="tier-btn" data-tier="3">🔥 4. Zor</button>
-          <button class="tier-btn" data-tier="4">👑 5. Usta</button>
-        </div>
+        <h2 class="stage-title">Macera Haritası (44 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-grid" id="map-grid"></div>
       </div>
@@ -1833,7 +1985,16 @@
     <section class="screen" id="screen-play">
       <div class="panel">
         <div class="play-head-bar">
-          <span class="round-badge" id="play-badge">Tur 1 / 5</span>
+          <div class="play-left-meta">
+            <select class="play-tier-select" id="play-tier-select" aria-label="Zorluk seviyesi" title="Zorluk seviyesini değiştir">
+              <option value="0">🌱 1. Çok Kolay</option>
+              <option value="1">⭐ 2. Kolay</option>
+              <option value="2">⭐⭐ 3. Orta</option>
+              <option value="3">🔥 4. Zor</option>
+              <option value="4">👑 5. Usta</option>
+            </select>
+            <span class="round-badge" id="play-badge">Tur 1 / 5</span>
+          </div>
           <button type="button" class="freeplay-btn" id="btn-freeplay" aria-pressed="false" title="Açıkken süre durur ve oyun bitmeden kesintisiz devam eder">∞ Süresiz Mod</button>
         </div>
         <h2 class="stage-title" id="play-title">Oyun</h2>
@@ -1892,7 +2053,22 @@
         <button class="big-btn small orange" type="button" id="btn-test-voice">Sesi Dene 🔊</button>
       </div>
       <div id="voice-custom-panel" style="display:none;">
+        <div class="vcustom-controls">
+          <div class="vcustom-row">
+            <label for="vcustom-vol">🔊 Ses Seviyesi: <span id="vcustom-vol-val">100%</span></label>
+            <input type="range" id="vcustom-vol" min="0.2" max="1" step="0.05" value="1" />
+          </div>
+          <div class="vcustom-fx-row" role="group" aria-label="Ses efekti">
+            <button type="button" class="vfx-btn active" data-fx="1">🙂 Normal</button>
+            <button type="button" class="vfx-btn" data-fx="1.26">🐿️ Çocuksu</button>
+            <button type="button" class="vfx-btn" data-fx="0.82">👨 Kalın</button>
+          </div>
+        </div>
         <div class="rec-list" id="rec-list"></div>
+        <div class="vcustom-footer">
+          <span class="rec-badge-count" id="rec-count-badge">0 / 12 kayıtlı</span>
+          <button type="button" class="btn-clear-recs" id="btn-clear-all-recs">🗑️ Tüm Kayıtları Temizle</button>
+        </div>
         <div class="rec-note" id="rec-status">Mikrofonla (🎙️) kaydedebilir veya ses dosyası (📁) yükleyebilirsin.</div>
         <input type="file" id="rec-file-input" accept="audio/*" style="display:none;" />
       </div>
@@ -2064,36 +2240,37 @@
         { id:"maze",    name:"11. Dev Labirent",   sub:"Elmas, anahtar, portal",   icon:"IMG", cls:"tile-yellow", sticker:"🗝️", sName:"Yol Kaptanı" },
         { id:"color",   name:"12. Renk & Şekil",   sub:"İstenen rengi ve şekli bul", icon:"🎨", cls:"tile-teal", sticker:"🌈", sName:"Renk Ustası" },
         { id:"opp",     name:"13. Zıt Kavramlar",  sub:"Tersini hemen bul!",       icon:"↔️", cls:"tile-red",    sticker:"💡", sName:"Söz Bilgini" },
-        { id:"time",    name:"14. Saat ve Zaman",  sub:"Sabah, öğle, akşam, gece", icon:"🕰️", cls:"tile-indigo", sticker:"⏰", sName:"Zaman Pilotu" },
-        { id:"simon",   name:"15. Renkli Hafıza",   sub:"Yanan sırayı tekrarla!",    icon:"🎵", cls:"tile-pink",   sticker:"🎶", sName:"Ritim Ustası" },
-        { id:"habitat", name:"16. Nerede Yaşar?",    sub:"Deniz, orman, çiftlik",     icon:"🐾", cls:"tile-sky",    sticker:"🦁", sName:"Doğa Kaşifi" },
-        { id:"mirror",  name:"17. İkiz Tablo",       sub:"Aynı 2x2/3x3 deseni bul",   icon:"🔁", cls:"tile-purple", sticker:"🔮", sName:"Ayna Göz" },
-        { id:"catodd",  name:"18. Ait Olmayan",      sub:"Farklı kategoriyi yakala",  icon:"🧺", cls:"tile-yellow", sticker:"🧿", sName:"Kategori Şefi" },
-        { id:"numord",  name:"19. Sayı Sıralama",    sub:"1'den 10'a sırayla dokun",  icon:"📊", cls:"tile-teal",   sticker:"📈", sName:"Sıra Ustası" },
-        { id:"evenodd", name:"20. Çift mi Tek mi?",  sub:"İkili eşleştirip karar ver", icon:"🧦", cls:"tile-red",   sticker:"⚖️", sName:"Denge Ustası" },
-        { id:"matrix",  name:"21. Zeka Matrisi",     sub:"2x2 mantık bulmacası",      icon:"🌟", cls:"tile-indigo", sticker:"💡", sName:"Dahi Çocuk" },
-        { id:"flash",   name:"22. Anlık Hafıza",     sub:"Bak, sakla, hangisi vardı?", icon:"👀", cls:"tile-pink",  sticker:"👁️", sName:"Süper Göz" },
-        { id:"traffic", name:"23. Trafik ve Kural",  sub:"Güvenli yolu seç!",         icon:"🚦", cls:"tile-sky",    sticker:"🚓", sName:"Trafik Polisi" },
-        { id:"hotcold", name:"24. Sıcak mı Soğuk?",  sub:"Sıcağı ve soğuğu ayır",     icon:"🌡️", cls:"tile-purple", sticker:"❄️", sName:"Hava Uzmanı" },
-        { id:"emotion", name:"25. Duygu Oyunu",      sub:"Yüz ifadesini tanı",        icon:"😊", cls:"tile-yellow", sticker:"💖", sName:"Kalp Dostu" },
-        { id:"arena",   name:"26. Büyük Şampiyon",   sub:"Tüm oyunlardan karma final", icon:"🏆", cls:"tile-red",   sticker:"🏆", sName:"Süper Şampiyon" },
-        { id:"moto",    name:"27. Motosiklet Yarışı", sub:"Yıldız topla, engelden kaç!", icon:"🏍️", cls:"tile-orange", sticker:"🏍️", sName:"Motor Kralı" },
-        { id:"blocks",  name:"28. Blok Dünyası",      sub:"Kaz, kır ve kendi şehrini kur", icon:"🧱", cls:"tile-teal",   sticker:"⛏️", sName:"Blok Ustası" },
-        { id:"draw",    name:"29. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam" },
-        { id:"puzzle",  name:"30. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası" },
-        { id:"en_num",  name:"31. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3" },
-        { id:"en_col",  name:"32. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master" },
-        { id:"en_obj",    name:"33. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero" },
-        { id:"tetris",    name:"34. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🧱", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası" },
-        { id:"sudoku",    name:"35. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
-        { id:"coding",    name:"36. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
-        { id:"snake",     name:"37. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
-        { id:"write_num", name:"38. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
-        { id:"piano",     name:"39. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
-        { id:"rhythm",    name:"40. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
-        { id:"ear",       name:"41. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
-        { id:"elifba_mem",name:"42. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
-        { id:"mario",     name:"43. Süpper Maryo",      sub:"FİNAL • %25 yıldızla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"syn",     name:"14. Eş Anlamlı Kavramlar", sub:"Aynı anlama gelen sözcük!", icon:"🟰", cls:"tile-sky", sticker:"📖", sName:"Kelime Ustası" },
+        { id:"time",    name:"15. Saat ve Zaman",  sub:"Sabah, öğle, akşam, gece", icon:"🕰️", cls:"tile-indigo", sticker:"⏰", sName:"Zaman Pilotu" },
+        { id:"simon",   name:"16. Renkli Hafıza",   sub:"Yanan sırayı tekrarla!",    icon:"🎵", cls:"tile-pink",   sticker:"🎶", sName:"Ritim Ustası" },
+        { id:"habitat", name:"17. Nerede Yaşar?",    sub:"Deniz, orman, çiftlik",     icon:"🐾", cls:"tile-sky",    sticker:"🦁", sName:"Doğa Kaşifi" },
+        { id:"mirror",  name:"18. İkiz Tablo",       sub:"Aynı 2x2/3x3 deseni bul",   icon:"🔁", cls:"tile-purple", sticker:"🔮", sName:"Ayna Göz" },
+        { id:"catodd",  name:"19. Ait Olmayan",      sub:"Farklı kategoriyi yakala",  icon:"🧺", cls:"tile-yellow", sticker:"🧿", sName:"Kategori Şefi" },
+        { id:"numord",  name:"20. Sayı Sıralama",    sub:"1'den 10'a sırayla dokun",  icon:"📊", cls:"tile-teal",   sticker:"📈", sName:"Sıra Ustası" },
+        { id:"evenodd", name:"21. Çift mi Tek mi?",  sub:"İkili eşleştirip karar ver", icon:"🧦", cls:"tile-red",   sticker:"⚖️", sName:"Denge Ustası" },
+        { id:"matrix",  name:"22. Zeka Matrisi",     sub:"2x2 mantık bulmacası",      icon:"🌟", cls:"tile-indigo", sticker:"💡", sName:"Dahi Çocuk" },
+        { id:"flash",   name:"23. Anlık Hafıza",     sub:"Bak, sakla, hangisi vardı?", icon:"👀", cls:"tile-pink",  sticker:"👁️", sName:"Süper Göz" },
+        { id:"traffic", name:"24. Trafik ve Kural",  sub:"Güvenli yolu seç!",         icon:"🚦", cls:"tile-sky",    sticker:"🚓", sName:"Trafik Polisi" },
+        { id:"hotcold", name:"25. Sıcak mı Soğuk?",  sub:"Sıcağı ve soğuğu ayır",     icon:"🌡️", cls:"tile-purple", sticker:"❄️", sName:"Hava Uzmanı" },
+        { id:"emotion", name:"26. Duygu Oyunu",      sub:"Yüz ifadesini tanı",        icon:"😊", cls:"tile-yellow", sticker:"💖", sName:"Kalp Dostu" },
+        { id:"arena",   name:"27. Büyük Şampiyon",   sub:"Tüm oyunlardan karma final", icon:"🏆", cls:"tile-red",   sticker:"🏆", sName:"Süper Şampiyon" },
+        { id:"moto",    name:"28. Motosiklet Yarışı", sub:"Yıldız topla, engelden kaç!", icon:"🏍️", cls:"tile-orange", sticker:"🏍️", sName:"Motor Kralı" },
+        { id:"blocks",  name:"29. Blok Dünyası",      sub:"Kaz, kır ve kendi şehrini kur", icon:"🧱", cls:"tile-teal",   sticker:"⛏️", sName:"Blok Ustası" },
+        { id:"draw",    name:"30. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam" },
+        { id:"puzzle",  name:"31. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası" },
+        { id:"en_num",  name:"32. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3" },
+        { id:"en_col",  name:"33. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master" },
+        { id:"en_obj",    name:"34. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero" },
+        { id:"tetris",    name:"35. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🧱", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası" },
+        { id:"sudoku",    name:"36. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
+        { id:"coding",    name:"37. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
+        { id:"snake",     name:"38. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
+        { id:"write_num", name:"39. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
+        { id:"piano",     name:"40. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
+        { id:"rhythm",    name:"41. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
+        { id:"ear",       name:"42. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
+        { id:"elifba_mem",name:"43. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
+        { id:"mario",     name:"44. Süpper Maryo",      sub:"FİNAL • %25 yıldızla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2252,7 +2429,7 @@
       const starsMatrix = GAMES.map(() => [0,0,0,0,0]);
       const state = Object.assign({
         theme: "mixed", soundOn: true, tier: 0, streak: 0, stars: starsMatrix,
-        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, mathMinutes: 45, kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
+        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
       }, loadSaved(), {
         endless: false, freePlay: false, curGame: null, curTier: 0, round: 0, totalRounds: 5,
         mistakes: 0, locked: false, mazeGrid: [], mazePos: [0,0],
@@ -2262,7 +2439,10 @@
       function loadSaved() {
         try {
           const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (p && Array.isArray(p.stars) && p.stars.length === 43 && p.stars[0].length === 5) return p;
+          if (p && Array.isArray(p.stars) && p.stars[0] && p.stars[0].length === 5) {
+            if (p.stars.length === 44) return p;
+            if (p.stars.length === 43) { p.stars.splice(13, 0, [0,0,0,0,0]); return p; }
+          }
         } catch (_) {}
         return {};
       }
@@ -2271,7 +2451,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             theme: state.theme, soundOn: state.soundOn, tier: state.tier,
             stars: state.stars, voiceRate: state.voiceRate, voiceName: state.voiceName,
-            voiceGender: state.voiceGender, voiceMode: state.voiceMode, customClips: state.customClips,
+            voiceGender: state.voiceGender, voiceMode: state.voiceMode, customClips: state.customClips, customVol: state.customVol, customFx: state.customFx,
             mathMinutes: state.mathMinutes, kidTheme: state.kidTheme,
             kidName: state.kidName, kidPhoto: state.kidPhoto, silIdx: state.silIdx
           }));
@@ -2321,10 +2501,18 @@
       // --- Voice Engine ---
       let trVoices = [], selectedVoice = null, speakTimer = null, activeAudio = null;
       const CUSTOM_PROMPTS = [
-        { key:"welcome", label:"Hoş Geldin", sample:"Merhaba! Maceraya başlayalım." },
-        { key:"correct", label:"Doğru Cevap", sample:"Aferin! Süpersin!" },
-        { key:"retry",   label:"Tekrar Dene", sample:"Olsun, bir daha deneyelim." },
-        { key:"badge",   label:"Bölüm Bitti", sample:"Harikasın! Yeni yıldızlar kazandın." }
+        { key:"welcome",    label:"Hoş Geldin",        sample:"Merhaba! Maceraya başlayalım." },
+        { key:"correct",    label:"Doğru Cevap",       sample:"Aferin! Süpersin!" },
+        { key:"retry",      label:"Tekrar Dene",       sample:"Olsun, bir daha deneyelim." },
+        { key:"badge",      label:"Bölüm Bitti",       sample:"Harikasın! Yeni yıldızlar kazandın." },
+        { key:"streak",     label:"Seri Ödülü",        sample:"Vay canına! Üst üste doğru yaptın!" },
+        { key:"hint",       label:"İpucu / Destek",    sample:"Dikkatli bak, başarabilirsin!" },
+        { key:"start_game", label:"Oyun Başladı",      sample:"Hazırsan başlıyoruz, iyi eğlenceler!" },
+        { key:"mario_grow", label:"Büyüme Gücü",       sample:"Süper! Büyüdün!" },
+        { key:"mario_win",  label:"Kraliçe Kurtuldu",  sample:"Tebrikler! Kraliçeyi kurtardın!" },
+        { key:"music_ok",   label:"Müzik Başarısı",    sample:"Harika çaldın, kulaklarına sağlık!" },
+        { key:"timer_warn", label:"Süre Uyarısı",      sample:"Oyun süren azalıyor, son sorular!" },
+        { key:"bye",        label:"İyi Dinlenmeler",   sample:"Harika oynadın, biraz dinlenme zamanı!" }
       ];
       function classifyGender(v) {
         const n = ((v && v.name) || "").toLowerCase();
@@ -2566,7 +2754,7 @@
         const marioOpen = isMarioUnlocked();
         GAMES.forEach((g,idx) => {
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
-          const earned = state.stars[idx][t] || 0;
+          const earned = Math.max(0, ...state.stars[idx]);
           const isLocked = (g.id === "mario" && !marioOpen);
           const btn = document.createElement("button"); btn.type = "button";
           btn.className = `map-node ${g.cls}` + (earned === 3 && !isLocked ? " done" : "") + (isLocked ? " mario-locked" : "");
@@ -2645,7 +2833,8 @@
 
       function startGame(gameId, tier, endless) {
         if (gameId === "mario" && !isMarioUnlocked()) { openMarioLockModal(); return; }
-        state.curGame = gameId; state.curTier = tier; state.endless = Boolean(endless);
+        state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
+        const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
         state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "rps" || gameId === "wheel" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
@@ -2969,11 +3158,51 @@
 
         // 12. 6-STAGE MAZE
         else if (g === "maze") {
-          const m = MAZES[Math.min(MAZES.length-1, t + (state.round % 2))];
-          state.mazeSize=m.size; state.mazeGrid=m.grid.map(r=>r.slice());
-          state.mazePos=[m.start[0],m.start[1]]; state.mazeHasKey=false; state.mazeGems=0;
-          state.mazeTotalGems=m.grid.flat().filter(v=>v===3).length;
-          setHeader(m.title, "Elmasları ve anahtarı toplayıp yıldıza ulaş!", badge);
+          // Procedural max-size guaranteed-solvable maze (8x8 .. 16x16)!
+          const szList = [9, 11, 13, 15, 17];
+          const sz = szList[Math.min(4, t)];
+          const grid = Array.from({ length: sz }, () => Array(sz).fill(1));
+          const inB = (r, c) => r > 0 && c > 0 && r < sz - 1 && c < sz - 1;
+          const carve = (r, c) => {
+            grid[r][c] = 0;
+            const dirs = shuffle([[0,2],[0,-2],[2,0],[-2,0]]);
+            dirs.forEach(([dr, dc]) => {
+              const nr = r + dr, nc = c + dc;
+              if (inB(nr, nc) && grid[nr][nc] === 1) {
+                grid[r + dr/2][c + dc/2] = 0;
+                carve(nr, nc);
+              }
+            });
+          };
+          carve(1, 1);
+          // Open a few extra loops so higher tiers feel lively and fun
+          const extraLoops = Math.floor(sz * 0.7);
+          for (let i = 0; i < extraLoops; i++) {
+            const rr = 1 + rand(sz - 2), cc = 1 + rand(sz - 2);
+            if (grid[rr][cc] === 1 && (grid[rr-1][cc]===0 && grid[rr+1][cc]===0 || grid[rr][cc-1]===0 && grid[rr][cc+1]===0)) {
+              grid[rr][cc] = 0;
+            }
+          }
+          const start = [1, 1];
+          const goal = [sz - 2, sz - 2];
+          grid[start[0]][start[1]] = 0;
+          grid[goal[0]][goal[1]] = 2; // star exit
+          // Place gems (3) & key (4) on reachable open cells
+          const openCells = [];
+          for (let r = 1; r < sz - 1; r++) for (let c = 1; c < sz - 1; c++) {
+            if (grid[r][c] === 0 && !(r === start[0] && c === start[1]) && !(r === goal[0] && c === goal[1])) {
+              openCells.push([r, c]);
+            }
+          }
+          const pickOpen = shuffle(openCells);
+          const gemCount = Math.min(pickOpen.length - 1, [3, 4, 5, 6, 8][t]);
+          for (let i = 0; i < gemCount; i++) grid[pickOpen[i][0]][pickOpen[i][1]] = 3;
+          if (pickOpen.length > gemCount) grid[pickOpen[gemCount][0]][pickOpen[gemCount][1]] = 4;
+
+          state.mazeSize = sz; state.mazeGrid = grid;
+          state.mazePos = [start[0], start[1]]; state.mazeHasKey = false; state.mazeGems = 0;
+          state.mazeTotalGems = gemCount;
+          setHeader(`Dev Labirent (${sz}×${sz})`, "Elmasları ve anahtarı toplayıp yıldıza ulaş!", badge);
           drawMaze();
         }
 
@@ -3014,6 +3243,61 @@
         }
 
         // 15. NEW: TIME & SEASONS
+
+        // 14. NEW: EŞ ANLAMLI KAVRAMLAR (SYNONYMS)
+        else if (g === "syn") {
+          const SYN_PAIRS = [
+            { w:"Büyük",    ans:"İri",       ico:"🐘" },
+            { w:"Küçük",    ans:"Minik",     ico:"🐜" },
+            { w:"Yaşlı",    ans:"İhtiyar",   ico:"👴" },
+            { w:"Mutlu",    ans:"Sevinçli",  ico:"😄" },
+            { w:"Üzgün",    ans:"Kederli",   ico:"😢" },
+            { w:"Hızlı",    ans:"Çabuk",     ico:"⚡" },
+            { w:"Güzel",    ans:"Hoş",       ico:"🌸" },
+            { w:"Ev",       ans:"Konut",     ico:"🏠" },
+            { w:"Okul",     ans:"Mektep",    ico:"🏫" },
+            { w:"Öğretmen", ans:"Muallim",   ico:"👩‍🏫" },
+            { w:"Doktor",   ans:"Hekim",     ico:"👨‍⚕️" },
+            { w:"Kırmızı",  ans:"Al",        ico:"🔴" },
+            { w:"Beyaz",    ans:"Ak",        ico:"⚪" },
+            { w:"Siyah",    ans:"Kara",      ico:"⚫" },
+            { w:"Rüya",     ans:"Düş",       ico:"💭" },
+            { w:"Yıl",      ans:"Sene",      ico:"📅" },
+            { w:"Hediye",   ans:"Armağan",   ico:"🎁" },
+            { w:"Misafir",  ans:"Konuk",     ico:"🤝" },
+            { w:"Doğa",     ans:"Tabiat",    ico:"🌳" },
+            { w:"Öykü",     ans:"Hikâye",    ico:"📖" },
+            { w:"Cevap",    ans:"Yanıt",     ico:"💬" },
+            { w:"Sözcük",   ans:"Kelime",    ico:"📝" },
+            { w:"Yurt",     ans:"Vatan",     ico:"🇹🇷" },
+            { w:"Barış",    ans:"Sulh",      ico:"🕊️" }
+          ];
+          const optCount = [3, 4, 4, 6, 6][t];
+          const target = pick(SYN_PAIRS);
+          const others = shuffle(SYN_PAIRS.filter(x => x.ans !== target.ans)).slice(0, optCount - 1);
+          const opts = smartShuffleOpts([target, ...others], target);
+          setHeader("Eş Anlamlı Kavramlar", `"${target.w}" sözcüğünün eş anlamlısı hangisi?`, badge);
+          if (state.round === 0) speak(`${target.w} kelimesinin eş anlamlısı hangisi${kidTag()}?`);
+
+          const vb = document.createElement("div"); vb.className = "visual-box";
+          vb.innerHTML = `<div style="font-size:48px;line-height:1;">${target.ico}</div><div class="big-text-prompt" style="margin-top:6px;">"${target.w}" = <span style="color:#0284c7">?</span></div>`;
+          const grid = document.createElement("div"); grid.className = optCount >= 6 ? "obj-grid-5" : "choices-2";
+          opts.forEach(item => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "toy-card";
+            b.style.flexDirection = "column"; b.style.gap = "4px"; b.style.fontSize = "19px"; b.style.padding = "12px 10px";
+            b.innerHTML = `<span style="font-size:32px;line-height:1;">${item.ico}</span><span>${item.ans}</span>`;
+            b.onclick = () => {
+              if (!state.locked) {
+                item.ans === target.ans
+                  ? markCorrect(b, `📖 Harika! ${target.w} = ${target.ans}!`)
+                  : markWrong(b);
+              }
+            };
+            grid.appendChild(b);
+          });
+          body.append(vb, grid);
+        }
+
         else if (g === "time") {
           const q = pick(TIME_QS);
           setHeader("Saat ve Zaman", q.q, badge);
@@ -3769,6 +4053,11 @@
               dctx.fillStyle = "#0f172a"; dctx.beginPath(); dctx.arc(cx + 122, cy - 178, 6, 0, Math.PI*2); dctx.fill();
               dctx.beginPath(); dctx.arc(cx + 178, cy - 178, 4, 0, Math.PI*2); dctx.fill();
             } else if (kind === "car") {
+              dctx.save();
+              dctx.translate(cx, cy + 12);
+              dctx.scale(1.32, 1.32);
+              dctx.translate(-cx, -cy);
+
               // Big hollow car outline
               dctx.beginPath();
               dctx.moveTo(cx - 280, cy + 80);
@@ -3790,6 +4079,8 @@
               });
               // Headlight
               dctx.beginPath(); dctx.ellipse(cx + 260, cy + 5, 18, 22, 0, 0, Math.PI*2); dctx.fill(); dctx.stroke();
+            
+              dctx.restore();
             } else if (kind === "house") {
               // Chimney
               dctx.beginPath(); dctx.rect(cx + 100, cy - 210, 56, 110); dctx.fill(); dctx.stroke();
@@ -3807,38 +4098,40 @@
                 dctx.beginPath(); dctx.moveTo(cx + dx, cy + 57); dctx.lineTo(cx + dx + 78, cy + 57); dctx.stroke();
               });
             } else if (kind === "star") {
-              // Big hollow 5-point star + clouds
-              const R = 195, r = 88;
+              // BIG Turkish-style Crescent Moon (left) + 5-Point Star (right) -> Ay Yıldız!
+              const mcx = cx - 95, mcy = cy + 6;
+              dctx.beginPath();
+              dctx.arc(mcx, mcy, 210, 0.22 * Math.PI, 1.78 * Math.PI);
+              dctx.arc(mcx + 56, mcy, 168, 1.70 * Math.PI, 0.30 * Math.PI, true);
+              dctx.closePath(); dctx.fill(); dctx.stroke();
+              const R = 148, r = 58, sx = cx + 178, sy = cy + 4;
               dctx.beginPath();
               for (let i = 0; i < 10; i++) {
-                const ang = -Math.PI / 2 + i * Math.PI / 5;
+                const ang = Math.PI + i * Math.PI / 5;
                 const rad = i % 2 === 0 ? R : r;
-                const px = cx - 90 + Math.cos(ang) * rad;
-                const py = cy + Math.sin(ang) * rad;
+                const px = sx + Math.cos(ang) * rad;
+                const py = sy + Math.sin(ang) * rad;
                 if (i === 0) dctx.moveTo(px, py); else dctx.lineTo(px, py);
               }
               dctx.closePath(); dctx.fill(); dctx.stroke();
-              // Crescent moon on right
-              dctx.beginPath();
-              dctx.arc(cx + 210, cy - 10, 125, 0.35 * Math.PI, 1.65 * Math.PI);
-              dctx.quadraticCurveTo(cx + 150, cy - 10, cx + 210 + Math.cos(0.35*Math.PI)*125, cy - 10 + Math.sin(0.35*Math.PI)*125);
-              dctx.closePath(); dctx.fill(); dctx.stroke();
             } else if (kind === "butterfly") {
-              // Symmetrical hollow butterfly
+              // Extra LARGE symmetrical hollow butterfly
+              dctx.save();
+              dctx.translate(cx, cy + 8);
+              dctx.scale(1.24, 1.24);
+              dctx.translate(-cx, -cy);
               dctx.beginPath(); dctx.ellipse(cx - 125, cy - 65, 130, 105, -0.35, 0, Math.PI*2); dctx.fill(); dctx.stroke();
               dctx.beginPath(); dctx.ellipse(cx + 125, cy - 65, 130, 105, 0.35, 0, Math.PI*2); dctx.fill(); dctx.stroke();
               dctx.beginPath(); dctx.ellipse(cx - 105, cy + 95, 95, 82, 0.35, 0, Math.PI*2); dctx.fill(); dctx.stroke();
               dctx.beginPath(); dctx.ellipse(cx + 105, cy + 95, 95, 82, -0.35, 0, Math.PI*2); dctx.fill(); dctx.stroke();
-              // Decorative wing circles
               [[-135,-75,38],[135,-75,38],[-110,98,28],[110,98,28]].forEach(([dx,dy,rad])=>{
                 dctx.beginPath(); dctx.arc(cx+dx, cy+dy, rad, 0, Math.PI*2); dctx.fill(); dctx.stroke();
               });
-              // Body & head
               dctx.beginPath(); dctx.ellipse(cx, cy + 15, 28, 125, 0, 0, Math.PI*2); dctx.fill(); dctx.stroke();
               dctx.beginPath(); dctx.arc(cx, cy - 125, 32, 0, Math.PI*2); dctx.fill(); dctx.stroke();
-              // Antennae
               dctx.beginPath(); dctx.moveTo(cx - 14, cy - 154); dctx.quadraticCurveTo(cx - 48, cy - 220, cx - 72, cy - 210); dctx.stroke();
               dctx.beginPath(); dctx.moveTo(cx + 14, cy - 154); dctx.quadraticCurveTo(cx + 48, cy - 220, cx + 72, cy - 210); dctx.stroke();
+              dctx.restore();
             }
             dctx.restore();
             tone(540, 0.06);
@@ -3848,7 +4141,7 @@
             { id:"dino",      lbl:"🦖 Dinozor" },
             { id:"car",       lbl:"🚗 Araba" },
             { id:"house",     lbl:"🏠 Ev" },
-            { id:"star",      lbl:"⭐ Yıldız & Ay" },
+            { id:"star",      lbl:"🌙 Ay Yıldız" },
             { id:"butterfly", lbl:"🦋 Kelebek" }
           ].forEach(tpl => {
             const cb = document.createElement("button");
@@ -4164,7 +4457,12 @@
             { id: "rocket", label: "🚀 Roket", title: "Uzay Roketi" }
           ];
           const puzHeroImg = new Image();
-          puzHeroImg.src = state.kidPhoto || HERO_IMG;
+          const getActiveSilDataURI = () => {
+            const list = state.kidTheme === "girl" ? GIRL_SILHOUETTES : BOY_SILHOUETTES;
+            const svgStr = list[Math.abs(state.silIdx || 0) % list.length];
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+          };
+          puzHeroImg.src = state.kidPhoto || getActiveSilDataURI();
           puzHeroImg.onload = () => {
             if (state.curGame === "puzzle" && curSceneIdx === 0 && typeof refreshHeroScene === "function") {
               refreshHeroScene();
@@ -4400,6 +4698,40 @@
             b.onclick = () => { sfx.tap(); curSceneIdx = i; initPuzzle(); };
             picRow.appendChild(b);
           });
+          // Upload image & Camera capture for custom puzzle!
+          const puzFileIn = document.createElement("input");
+          puzFileIn.type = "file"; puzFileIn.accept = "image/*"; puzFileIn.style.display = "none";
+          const puzCamIn = document.createElement("input");
+          puzCamIn.type = "file"; puzCamIn.accept = "image/*"; puzCamIn.capture = "environment"; puzCamIn.style.display = "none";
+          const loadCustomPuzzleFile = (inp) => {
+            const f = inp && inp.files && inp.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+              const im = new Image();
+              im.onload = () => {
+                puzHeroImg.src = String(r.result);
+                curSceneIdx = 0;
+                initPuzzle();
+                sfx.ok(); confetti(18);
+                fb("🧩 Kendi fotoğrafınla yapboz hazır!");
+                speak("Harika! Kendi fotoğrafınla yapboz hazır!");
+              };
+              im.src = String(r.result);
+            };
+            r.readAsDataURL(f);
+            inp.value = "";
+          };
+          puzFileIn.onchange = () => loadCustomPuzzleFile(puzFileIn);
+          puzCamIn.onchange = () => loadCustomPuzzleFile(puzCamIn);
+          const bPuzUp = document.createElement("button");
+          bPuzUp.type = "button"; bPuzUp.className = "puz-pic-btn";
+          bPuzUp.textContent = "📁 Resim Yükle";
+          bPuzUp.onclick = () => { sfx.tap(); puzFileIn.click(); };
+          const bPuzCam = document.createElement("button");
+          bPuzCam.type = "button"; bPuzCam.className = "puz-pic-btn";
+          bPuzCam.textContent = "📷 Kamera";
+          bPuzCam.onclick = () => { sfx.tap(); puzCamIn.click(); };
+          picRow.append(bPuzUp, bPuzCam, puzFileIn, puzCamIn);
 
           let peekTimer = null;
           const closePeek = () => {
@@ -4840,26 +5172,27 @@
         // 36. ROBOTIC CODING (ROBOTİK KODLAMA)
         else if (g === "coding") {
           const LEVELS = [
-            { sz:4, start:[3,0], goal:[1,2], rocks:[[2,0],[2,2]] },
-            { sz:4, start:[3,0], goal:[0,3], rocks:[[2,1],[1,1],[3,2]] },
-            { sz:5, start:[4,0], goal:[0,4], rocks:[[3,1],[2,1],[2,3],[1,3]] },
-            { sz:5, start:[4,0], goal:[0,2], rocks:[[3,0],[3,2],[1,1],[1,2],[1,3]] },
-            { sz:5, start:[4,4], goal:[0,0], rocks:[[3,4],[3,2],[2,2],[1,0],[1,2]] }
+            { rows:5, cols:6, start:[4,0], goal:[0,5], rocks:[[3,1],[2,1],[2,3],[1,3],[3,4]] },
+            { rows:6, cols:7, start:[5,0], goal:[0,6], rocks:[[4,1],[3,1],[3,3],[2,3],[1,5],[4,4]] },
+            { rows:6, cols:8, start:[5,0], goal:[0,7], rocks:[[4,1],[2,2],[2,3],[4,4],[3,5],[1,5],[2,6]] },
+            { rows:7, cols:9, start:[6,0], goal:[0,8], rocks:[[5,1],[4,1],[2,2],[3,4],[4,4],[1,5],[2,6],[4,7],[5,7]] },
+            { rows:8, cols:10, start:[7,0], goal:[0,9], rocks:[[6,1],[5,1],[3,2],[2,3],[4,4],[5,4],[1,5],[2,6],[4,7],[6,7],[3,8]] }
           ];
           const lv = LEVELS[Math.min(LEVELS.length - 1, t)];
+          lv.sz = Math.max(lv.rows, lv.cols);
           let rPos = lv.start.slice();
           let seq = [];
           let running = false;
 
-          setHeader("Robotik Kodlama", "Oklarla komut dizisi kur, robotu yıldıza götür!", badge);
+          setHeader(`Robotik Kodlama (${lv.cols}×${lv.rows})`, "Geniş alanda oklarla komut dizisi kur, robotu yıldıza götür!", badge);
           const grid = document.createElement("div"); grid.className = "cod-grid";
-          grid.style.gridTemplateColumns = `repeat(${lv.sz}, 1fr)`;
+          grid.style.gridTemplateColumns = `repeat(${lv.cols}, 1fr)`;
           const seqBox = document.createElement("div"); seqBox.className = "cod-seq";
 
           const isRock = (r,c) => lv.rocks.some(([rr,cc]) => rr===r && cc===c);
           const drawCod = () => {
             grid.innerHTML = "";
-            for (let r = 0; r < lv.sz; r++) for (let c = 0; c < lv.sz; c++) {
+            for (let r = 0; r < lv.rows; r++) for (let c = 0; c < lv.cols; c++) {
               const d = document.createElement("div"); d.className = "cod-cell";
               if (isRock(r,c)) { d.classList.add("rock"); d.textContent = "🪨"; }
               else if (r===lv.goal[0] && c===lv.goal[1]) { d.classList.add("goal"); d.textContent = "⭐"; }
@@ -4879,7 +5212,7 @@
           DIRS.forEach(d => {
             const b = document.createElement("button"); b.type = "button"; b.className = "arc-btn";
             b.textContent = d.ico;
-            b.onclick = () => { if (!running && seq.length < 18) { seq.push(d); tone(500, 0.04); drawCod(); } };
+            b.onclick = () => { if (!running && seq.length < 40) { seq.push(d); tone(500, 0.04); drawCod(); } };
             cmdRow.appendChild(b);
           });
 
@@ -5097,6 +5430,22 @@
             if (mathLocked || finished) return;
             dir = nextDir;
             const head = { x: (snake[0].x + dir.x + cols) % cols, y: (snake[0].y + dir.y + rows) % rows };
+            const willEat = (head.x === food.x && head.y === food.y);
+            const bodyToCheck = willEat ? snake : snake.slice(0, snake.length - 1);
+            if (bodyToCheck.some(s => s.x === head.x && s.y === head.y)) {
+              sfx.bad();
+              snake = [{x:12,y:8},{x:11,y:8},{x:10,y:8}];
+              dir = {x:1,y:0}; nextDir = {x:1,y:0};
+              score = 0;
+              placeFood();
+              const isInf = Boolean(state.freePlay || state.endless);
+              const sc = $("snk-score");
+              if (sc) sc.textContent = isInf ? `🍎 0 • 🐍 3/${cols*rows} (∞)` : `🍎 0 / ${target}`;
+              fb("🐍 Kendine değdin! Oyun baştan başladı!");
+              speak("Kendine değdin! Oyun baştan başladı.");
+              drawSnk();
+              return;
+            }
             snake.unshift(head);
             if (head.x === food.x && head.y === food.y) {
               score += 1; sfx.gem();
@@ -5953,116 +6302,367 @@
 
         // 40. COLORFUL PIANO (RENKLİ PİYANO)
         else if (g === "piano") {
-          const NOTES = [
-            { id:0, lbl:"DO", f:261.63, col:"#ef4444" },
-            { id:1, lbl:"RE", f:293.66, col:"#f97316" },
-            { id:2, lbl:"Mİ", f:329.63, col:"#facc15" },
-            { id:3, lbl:"FA", f:349.23, col:"#22c55e" },
-            { id:4, lbl:"SOL",f:392.00, col:"#14b8a6" },
-            { id:5, lbl:"LA", f:440.00, col:"#3b82f6" },
-            { id:6, lbl:"Sİ", f:493.88, col:"#6366f1" },
-            { id:7, lbl:"DO+",f:523.25, col:"#a855f7" }
+          // 15 White keys (2 full octaves: C4..C6) + 10 Black keys (#/b)
+          const WHITE_NOTES = [
+            { id:0,  lbl:"DO",  oct:"4", k:"A", f:261.63, col:"#ef4444" },
+            { id:1,  lbl:"RE",  oct:"4", k:"S", f:293.66, col:"#f97316" },
+            { id:2,  lbl:"Mİ",  oct:"4", k:"D", f:329.63, col:"#eab308" },
+            { id:3,  lbl:"FA",  oct:"4", k:"F", f:349.23, col:"#22c55e" },
+            { id:4,  lbl:"SOL", oct:"4", k:"G", f:392.00, col:"#14b8a6" },
+            { id:5,  lbl:"LA",  oct:"4", k:"H", f:440.00, col:"#3b82f6" },
+            { id:6,  lbl:"Sİ",  oct:"4", k:"J", f:493.88, col:"#6366f1" },
+            { id:7,  lbl:"DO",  oct:"5", k:"K", f:523.25, col:"#a855f7" },
+            { id:8,  lbl:"RE",  oct:"5", k:"L", f:587.33, col:"#ec4899" },
+            { id:9,  lbl:"Mİ",  oct:"5", k:"Ş", f:659.25, col:"#f43f5e" },
+            { id:10, lbl:"FA",  oct:"5", k:"İ", f:698.46, col:"#fb923c" },
+            { id:11, lbl:"SOL", oct:"5", k:"Z", f:783.99, col:"#10b981" },
+            { id:12, lbl:"LA",  oct:"5", k:"X", f:880.00, col:"#0ea5e9" },
+            { id:13, lbl:"Sİ",  oct:"5", k:"C", f:987.77, col:"#8b5cf6" },
+            { id:14, lbl:"DO",  oct:"6", k:"V", f:1046.50, col:"#d946ef" }
           ];
+          // Black keys positioned between white indices
+          const BLACK_NOTES = [
+            { id:100, lbl:"DO#", after:0,  f:277.18 },
+            { id:101, lbl:"RE#", after:1,  f:311.13 },
+            { id:102, lbl:"FA#", after:3,  f:369.99 },
+            { id:103, lbl:"SOL#",after:4,  f:415.30 },
+            { id:104, lbl:"LA#", after:5,  f:466.16 },
+            { id:105, lbl:"DO#", after:7,  f:554.37 },
+            { id:106, lbl:"RE#", after:8,  f:622.25 },
+            { id:107, lbl:"FA#", after:10, f:739.99 },
+            { id:108, lbl:"SOL#",after:11, f:830.61 },
+            { id:109, lbl:"LA#", after:12, f:932.33 }
+          ];
+          const ALL_NOTES = [...WHITE_NOTES, ...BLACK_NOTES];
+          const getNote = (id) => ALL_NOTES.find(n => n.id === id) || WHITE_NOTES[0];
+
+          const INSTRUMENTS = [
+            { id:"piano",  lbl:"🎹 Piyano",    wave:"triangle", harm:2,    hv:0.08, dur:0.45 },
+            { id:"flute",  lbl:"🎶 Flüt",      wave:"sine",     harm:1,    hv:0.0,  dur:0.55 },
+            { id:"xylo",   lbl:"🥢 Ksilofon",  wave:"sine",     harm:3,    hv:0.12, dur:0.26 },
+            { id:"organ",  lbl:"🎼 Org",       wave:"sawtooth", harm:2,    hv:0.06, dur:0.50 }
+          ];
+
           const SONGS = [
-            { id:"scale", name:"🎵 Do-Re-Mi", seq:[0,1,2,3,4,5,6,7] },
-            { id:"star",  name:"⭐ Küçük Yıldız", seq:[0,0,4,4,5,5,4,3,3,2,2,1,1,0] },
-            { id:"bday",  name:"🎂 İyi Ki Doğdun", seq:[0,0,1,0,3,2,0,0,1,0,4,3] }
+            { id:"scale",  name:"🎵 Do-Re-Mi",          seq:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14] },
+            { id:"star",   name:"⭐ Küçük Yıldız",       seq:[0,0,4,4,5,5,4,3,3,2,2,1,1,0] },
+            { id:"bday",   name:"🎂 İyi Ki Doğdun",      seq:[0,0,1,0,3,2,0,0,1,0,4,3,0,0,7,5,3,2,1] },
+            { id:"ode",    name:"🎻 Neşeye Övgü",        seq:[2,2,3,4,4,3,2,1,0,0,1,2,2,1,1] },
+            { id:"bird",   name:"🐦 Mini Mini Bir Kuş",  seq:[4,4,5,5,4,2,4,4,3,3,2,1,0] },
+            { id:"jingle", name:"🔔 Çanlar Çalıyor",     seq:[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,1,1,2,1,4] },
+            { id:"post",   name:"📬 Bak Postacı",        seq:[0,2,4,4,5,4,2,0,1,3,2,1,0] },
+            { id:"daha",   name:"👶 Daha Dün Annemizin", seq:[0,2,4,4,5,5,4,3,3,2,2,1,1,0] }
           ];
-          let curSongIdx = t === 0 ? 0 : (t <= 2 ? 1 : 2);
-          let step = 0, freeMode = false;
 
-          setHeader("Renkli Piyano", "Parlayan tuşa bas ve şarkıyı çal!", badge);
+          let curInstIdx = 0;
+          let curSongIdx = Math.min(SONGS.length - 1, t);
+          let step = 0, freeMode = false, recording = false, recSeq = [], previewTimer = null;
 
+          setHeader("Stüdyo Renkli Piyano (2 Oktav)", "Şarkı seç, enstrüman değiştir, kendi müziğini kaydet veya MP3/WAV yükleyip notalarını çal!", badge);
+
+          const studio = document.createElement("div"); studio.className = "piano-studio-wrap";
           const songRow = document.createElement("div"); songRow.className = "opt-pill-row";
+          const instRow = document.createElement("div"); instRow.className = "piano-ctrl-bar";
+          const statusEl = document.createElement("div"); statusEl.className = "piano-upload-status hidden";
           const notesBar = document.createElement("div"); notesBar.className = "piano-notes-bar";
-          const keysRow = document.createElement("div"); keysRow.className = "piano-row";
-          const keyEls = [];
+          const kbScroll = document.createElement("div"); kbScroll.className = "piano-keyboard-scroll";
+          const kbStage = document.createElement("div"); kbStage.className = "piano-keys-stage";
+          kbScroll.appendChild(kbStage);
+          const keyElMap = {};
 
-          const playPianoTone = (nIdx) => {
-            const nt = NOTES[nIdx];
-            tone(nt.f, 0.38, "triangle", 0.22);
-            tone(nt.f * 2, 0.22, "sine", 0.06);
-            const el = keyEls[nIdx];
-            if (el) { el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 150); }
+          const playPianoTone = (noteId) => {
+            const nt = getNote(noteId);
+            const inst = INSTRUMENTS[curInstIdx];
+            tone(nt.f, inst.dur, inst.wave, inst.wave === "sawtooth" ? 0.08 : 0.22);
+            if (inst.hv > 0) tone(nt.f * inst.harm, inst.dur * 0.55, "sine", inst.hv);
+            const el = keyElMap[noteId];
+            if (el) { el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 160); }
           };
+
+          const stopPreview = () => { if (previewTimer) { clearInterval(previewTimer); previewTimer = null; } };
 
           const renderGuide = () => {
             const song = SONGS[curSongIdx];
             notesBar.innerHTML = "";
+            Object.values(keyElMap).forEach(el => el.classList.remove("guide-now"));
             if (freeMode) {
-              notesBar.innerHTML = `<span class="pn-chip cur">🎹 Serbest Çalma Modu — İstediğin tuşa bas!</span>`;
-              keyEls.forEach(k => k.classList.remove("guide"));
+              const info = document.createElement("span");
+              info.className = "piano-note-chip";
+              info.style.background = "#475569";
+              info.textContent = recording ? "🔴 Kaydediliyor... Tuşlara dokun!" : "🎹 Serbest mod — istediğin melodiyi çal!";
+              notesBar.appendChild(info);
               return;
             }
-            song.seq.forEach((nIdx, i) => {
-              const ch = document.createElement("span");
-              ch.className = "pn-chip" + (i < step ? " done" : (i === step ? " cur" : ""));
-              ch.textContent = NOTES[nIdx].lbl;
-              notesBar.appendChild(ch);
-            });
-            keyEls.forEach((k, idx) => k.classList.toggle("guide", idx === song.seq[step]));
+            const winStart = Math.max(0, step - 4);
+            const winEnd = Math.min(song.seq.length, winStart + 14);
+            for (let i = winStart; i < winEnd; i++) {
+              const nt = getNote(song.seq[i]);
+              const chip = document.createElement("span");
+              chip.className = "piano-note-chip" + (i < step ? " done" : i === step ? " now" : "");
+              chip.style.background = nt.col || "#334155";
+              chip.textContent = nt.lbl;
+              notesBar.appendChild(chip);
+            }
+            const curEl = keyElMap[song.seq[step]];
+            if (curEl) curEl.classList.add("guide-now");
           };
 
-          SONGS.forEach((sg, idx) => {
-            const b = document.createElement("button"); b.type = "button";
-            b.className = "opt-pill-btn" + (idx === curSongIdx && !freeMode ? " active" : "");
-            b.textContent = sg.name;
+          const renderSongButtons = () => {
+            songRow.innerHTML = "";
+            SONGS.forEach((s, i) => {
+              const b = document.createElement("button");
+              b.type = "button"; b.className = "opt-pill-btn" + (!freeMode && curSongIdx === i ? " active" : "");
+              b.textContent = s.name;
+              b.onclick = () => { stopPreview(); freeMode = false; curSongIdx = i; step = 0; sfx.tap(); renderSongButtons(); renderGuide(); };
+              songRow.appendChild(b);
+            });
+            const bf = document.createElement("button");
+            bf.type = "button"; bf.className = "opt-pill-btn" + (freeMode ? " active" : "");
+            bf.textContent = "🎨 Serbest";
+            bf.onclick = () => { stopPreview(); freeMode = true; sfx.tap(); renderSongButtons(); renderGuide(); };
+            songRow.appendChild(bf);
+          };
+
+          // Instruments + Record + Preview + Upload Audio File Note Extractor!
+          INSTRUMENTS.forEach((ins, idx) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "piano-inst-btn" + (idx === curInstIdx ? " active" : "");
+            b.textContent = ins.lbl;
             b.onclick = () => {
-              curSongIdx = idx; freeMode = false; step = 0;
-              songRow.querySelectorAll(".opt-pill-btn").forEach(x=>x.classList.remove("active"));
-              b.classList.add("active"); renderGuide();
+              curInstIdx = idx; sfx.tap();
+              instRow.querySelectorAll(".piano-inst-btn").forEach((x, xi) => { if (xi < INSTRUMENTS.length) x.classList.toggle("active", xi === idx); });
             };
-            songRow.appendChild(b);
+            instRow.appendChild(b);
           });
-          const bFree = document.createElement("button"); bFree.type = "button"; bFree.className = "opt-pill-btn";
-          bFree.textContent = "🎹 Serbest Çal";
-          bFree.onclick = () => {
-            freeMode = true;
-            songRow.querySelectorAll(".opt-pill-btn").forEach(x=>x.classList.remove("active"));
-            bFree.classList.add("active"); renderGuide();
-          };
-          songRow.appendChild(bFree);
 
-          NOTES.forEach(nt => {
-            const k = document.createElement("button"); k.type = "button"; k.className = "piano-key";
-            k.style.background = nt.col;
-            k.innerHTML = `<span>${nt.lbl}</span>`;
-            k.addEventListener("pointerdown", e => {
-              e.preventDefault();
-              playPianoTone(nt.id);
-              if (freeMode || state.locked) return;
-              const song = SONGS[curSongIdx];
-              if (nt.id === song.seq[step]) {
-                step += 1;
-                if (step >= song.seq.length) {
-                  sfx.ok(); confetti(26);
-                  markCorrect(null, `🎼 Harika! ${song.name} şarkısını çaldın!`);
-                  step = 0;
+          const bDemo = document.createElement("button");
+          bDemo.type = "button"; bDemo.className = "piano-inst-btn";
+          bDemo.textContent = "▶️ Dinle";
+          bDemo.onclick = () => {
+            stopPreview();
+            if (freeMode && recSeq.length === 0) return;
+            const list = freeMode ? recSeq : SONGS[curSongIdx].seq;
+            let k = 0;
+            previewTimer = setInterval(() => {
+              if (state.curGame !== "piano" || k >= list.length) { stopPreview(); return; }
+              playPianoTone(list[k++]);
+            }, 340);
+          };
+
+          const bRec = document.createElement("button");
+          bRec.type = "button"; bRec.className = "piano-inst-btn";
+          bRec.textContent = "⏺️ Kaydet";
+          bRec.onclick = () => {
+            stopPreview();
+            recording = !recording;
+            if (recording) { freeMode = true; recSeq = []; bRec.textContent = "⏹️ Kaydı Bitir"; bRec.classList.add("active"); }
+            else { bRec.textContent = recSeq.length ? `⏺️ Kaydet (${recSeq.length})` : "⏺️ Kaydet"; bRec.classList.remove("active"); }
+            renderSongButtons(); renderGuide();
+          };
+
+          // Music file upload -> Autocorrelation pitch detection -> extracts playable notes!
+          const audioIn = document.createElement("input");
+          audioIn.type = "file"; audioIn.accept = "audio/*"; audioIn.style.display = "none";
+          const bUp = document.createElement("button");
+          bUp.type = "button"; bUp.className = "piano-inst-btn";
+          bUp.style.background = "#e0f2fe"; bUp.style.borderColor = "#0284c7"; bUp.style.color = "#0369a1";
+          bUp.textContent = "📂 Müzik Yükle (Nota Çıkar)";
+          bUp.onclick = () => { sfx.tap(); audioIn.click(); };
+
+          const detectPitch = (buf, sampleRate) => {
+            let rms = 0;
+            for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+            rms = Math.sqrt(rms / buf.length);
+            if (rms < 0.018) return -1;
+            let bestOff = -1, bestCorr = 0;
+            const minOff = Math.floor(sampleRate / 1080);
+            const maxOff = Math.floor(sampleRate / 220);
+            for (let off = minOff; off <= maxOff; off++) {
+              let corr = 0;
+              for (let i = 0; i < buf.length - off; i += 2) corr += buf[i] * buf[i + off];
+              if (corr > bestCorr) { bestCorr = corr; bestOff = off; }
+            }
+            if (bestOff <= 0) return -1;
+            return sampleRate / bestOff;
+          };
+
+          const freqToNearestNoteId = (freq) => {
+            let best = WHITE_NOTES[0], minDiff = Infinity;
+            ALL_NOTES.forEach(n => {
+              const d = Math.abs(Math.log2(freq / n.f));
+              if (d < minDiff) { minDiff = d; best = n; }
+            });
+            return best.id;
+          };
+
+          const MAX_SEC = 300; // max 5 dakika (300 saniye)
+          const analyzeAudioBuffer = async (arrBuf, titleLabel) => {
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = "🎧 Müzik analiz ediliyor (en fazla 5 dk / 300 sn)...";
+            const AC = window.AudioContext || window.webkitAudioContext;
+            const tmpCtx = new AC();
+            const decoded = await tmpCtx.decodeAudioData(arrBuf);
+            const totalSec = decoded.duration || 0;
+            const usedSec = Math.min(totalSec, MAX_SEC);
+            const truncated = totalSec > MAX_SEC;
+            const ch = decoded.getChannelData(0);
+            const sr = decoded.sampleRate;
+            const maxSamples = Math.min(ch.length, Math.floor(sr * MAX_SEC));
+            const win = Math.floor(sr * 0.36);
+            const extracted = [];
+            let lastId = -1;
+            for (let pos = 0; pos + 2048 < maxSamples; pos += win) {
+              const slice = ch.subarray(pos, pos + 2048);
+              const hz = detectPitch(slice, sr);
+              if (hz >= 220 && hz <= 1100) {
+                const nid = freqToNearestNoteId(hz);
+                if (nid !== lastId || extracted.length === 0) {
+                  extracted.push(nid);
+                  lastId = nid;
                 }
-                renderGuide();
-              } else {
-                fb("Parlayan sarı çerçeveli tuşa dokun! ✨");
               }
-            });
-            keyEls.push(k);
-            keysRow.appendChild(k);
-          });
-
-          const bListen = document.createElement("button"); bListen.type = "button"; bListen.className = "big-btn small orange";
-          bListen.textContent = "🔊 Şarkıyı Dinle";
-          bListen.onclick = () => {
-            const song = SONGS[curSongIdx];
-            song.seq.forEach((nIdx, i) => {
-              setTimeout(() => { if (state.curGame === "piano") playPianoTone(nIdx); }, i * 360);
-            });
+            }
+            try { tmpCtx.close(); } catch (_) {}
+            if (extracted.length < 2) {
+              statusEl.textContent = "⚠️ Net nota bulunamadı; daha sade bir melodi deneyin.";
+              return;
+            }
+            const mm = Math.floor(usedSec / 60), ss = String(Math.floor(usedSec % 60)).padStart(2, "0");
+            const cleanName = (titleLabel || "Yüklenen Parça").replace(/\.[^.]+$/, "").slice(0, 18);
+            SONGS.push({ id:"up_" + Date.now(), name: `🎧 ${cleanName}`, seq: extracted });
+            curSongIdx = SONGS.length - 1;
+            freeMode = false; step = 0;
+            renderSongButtons(); renderGuide();
+            statusEl.textContent = `✅ ${mm}:${ss} ${truncated ? "(ilk 5 dk alındı) " : ""}• ${extracted.length} nota çıkarıldı! Parlayan tuşlarla veya klavyede A'dan başlayarak çal.`;
+            sfx.ok();
+            speak("Harika! Müziğin notalarını çıkardım. Parlayan tuşlarla veya klavyeden çalabilirsin.");
           };
 
-          body.append(songRow, notesBar, keysRow, bListen);
-          renderGuide();
-          speak(`Parlayan tuşlara dokunarak şarkıyı çalabilirsin${kidTag()}!`);
-        }
+          audioIn.onchange = async () => {
+            const f = audioIn.files && audioIn.files[0]; if (!f) return;
+            try {
+              const arrBuf = await f.arrayBuffer();
+              await analyzeAudioBuffer(arrBuf, f.name);
+            } catch (_) {
+              statusEl.classList.remove("hidden");
+              statusEl.textContent = "⚠️ Bu ses dosyası çözümlenemedi (MP3/WAV deneyin).";
+            }
+            audioIn.value = "";
+          };
 
-        // 41. DRUMS & RHYTHM (VISUAL BEAT STUDIO + REAL MUSICAL PATTERNS)
+          // Direct audio URL loader (in-page bar, max 5 min / 300s)
+          const linkBar = document.createElement("div");
+          linkBar.className = "piano-ctrl-bar";
+          linkBar.style.display = "none";
+          const linkInput = document.createElement("input");
+          linkInput.type = "url";
+          linkInput.className = "map-search";
+          linkInput.style.margin = "0";
+          linkInput.style.maxWidth = "340px";
+          linkInput.placeholder = "https://.../muzik.mp3 (en fazla 5 dk)";
+          const bLinkGo = document.createElement("button");
+          bLinkGo.type = "button"; bLinkGo.className = "piano-inst-btn active";
+          bLinkGo.textContent = "📥 Getir";
+          const bLinkCancel = document.createElement("button");
+          bLinkCancel.type = "button"; bLinkCancel.className = "piano-inst-btn";
+          bLinkCancel.textContent = "İptal";
+          bLinkCancel.onclick = () => { linkBar.style.display = "none"; };
+          bLinkGo.onclick = async () => {
+            const trimmed = (linkInput.value || "").trim();
+            if (!/^https?:\/\//i.test(trimmed)) {
+              statusEl.classList.remove("hidden");
+              statusEl.textContent = "⚠️ Geçerli bir http:// veya https:// ses bağlantısı girin.";
+              return;
+            }
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = "⏳ Ses bağlantısı indiriliyor (en fazla 5 dk)...";
+            try {
+              const resp = await fetch(trimmed);
+              if (!resp.ok) throw new Error("http");
+              const arrBuf = await resp.arrayBuffer();
+              const label = trimmed.split("/").pop().split("?")[0] || "Link Parçası";
+              await analyzeAudioBuffer(arrBuf, label);
+              linkBar.style.display = "none";
+            } catch (_) {
+              statusEl.textContent = "⚠️ Bu bağlantı tarayıcı tarafından doğrudan indirilemedi (YouTube vb. engellidir). Doğrudan .mp3/.wav linki veya dosya yüklemeyi kullanın.";
+            }
+          };
+          linkBar.append(linkInput, bLinkGo, bLinkCancel);
+
+          const bLink = document.createElement("button");
+          bLink.type = "button"; bLink.className = "piano-inst-btn";
+          bLink.style.background = "#fef3c7"; bLink.style.borderColor = "#f59e0b"; bLink.style.color = "#92400e";
+          bLink.textContent = "🔗 Link Aç (MP3/WAV)";
+          bLink.onclick = () => {
+            sfx.tap();
+            const show = linkBar.style.display === "none";
+            linkBar.style.display = show ? "flex" : "none";
+            if (show) try { linkInput.focus(); } catch (_) {}
+          };
+
+          // Keyboard mapping: starts at 'a' moving right across white keys, upper row for black keys!
+          const KB_MAP = {
+            "a":0, "s":1, "d":2, "f":3, "g":4, "h":5, "j":6, "k":7, "l":8, "ş":9, ";":9, "i":10, "İ":10, "'":10,
+            "z":11, "x":12, "c":13, "v":14,
+            "w":100, "e":101, "t":102, "y":103, "u":104, "o":105, "p":106
+          };
+          window._pianoKey = (k) => {
+            if (state.curGame !== "piano") return false;
+            const kl = String(k || "").toLocaleLowerCase("tr-TR");
+            if (Object.prototype.hasOwnProperty.call(KB_MAP, kl)) {
+              handlePress(KB_MAP[kl]);
+              return true;
+            }
+            return false;
+          };
+
+          instRow.append(bDemo, bRec, bUp, bLink, audioIn);
+
+          const handlePress = (noteId) => {
+            playPianoTone(noteId);
+            if (recording) recSeq.push(noteId);
+            if (freeMode) return;
+            const song = SONGS[curSongIdx];
+            if (noteId === song.seq[step]) {
+              step += 1;
+              if (step >= song.seq.length) {
+                stopPreview(); confetti(50);
+                markCorrect(null, `🎼 Harika! "${song.name}" şarkısını baştan sona çaldın!`);
+              } else {
+                renderGuide();
+              }
+            }
+          };
+
+          // Build 15 white keys
+          WHITE_NOTES.forEach(nt => {
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "pw-key";
+            btn.style.background = `linear-gradient(180deg, ${nt.col} 0%, ${nt.col}dd 100%)`;
+            btn.innerHTML = `<span>${nt.lbl}</span><small style="opacity:0.95;background:rgba(0,0,0,0.22);padding:1px 5px;border-radius:6px;margin-top:3px;">${nt.k}</small>`;
+            btn.addEventListener("pointerdown", e => { e.preventDefault(); handlePress(nt.id); });
+            keyElMap[nt.id] = btn;
+            kbStage.appendChild(btn);
+          });
+
+          // Build 10 black sharp/flat keys positioned accurately
+          const wPct = 100 / WHITE_NOTES.length;
+          BLACK_NOTES.forEach(nt => {
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "pb-key";
+            btn.style.width = `${wPct * 0.62}%`;
+            btn.style.left = `${(nt.after + 1) * wPct - (wPct * 0.31)}%`;
+            btn.textContent = nt.lbl;
+            btn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); handlePress(nt.id); });
+            keyElMap[nt.id] = btn;
+            kbStage.appendChild(btn);
+          });
+
+          studio.append(songRow, instRow, linkBar, statusEl, notesBar, kbScroll);
+          body.append(studio);
+          renderSongButtons(); renderGuide();
+          speak(`Stüdyo piyano açıldı${kidTag()}! Parlayan tuşlara dokunarak şarkıyı çalabilir ya da kendi müziğini yükleyebilirsin!`);
+        }
         else if (g === "rhythm") {
           const PADS = [
             { id:0, lbl:"Davul", ico:"🥁", col:"#ef4444", play:()=>{ tone(105,0.24,"sine",0.34); tone(68,0.28,"triangle",0.22); } },
@@ -6347,7 +6947,7 @@
           grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
           deck.forEach(item => {
             const card = document.createElement("button"); card.type = "button"; card.className = "mem-card flipped";
-            card.innerHTML = `<div class="mem-inner"><div class="mem-face mem-back">🌙</div><div class="mem-face mem-front"><span class="ar-letter" style="font-size:38px;">${item.ar}</span></div></div>`;
+            card.innerHTML = `<div class="mem-inner"><div class="mem-face mem-back">🌙</div><div class="mem-face mem-front"><span class="ar-letter">${item.ar}</span></div></div>`;
             cards.push(card);
             card.onclick = () => {
               if (mPreview || mLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
@@ -6965,6 +7565,12 @@
           if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){ e.preventDefault(); window._marKeys.r=true; return; }
           if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){ e.preventDefault(); window._marKeys.l=true; return; }
         }
+        if(state.curGame==="piano" && typeof window._pianoKey==="function"){
+          const tag = (e.target && e.target.tagName || "").toLowerCase();
+          if (tag !== "input" && tag !== "textarea" && tag !== "select" && !e.repeat) {
+            if (window._pianoKey(e.key)) { e.preventDefault(); return; }
+          }
+        }
         if(state.curGame==="tetris"||state.curGame==="snake"||state.curGame==="mario"){
           if(typeof window._arcKey==="function"){ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)) e.preventDefault(); window._arcKey(e.key); }
           return;
@@ -6989,18 +7595,33 @@
         $("voice-custom-panel").style.display=m==="custom"?"block":"none";
         if(m==="custom") renderRecs();
       }
+      let recTimerId = null, recSecs = 0;
+      function stopRecTimer(){ if (recTimerId) { clearInterval(recTimerId); recTimerId = null; } recSecs = 0; }
       function renderRecs(){
         const list=$("rec-list"); list.innerHTML="";
+        let savedCnt = 0;
         CUSTOM_PROMPTS.forEach(p=>{
           const has=Boolean(state.customClips[p.key]);
+          if (has) savedCnt++;
+          const isRec = (recKey === p.key);
           const row=document.createElement("div"); row.className="rec-row"+(has?" has-audio":"");
           row.innerHTML=`<div class="rec-label"><strong>${p.label} ${has?"✅":""}</strong><small>${p.sample}</small></div>
             <div class="rec-actions">
-              <button class="mini-act ${recKey===p.key?"recording":"rec"}" data-a="rec" data-k="${p.key}">${recKey===p.key?"⏹️":"🎙️"}</button>
-              <button class="mini-act" data-a="up" data-k="${p.key}">📁</button>
-              ${has?`<button class="mini-act play" data-a="play" data-k="${p.key}">▶️</button><button class="mini-act" data-a="del" data-k="${p.key}">🗑️</button>`:""}
+              <button class="mini-act ${isRec?"recording":"rec"}" data-a="rec" data-k="${p.key}" title="${isRec?"Kaydı durdur":"Mikrofonla kaydet"}">${isRec?`⏹️ ${recSecs}s`:"🎙️"}</button>
+              <button class="mini-act" data-a="up" data-k="${p.key}" title="Ses dosyası yükle">📁</button>
+              ${has?`<button class="mini-act play" data-a="play" data-k="${p.key}" title="Dinle">▶️</button><button class="mini-act" data-a="del" data-k="${p.key}" title="Sil">🗑️</button>`:""}
             </div>`;
           list.appendChild(row);
+        });
+        const badgeEl = $("rec-count-badge");
+        if (badgeEl) badgeEl.textContent = `${savedCnt} / ${CUSTOM_PROMPTS.length} kayıtlı`;
+        const volEl = $("vcustom-vol"), volVal = $("vcustom-vol-val");
+        if (volEl) {
+          volEl.value = String(state.customVol || 1);
+          if (volVal) volVal.textContent = Math.round((Number(state.customVol) || 1) * 100) + "%";
+        }
+        document.querySelectorAll(".vfx-btn").forEach(xb => {
+          xb.classList.toggle("active", Math.abs(Number(xb.dataset.fx) - (Number(state.customFx) || 1)) < 0.05);
         });
         list.querySelectorAll(".mini-act").forEach(b=>b.onclick=()=>{
           const a=b.dataset.a, k=b.dataset.k;
@@ -7010,22 +7631,41 @@
           else if(a==="del"){ delete state.customClips[k]; save(); renderRecs(); }
         });
       }
+      if ($("vcustom-vol")) $("vcustom-vol").oninput = e => {
+        state.customVol = Number(e.target.value) || 1;
+        if ($("vcustom-vol-val")) $("vcustom-vol-val").textContent = Math.round(state.customVol * 100) + "%";
+        save();
+      };
+      document.querySelectorAll(".vfx-btn").forEach(b => b.onclick = () => {
+        sfx.tap();
+        state.customFx = Number(b.dataset.fx) || 1;
+        save();
+        document.querySelectorAll(".vfx-btn").forEach(x => x.classList.toggle("active", x === b));
+      });
+      if ($("btn-clear-all-recs")) $("btn-clear-all-recs").onclick = () => {
+        if (!Object.keys(state.customClips || {}).length) return;
+        state.customClips = {}; save(); renderRecs();
+        $("rec-status").textContent = "🗑️ Tüm özel ses kayıtları temizlendi.";
+      };
       async function toggleRec(k){
         const st=$("rec-status");
-        if(mr&&recKey===k){ mr.stop(); return; }
+        if(mr&&recKey===k){ stopRecTimer(); mr.stop(); return; }
         if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){ st.textContent="Mikrofon kapalı olabilir; 📁 ile ses dosyası yükleyebilirsin."; return; }
         try {
           const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-          chunks=[]; recKey=k; mr=new MediaRecorder(stream);
+          chunks=[]; recKey=k; recSecs=0; mr=new MediaRecorder(stream);
           mr.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
           mr.onstop=()=>{
+            stopRecTimer();
             const reader=new FileReader();
             reader.onloadend=()=>{ state.customClips[k]=String(reader.result||""); state.voiceMode="custom"; save(); recKey=null; mr=null; renderRecs(); st.textContent="✅ Kaydedildi!"; };
             reader.readAsDataURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"}));
             stream.getTracks().forEach(t=>t.stop());
           };
-          mr.start(); renderRecs(); st.textContent="🔴 Kaydediliyor... Bitince ⏹️ dokun.";
-        } catch(_) { recKey=null; mr=null; st.textContent="Mikrofon izni alınamadı; 📁 ile dosya yükleyebilirsin."; }
+          mr.start();
+          recTimerId = setInterval(() => { recSecs++; renderRecs(); st.textContent = `🔴 Kaydediliyor (${recSecs} sn)... Bitince ⏹️ dokun.`; }, 1000);
+          renderRecs(); st.textContent="🔴 Kaydediliyor... Bitince ⏹️ dokun.";
+        } catch(_) { stopRecTimer(); recKey=null; mr=null; st.textContent="Mikrofon izni alınamadı; 📁 ile dosya yükleyebilirsin."; }
       }
       $("rec-file-input").onchange=e=>{
         const f=e.target.files&&e.target.files[0]; if(!f||!upKey) return;
@@ -7084,11 +7724,20 @@
         sfx.tap(); state.theme=b.dataset.theme; save();
         document.querySelectorAll(".theme-btn").forEach(x=>x.classList.toggle("active",x===b));
       });
-      document.querySelectorAll(".tier-btn").forEach(b=>b.onclick=()=>{
-        sfx.tap(); state.tier=Number(b.dataset.tier); save();
-        document.querySelectorAll(".tier-btn").forEach(x=>x.classList.toggle("active",x===b));
-        renderMap();
-      });
+      const playTierSel = $("play-tier-select");
+      if (playTierSel) {
+        playTierSel.value = String(state.tier || 0);
+        playTierSel.onchange = () => {
+          const newTier = Number(playTierSel.value) || 0;
+          sfx.tap();
+          state.tier = newTier;
+          save();
+          if (state.curGame) {
+            startGame(state.curGame, newTier, state.endless);
+            speak(`${TIER_NAMES[newTier]} seviyesi başladı!`);
+          }
+        };
+      }
 
       
       // Celebration modal buttons
