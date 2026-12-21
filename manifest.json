@@ -1,25 +1,32 @@
 {
-  "name": "İlhan Baran'ın Zeka Macerası",
-  "short_name": "İlhan Baran",
-  "description": "5 yaşındaki İlhan Baran için 9 bölümlü, sesli komutlu ve dinozor-araba temalı zeka oyunu.",
+  "name": "Dev Zeka Macerası",
+  "short_name": "Zeka Macerası",
+  "description": "Çocuklar için 43 oyunlu, sesli yönlendirmeli, müzik, bulmaca ve eğlence dolu zeka geliştirme uygulaması.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#e0f2fe",
   "theme_color": "#38bdf8",
   "lang": "tr",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
