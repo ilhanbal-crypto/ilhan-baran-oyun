@@ -1657,6 +1657,87 @@
       }
     }
 
+
+    /* === NAME-REQUIRED START BUTTON GATE === */
+    .big-btn:disabled,
+    .big-btn[disabled] {
+      opacity: 0.45 !important;
+      filter: grayscale(0.65);
+      cursor: not-allowed !important;
+      transform: none !important;
+      box-shadow: 0 4px 0 rgba(15,23,42,0.16) !important;
+    }
+    .name-req-hint {
+      font-size: 13px; font-weight: 800; color: #b45309;
+      background: #fef3c7; border: 2px solid #fcd34d;
+      padding: 5px 14px; border-radius: 999px;
+      display: inline-block; margin-top: 2px;
+      transition: opacity 0.2s ease;
+    }
+    .name-req-hint.hidden { display: none; }
+    body.theme-girl .name-req-hint {
+      color: #9d174d; background: #fce7f3; border-color: #f9a8d4;
+    }
+    .kid-name-input.shake-warn {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 4px rgba(239,68,68,0.28) !important;
+    }
+
+
+    /* === MARIO FINAL 50% LOCK CARD & TOOLTIP === */
+    .map-node.mario-locked {
+      position: relative;
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+      border-color: #94a3b8 !important;
+      box-shadow: 0 5px 0 #64748b !important;
+      color: #334155 !important;
+      overflow: visible !important;
+    }
+    .map-node.mario-locked .node-badge {
+      background: #475569 !important;
+      filter: grayscale(0.4);
+    }
+    .map-node.mario-locked .node-name { color: #1e293b !important; }
+    .map-node.mario-locked .node-sub { color: #475569 !important; }
+    .lock-progress-wrap {
+      margin-top: 5px; width: 100%; height: 9px; border-radius: 999px;
+      background: rgba(15,23,42,0.16); overflow: hidden;
+    }
+    .lock-progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #22c55e 100%);
+      transition: width 0.3s ease;
+    }
+    .lock-progress-txt {
+      font-size: 11px; font-weight: 900; color: #334155; margin-top: 2px;
+    }
+    .lock-hover-tip {
+      position: absolute; left: 50%; bottom: calc(100% + 10px);
+      transform: translateX(-50%); width: 230px;
+      background: #0f172a; color: #fff; font-size: 12px; font-weight: 800;
+      line-height: 1.4; padding: 8px 10px; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.35);
+      pointer-events: none; opacity: 0; visibility: hidden;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+      z-index: 40; text-align: center;
+    }
+    .lock-hover-tip::after {
+      content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+      border-width: 6px; border-style: solid; border-color: #0f172a transparent transparent transparent;
+    }
+    .map-node.mario-locked:hover .lock-hover-tip,
+    .map-node.mario-locked:focus .lock-hover-tip {
+      opacity: 1; visibility: visible;
+    }
+    .lock-modal-bar {
+      width: 100%; max-width: 340px; height: 18px; border-radius: 999px;
+      background: #e2e8f0; border: 2px solid #cbd5e1; margin: 10px auto 6px; overflow: hidden;
+    }
+    .lock-modal-bar-fill {
+      height: 100%; background: linear-gradient(90deg, #f59e0b 0%, #ef4444 50%, #22c55e 100%);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -1711,8 +1792,9 @@
         <h1 id="hero-title">Süper Kahramanın Zeka Macerası</h1>
         <div class="profile-setup">
           <div class="kid-name-wrap">
-            <input type="text" class="kid-name-input" id="kid-name-input" maxlength="24" autocomplete="given-name" placeholder="✏️ Adını buraya yaz..." aria-label="Adın" />
+            <input type="text" class="kid-name-input" id="kid-name-input" maxlength="24" autocomplete="given-name" placeholder="✏️ Başlamak için adını yaz..." aria-label="Adın" />
           </div>
+          <div class="name-req-hint" id="name-req-hint">👆 Oyunlara başlamak için önce adını yaz!</div>
           <div class="photo-btn-row">
             <button type="button" class="photo-chip-btn" id="btn-take-photo">📷 Kameradan Çek</button>
             <button type="button" class="photo-chip-btn" id="btn-upload-photo">📁 Fotoğraf Yükle</button>
@@ -1725,8 +1807,8 @@
         <p class="subtitle">43 Farklı Oyun • 5 Zorluk Seviyesi • 645 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
 
         <div class="home-btns">
-          <button class="big-btn" id="btn-start">OYUN SEÇ ▶</button>
-          <button class="big-btn purple" id="btn-endless">🎲 SONSUZ OYNA</button>
+          <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
+          <button class="big-btn purple" id="btn-endless" disabled>🎲 SONSUZ OYNA</button>
         </div>
       </div>
     </section>
@@ -1909,6 +1991,21 @@
     </div>
   </div>
 
+
+  <!-- Mario Final Lock Modal -->
+  <div class="modal-backdrop" id="mario-lock-modal">
+    <div class="modal-box">
+      <div style="font-size:54px;line-height:1;">🔒🏁</div>
+      <h2 class="stage-title" style="margin-top:6px;">Final Oyunu Kilitli!</h2>
+      <p class="subtitle" id="mario-lock-desc" style="margin-bottom:4px;">Süpper Maryo oyununu açmak için tüm yıldızların %25'ini toplamalısın!</p>
+      <div class="lock-modal-bar">
+        <div class="lock-modal-bar-fill" id="mario-lock-fill" style="width:0%;"></div>
+      </div>
+      <p id="mario-lock-stats" style="font-weight:900;font-size:16px;color:#0f172a;margin:6px 0 12px;"></p>
+      <button type="button" class="big-btn small" id="btn-close-mario-lock">TAMAM, YILDIZ TOPLAYAYIM ⭐</button>
+    </div>
+  </div>
+
   <script>
     (function () {
 
@@ -1991,12 +2088,12 @@
         { id:"sudoku",    name:"35. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
         { id:"coding",    name:"36. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
         { id:"snake",     name:"37. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
-        { id:"mario",     name:"38. Süper Mario Koşu",  sub:"Zıpla, yıldız topla, bayrağa ulaş",icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" },
-        { id:"write_num", name:"39. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
-        { id:"piano",     name:"40. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
-        { id:"rhythm",    name:"41. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
-        { id:"ear",       name:"42. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
-        { id:"elifba_mem",name:"43. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" }
+        { id:"write_num", name:"38. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
+        { id:"piano",     name:"39. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
+        { id:"rhythm",    name:"40. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
+        { id:"ear",       name:"41. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
+        { id:"elifba_mem",name:"42. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
+        { id:"mario",     name:"43. Süpper Maryo",      sub:"FİNAL • %25 yıldızla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2418,8 +2515,34 @@
       let wheelRaf = null, extraRaf = null, extraInterval = null;
       function stopMoto(){ if (motoRaf) { cancelAnimationFrame(motoRaf); motoRaf = null; } if (wheelRaf) { cancelAnimationFrame(wheelRaf); wheelRaf = null; } if (extraRaf) { cancelAnimationFrame(extraRaf); extraRaf = null; } if (extraInterval) { clearInterval(extraInterval); extraInterval = null; } }
       function show(id) { if (id !== "screen-play") stopMoto(); document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); }
+      function getTotalStars() {
+        return state.stars.reduce((s,row)=>s+row.reduce((a,b)=>a+b,0), 0);
+      }
+      function getMaxTotalStars() {
+        return GAMES.length * 5 * 3;
+      }
+      function getMarioRequiredStars() {
+        return Math.ceil(getMaxTotalStars() * 0.25);
+      }
+      const MARIO_TEMP_UNLOCK = false; // %25 yildiz kilidi aktif
+      function isMarioUnlocked() {
+        return MARIO_TEMP_UNLOCK || getTotalStars() >= getMarioRequiredStars();
+      }
+      function openMarioLockModal() {
+        const cur = getTotalStars();
+        const req = getMarioRequiredStars();
+        const pct = Math.min(100, Math.round((cur / req) * 100));
+        const rem = Math.max(0, req - cur);
+        const f = $("mario-lock-fill"), st = $("mario-lock-stats"), ds = $("mario-lock-desc");
+        if (f) f.style.width = `${pct}%`;
+        if (ds) ds.textContent = `Süpper Maryo Final Oyununu açmak için tüm yıldızların %25'ini (${req} yıldız) toplamalısın!`;
+        if (st) st.textContent = `⭐ ${cur} / ${req} yıldız (%${pct}) • Kalan: ${rem} yıldız`;
+        if ($("mario-lock-modal")) $("mario-lock-modal").classList.add("open");
+        sfx.bad();
+        speak(`Süpper Maryo final oyununu açmak için tüm yıldızların yüzde yirmi beşini toplamalısın. Şu an ${cur} yıldızın var, ${rem} yıldız daha gerekli.`);
+      }
       function updateHUD() {
-        const total = state.stars.reduce((s,row)=>s+row.reduce((a,b)=>a+b,0), 0);
+        const total = getTotalStars();
         $("star-count").textContent = String(total);
         $("streak-count").textContent = String(state.streak);
         const pill = $("star-pill"); pill.classList.remove("pulse"); void pill.offsetWidth; pill.classList.add("pulse");
@@ -2438,20 +2561,42 @@
         const t = state.tier;
         const qEl = $("map-search");
         const q = qEl ? qEl.value.trim().toLowerCase() : "";
+        const totalAllStars = getTotalStars();
+        const marioReq = getMarioRequiredStars();
+        const marioOpen = isMarioUnlocked();
         GAMES.forEach((g,idx) => {
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
           const earned = state.stars[idx][t] || 0;
+          const isLocked = (g.id === "mario" && !marioOpen);
           const btn = document.createElement("button"); btn.type = "button";
-          btn.className = `map-node ${g.cls}` + (earned === 3 ? " done" : "");
-          const badge = g.icon === "IMG" ? `<img src="${HERO_IMG}" alt="Labirent" />` : g.icon;
-          btn.innerHTML = `
-            <div class="node-badge">${badge}</div>
-            <div class="node-info">
-              <div class="node-name">${g.name}</div>
-              <div class="node-sub">${g.sub}</div>
-              <div class="node-stars">${"⭐".repeat(earned)}${"☆".repeat(3-earned)}</div>
-            </div>`;
-          btn.addEventListener("click", () => { sfx.tap(); startGame(g.id, t, false); });
+          btn.className = `map-node ${g.cls}` + (earned === 3 && !isLocked ? " done" : "") + (isLocked ? " mario-locked" : "");
+          const badge = g.icon === "IMG" ? `<img src="${HERO_IMG}" alt="Labirent" />` : (isLocked ? "🔒" : g.icon);
+          if (isLocked) {
+            const pct = Math.min(100, Math.round((totalAllStars / marioReq) * 100));
+            const rem = Math.max(0, marioReq - totalAllStars);
+            const tipMsg = `🔒 Tüm yıldızların %25'ini (${marioReq} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${marioReq} (${rem} yıldız kaldı).`;
+            btn.title = tipMsg;
+            btn.setAttribute("aria-label", tipMsg);
+            btn.innerHTML = `
+              <div class="lock-hover-tip">${tipMsg}</div>
+              <div class="node-badge">${badge}</div>
+              <div class="node-info">
+                <div class="node-name">${g.name}</div>
+                <div class="node-sub">🔒 %25 yıldızla açılır</div>
+                <div class="lock-progress-wrap"><div class="lock-progress-fill" style="width:${pct}%"></div></div>
+                <div class="lock-progress-txt">⭐ ${totalAllStars} / ${marioReq} (%${pct})</div>
+              </div>`;
+            btn.addEventListener("click", openMarioLockModal);
+          } else {
+            btn.innerHTML = `
+              <div class="node-badge">${badge}</div>
+              <div class="node-info">
+                <div class="node-name">${g.name}</div>
+                <div class="node-sub">${g.id === "mario" ? "FİNAL • Uzun macera & kale!" : g.sub}</div>
+                <div class="node-stars">${"⭐".repeat(earned)}${"☆".repeat(3-earned)}</div>
+              </div>`;
+            btn.addEventListener("click", () => { sfx.tap(); startGame(g.id, t, false); });
+          }
           grid.appendChild(btn);
         });
       }
@@ -2468,7 +2613,7 @@
       function advanceRound() {
         state.round += 1; state.locked = false;
         if (state.freePlay) { state.round = 0; state.locked = false; renderCurrentGame(); return; }
-        if (state.endless) { startGame(pick(GAMES).id, rand(5), true); return; }
+        if (state.endless) { startGame(pick(GAMES.filter(gm => gm.id !== "mario" || isMarioUnlocked())).id, rand(5), true); return; }
         if (state.round >= state.totalRounds) {
           const idx = GAMES.findIndex(g=>g.id===state.curGame);
           const earned = state.mistakes <= 1 ? 3 : state.mistakes <= 4 ? 2 : 1;
@@ -2499,6 +2644,7 @@
       }
 
       function startGame(gameId, tier, endless) {
+        if (gameId === "mario" && !isMarioUnlocked()) { openMarioLockModal(); return; }
         state.curGame = gameId; state.curTier = tier; state.endless = Boolean(endless);
         state.round = 0; state.mistakes = 0; state.locked = false;
         state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "rps" || gameId === "wheel" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
@@ -4841,10 +4987,15 @@
           const ctx = cv.getContext("2d"); wrap.appendChild(cv);
 
           const placeFood = () => {
-            while (true) {
-              const fx = rand(cols), fy = rand(rows);
-              if (!snake.some(s => s.x===fx && s.y===fy)) { food = {x:fx,y:fy}; break; }
+            const empties = [];
+            for (let fy = 0; fy < rows; fy++) {
+              for (let fx = 0; fx < cols; fx++) {
+                if (!snake.some(s => s.x === fx && s.y === fy)) empties.push({ x: fx, y: fy });
+              }
             }
+            if (empties.length === 0) return false;
+            food = pick(empties);
+            return true;
           };
 
           const drawSnk = () => {
@@ -4949,13 +5100,19 @@
             snake.unshift(head);
             if (head.x === food.x && head.y === food.y) {
               score += 1; sfx.gem();
-              const sc = $("snk-score"); if (sc) sc.textContent = `🍎 ${score} / ${target}`;
-              if (score >= target) {
+              const isInf = Boolean(state.freePlay || state.endless);
+              const sc = $("snk-score");
+              if (sc) sc.textContent = isInf ? `🍎 ${score} • 🐍 ${snake.length}/${cols*rows} (∞)` : `🍎 ${score} / ${target}`;
+              if (!isInf && score >= target) {
                 finished = true; stopMoto(); confetti(28);
                 markCorrect(null, "🐍 Harika! Tüm elmaları yedin!");
                 return;
               }
-              placeFood();
+              if (!placeFood()) {
+                finished = true; stopMoto(); confetti(90);
+                markCorrect(null, `🏆 İnanılmaz! Tüm alanı doldurdun (${snake.length} hücre)!`);
+                return;
+              }
             } else {
               snake.pop();
             }
@@ -4970,38 +5127,211 @@
           const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
           const ctx = cv.getContext("2d"); wrap.appendChild(cv);
 
-          setHeader("Süper Mario Koşu", "Sağa/sola koş, zıpla, yıldızları topla ve bayrağa ulaş!", badge);
-          const hud = document.createElement("div"); hud.className = "moto-hud";
-          hud.innerHTML = `<span class="hud-chip active" id="mar-coins">⭐ 0 / 8</span>`;
+          // 5 sequential adventure stages ending with Queen rescue at Stage 5!
+          const STAGES = [
+            { num: 1, name: "Çiçekli Çayır",       skyTop: "#38bdf8", skyBot: "#bae6fd", hill: "#4ade80", ground: "#22c55e", dirt: "#92400e", worldW: 2150, pits: 0, moving: 0, speed: 1.45 },
+            { num: 2, name: "Gün Batımı Vadisi",   skyTop: "#f97316", skyBot: "#fde68a", hill: "#65a30d", ground: "#16a34a", dirt: "#78350f", worldW: 2550, pits: 1, moving: 1, speed: 1.8 },
+            { num: 3, name: "Bulutlar Ülkesi",     skyTop: "#0ea5e9", skyBot: "#e0f2fe", hill: "#2dd4bf", ground: "#059669", dirt: "#7c2d12", worldW: 2950, pits: 2, moving: 2, speed: 2.15 },
+            { num: 4, name: "Mor Kristal Gece",    skyTop: "#312e81", skyBot: "#7c3aed", hill: "#0f766e", ground: "#10b981", dirt: "#451a03", worldW: 3350, pits: 3, moving: 3, speed: 2.45 },
+            { num: 5, name: "Altın Kale • Kraliçe",skyTop: "#0369a1", skyBot: "#facc15", hill: "#15803d", ground: "#16a34a", dirt: "#713f12", worldW: 3850, pits: 3, moving: 4, speed: 2.75 }
+          ];
 
-          let p = { x: 56, y: 340, vx: 0, vy: 0, onGround: false };
-          let keys = { l:false, r:false };
-          let coins = [
-            {x:165,y:295,got:false},{x:265,y:245,got:false},{x:365,y:205,got:false},{x:475,y:245,got:false},
-            {x:580,y:190,got:false},{x:690,y:255,got:false},{x:785,y:205,got:false},{x:845,y:320,got:false}
-          ];
-          const plats = [
-            {x:0,y:390,w:W,h:90},
-            {x:120,y:325,w:125,h:22},
-            {x:220,y:272,w:120,h:22},
-            {x:320,y:228,w:120,h:22},
-            {x:430,y:272,w:125,h:22},
-            {x:535,y:216,w:125,h:22},
-            {x:645,y:282,w:125,h:22},
-            {x:740,y:232,w:115,h:22}
-          ];
-          const enemies = [
-            { x: 350, dir: 1, min: 220, max: 470 },
-            { x: 640, dir: -1, min: 520, max: 790 }
-          ];
-          let gotCoins = 0, finished = false;
+          // Quick stage jump bar (Bölüm 1..5) so testing & replaying any stage is effortless!
+          const stageBar = document.createElement("div");
+          stageBar.className = "tier-tabs";
+          stageBar.style.margin = "0 auto 8px";
+
+          const hud = document.createElement("div"); hud.className = "moto-hud";
+          hud.innerHTML =
+            `<span class="hud-chip active" id="mar-stage">🗺️ Bölüm 1/5</span>` +
+            `<span class="hud-chip" id="mar-size">🙂 Küçük</span>` +
+            `<span class="hud-chip" id="mar-lives">❤️❤️❤️</span>` +
+            `<span class="hud-chip" id="mar-coins">⭐ 0</span>` +
+            `<span class="hud-chip" id="mar-score">🪙 0</span>` +
+            `<span class="hud-chip" id="mar-dist">🏁 %0</span>`;
+
+          const groundY = 392;
           const heroImgM = new Image(); heroImgM.src = HERO_IMG;
 
-          const jump = () => { if (p.onGround) { p.vy = -14.2; p.onGround = false; tone(540, 0.08); } };
-          window._arcKey = (k) => {
-            if (k==="ArrowUp"||k==="w"||k===" ") jump();
+          // Persistent run state across the 5 stages
+          let stageIdx = 0; // 0..4
+          let lives = 3, score = 0, totalGotCoins = 0, isBig = false, invuln = 0;
+          let finished = false, stageClearTimer = 0, camX = 0, frame = 0;
+          let keys = { l: false, r: false };
+          let popups = [];
+
+          // Per-stage world containers
+          let cfg = STAGES[0], worldW = cfg.worldW, flagX = worldW - 180;
+          let spawn = { x: 64, y: groundY - 34 };
+          let p = { x: spawn.x, y: spawn.y, vx: 0, vy: 0, onGround: false };
+          let grounds = [], pitCenters = [], plats = [], metalBlocks = [], pipes = [], springs = [];
+          let checkpoints = [], coins = [], hearts = [], enemies = [], movingPlats = [], powerups = [];
+
+          const getPlayerR = () => (isBig ? 34 : 24);
+
+          function buildStage(idx) {
+            stageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
+            cfg = STAGES[stageIdx];
+            worldW = cfg.worldW;
+            flagX = worldW - 210;
+            spawn = { x: 64, y: groundY - getPlayerR() - 6 };
+            p = { x: spawn.x, y: spawn.y, vx: 0, vy: 0, onGround: false };
+            camX = 0; stageClearTimer = 0; invuln = 45;
+            popups = []; powerups = [];
+
+            grounds = []; pitCenters = []; plats = []; metalBlocks = []; pipes = [];
+            springs = []; checkpoints = []; coins = []; hearts = []; enemies = []; movingPlats = [];
+
+            // Ground segments with pits
+            if (cfg.pits > 0) {
+              const span = (worldW - 760) / (cfg.pits + 1);
+              for (let i = 1; i <= cfg.pits; i++) pitCenters.push(Math.round(480 + i * span));
+            }
+            let curGX = 0;
+            pitCenters.forEach(pc => {
+              const pitW = 88 + stageIdx * 8;
+              grounds.push({ x: curGX, y: groundY, w: Math.max(140, pc - pitW / 2 - curGX), h: 100 });
+              curGX = pc + pitW / 2;
+            });
+            grounds.push({ x: curGX, y: groundY, w: worldW - curGX, h: 100 });
+
+            const isOverPit = (x, pad) => pitCenters.some(pc => Math.abs(x - pc) < (64 + pad));
+
+            // Place an early guaranteed metallic growth block right near start of every stage!
+            metalBlocks.push({ x: 245, y: 268, w: 46, h: 42, hit: false, bounce: 0, spawnsGrowth: true });
+
+            for (let cx = 360; cx < flagX - 240; cx += 300) {
+              const chunkIdx = Math.round((cx - 360) / 300);
+              // Mid-stage checkpoints
+              if (cx > 720 && Math.floor((cx - 360) / 900) > checkpoints.length && !isOverPit(cx, 55)) {
+                checkpoints.push({ x: cx, reached: false });
+              }
+              // Platforms + coin arcs
+              const py = 278 + (chunkIdx % 2 === 0 ? 16 : -20);
+              plats.push({ x: cx, y: py, w: 132, h: 24 });
+              coins.push({ x: cx + 32, y: py - 38, got: false });
+              coins.push({ x: cx + 66, y: py - 52, got: false });
+              coins.push({ x: cx + 100, y: py - 38, got: false });
+
+              // Metallic growth blocks (every other chunk spawns a slow runaway growth power-up!)
+              if (chunkIdx % 2 === 0) {
+                metalBlocks.push({ x: cx + 166, y: 256, w: 46, h: 42, hit: false, bounce: 0, spawnsGrowth: true });
+              } else if (cx + 185 < flagX - 240 && !isOverPit(cx + 185, 60)) {
+                const ph = 58 + ((chunkIdx % 3) * 14);
+                pipes.push({ x: cx + 168, y: groundY - ph, w: 58, h: ph });
+              }
+
+              // Bonus upper ledge + spring pad
+              if (chunkIdx % 3 === 1) {
+                plats.push({ x: cx + 68, y: 184, w: 112, h: 22 });
+                coins.push({ x: cx + 124, y: 144, got: false });
+                if (!isOverPit(cx - 26, 40)) springs.push({ x: cx - 34, y: groundY - 18, w: 44, h: 18, comp: 0 });
+              }
+
+              // Heart pickup
+              if (cx > worldW * 0.45 && hearts.length === 0) {
+                hearts.push({ x: cx + 66, y: py - 88, got: false });
+              }
+
+              // Patrol mushrooms/turtles
+              if (!isOverPit(cx + 55, 85)) {
+                const eType = (stageIdx >= 2 && chunkIdx % 2 === 1) ? "turtle" : "shroom";
+                enemies.push({
+                  x: cx + 60, y: groundY - 22, dir: (chunkIdx % 2 === 0 ? -1 : 1),
+                  min: Math.max(150, cx - 80), max: Math.min(flagX - 180, cx + 170),
+                  type: eType, alive: true, squash: 0
+                });
+              }
+            }
+
+            // Moving floating platforms
+            for (let i = 0; i < cfg.moving; i++) {
+              const mx = 620 + i * Math.floor((flagX - 900) / Math.max(1, cfg.moving));
+              movingPlats.push({
+                x: mx, baseX: mx, y: 240 - (i % 2) * 32, w: 108, h: 20,
+                range: 72 + (i % 2) * 20, dir: i % 2 === 0 ? 1 : -1, spd: 1.2 + stageIdx * 0.22
+              });
+              coins.push({ x: mx + 54, y: 196 - (i % 2) * 32, got: false });
+            }
+
+            setHeader(
+              `Süpper Maryo • Bölüm ${cfg.num}/5: ${cfg.name}`,
+              stageIdx === 4
+                ? "Metal bloklara kafanı vurup büyü, mantarlara dikkat et ve 5. bölüm sonunda Kraliçeyi kurtar!"
+                : "Metal bloklara vurunca kaçan büyüme nesnesini yakala, mantarları üstünden ez ve bayrağa ulaş!",
+              `Bölüm ${cfg.num} / 5`
+            );
+            stageBar.querySelectorAll("button").forEach((b, bi) => b.classList.toggle("active", bi === stageIdx));
+            updateHud();
+          }
+
+          // Render stage selector pills (Bölüm 1..5)
+          STAGES.forEach((st, bi) => {
+            const sb = document.createElement("button");
+            sb.type = "button";
+            sb.className = "tier-btn" + (bi === 0 ? " active" : "");
+            sb.style.fontSize = "13px";
+            sb.style.padding = "6px 11px";
+            sb.textContent = bi === 4 ? "5. Kraliçe 👸" : `${st.num}. Bölüm`;
+            sb.onclick = () => { sfx.tap(); lives = 3; buildStage(bi); };
+            stageBar.appendChild(sb);
+          });
+
+          const updateHud = () => {
+            const stEl = $("mar-stage"); if (stEl) stEl.textContent = `🗺️ Bölüm ${stageIdx + 1}/5`;
+            const szEl = $("mar-size");
+            if (szEl) {
+              szEl.textContent = isBig ? "🛡️ BÜYÜK" : "🙂 Küçük";
+              szEl.classList.toggle("active", isBig);
+            }
+            const lEl = $("mar-lives"); if (lEl) lEl.textContent = lives > 0 ? "❤️".repeat(lives) : "💔";
+            const cEl = $("mar-coins"); if (cEl) cEl.textContent = `⭐ ${totalGotCoins}`;
+            const sEl = $("mar-score"); if (sEl) sEl.textContent = `🪙 ${score}`;
+            const dPct = Math.max(0, Math.min(100, Math.round(((p.x - 64) / (flagX - 64)) * 100)));
+            const dEl = $("mar-dist"); if (dEl) dEl.textContent = `🏁 %${dPct}`;
           };
-          window._marKeys = keys; // live continuous hold state via keydown/keyup!
+
+          const addPopup = (x, y, txt, col) => popups.push({ x, y, txt, col: col || "#facc15", life: 52 });
+
+          // 2-hit system: BIG -> shrink to SMALL; SMALL -> lose 1 of 3 lives & respawn!
+          const hitByEnemy = (isPitFall) => {
+            if ((!isPitFall && invuln > 0) || finished || stageClearTimer > 0) return;
+            if (!isPitFall && isBig) {
+              isBig = false;
+              invuln = 95;
+              p.vy = -8.5;
+              sfx.bad();
+              addPopup(p.x, p.y - 42, "KÜÇÜLDÜN! Dikkat!", "#fb923c");
+              speak("Küçüldün! Bir daha değersen can kaybedersin.");
+              updateHud();
+              return;
+            }
+            // Small (or fell in pit): lose 1 of 3 lives
+            lives -= 1;
+            isBig = false;
+            invuln = 95;
+            sfx.bad();
+            if (lives <= 0) {
+              addPopup(p.x, p.y - 42, "3 Hak Bitti! Baştan!", "#ef4444");
+              speak("Üç hakkın bitti! Bu bölüm yeniden başlıyor.");
+              lives = 3;
+              buildStage(stageIdx);
+              return;
+            }
+            addPopup(p.x, p.y - 42, "Öldün! -1 ❤️", "#ef4444");
+            p.x = spawn.x; p.y = spawn.y; p.vx = 0; p.vy = -4;
+            updateHud();
+          };
+
+          const jump = () => {
+            if (p.onGround) {
+              p.vy = isBig ? -15.2 : -14.5;
+              p.onGround = false;
+              tone(isBig ? 480 : 540, 0.08);
+            }
+          };
+          window._arcKey = (k) => { if (k==="ArrowUp"||k==="w"||k===" ") jump(); };
+          window._marKeys = keys;
 
           const ctrls = document.createElement("div"); ctrls.className = "arc-ctrls";
           const mkHold = (lbl, cls, keyName) => {
@@ -5020,102 +5350,421 @@
           bJmp.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
           ctrls.append(mkHold("⬅️ Sol", "", "l"), bJmp, mkHold("➡️ Sağ", "orange", "r"));
 
-          // Direct touch zones on Mario canvas
           cv.addEventListener("pointerdown", e => {
             e.preventDefault();
             const r = cv.getBoundingClientRect();
             const rx = (e.clientX - r.left) / r.width;
             const ry = (e.clientY - r.top) / r.height;
-            if (ry < 0.45) jump();
-            else if (rx < 0.38) keys.l = true;
-            else if (rx > 0.62) keys.r = true;
+            if (ry < 0.44) jump();
+            else if (rx < 0.36) keys.l = true;
+            else if (rx > 0.64) keys.r = true;
             else jump();
           });
           const endMarCv = () => { keys.l = false; keys.r = false; };
           cv.addEventListener("pointerup", endMarCv);
           cv.addEventListener("pointercancel", endMarCv);
 
-          body.append(hud, wrap, ctrls);
+          body.append(stageBar, hud, wrap, ctrls);
+          buildStage(0);
 
           function marioLoop() {
             if (state.curGame !== "mario" || !$("screen-play").classList.contains("active")) { stopMoto(); return; }
             if (mathLocked || finished) { extraRaf = requestAnimationFrame(marioLoop); return; }
+            frame++;
+            if (invuln > 0) invuln--;
 
-            // Crisp, smooth acceleration & top speed
-            if (keys.r) p.vx = Math.min(6.4, p.vx + 1.4);
-            else if (keys.l) p.vx = Math.max(-6.4, p.vx - 1.4);
-            else p.vx *= 0.80;
-
-            p.vy += 0.62;
-            p.x = Math.max(24, Math.min(W - 24, p.x + p.vx));
-            p.y += p.vy;
-            p.onGround = false;
-
-            plats.forEach(pl => {
-              if (p.vy >= 0 && p.x > pl.x - 18 && p.x < pl.x + pl.w + 18 && p.y >= pl.y - 26 && p.y <= pl.y + 16) {
-                p.y = pl.y - 26; p.vy = 0; p.onGround = true;
+            // Smooth stage transition pause between stages 1..4 -> next
+            if (stageClearTimer > 0) {
+              stageClearTimer--;
+              if (stageClearTimer === 0) {
+                buildStage(stageIdx + 1);
+                speak(`Bölüm ${stageIdx + 1} başladı! ${cfg.name}.`);
               }
-            });
+            } else {
+              const pR = getPlayerR();
 
-            enemies.forEach(en => {
-              en.x += en.dir * (1.2 + t * 0.35);
-              if (en.x < en.min || en.x > en.max) en.dir *= -1;
-              if (Math.abs(p.x - en.x) < 30 && Math.abs(p.y - 364) < 30) {
-                p.x = 56; p.y = 340; p.vx = 0; p.vy = -6; sfx.bad();
+              // Horizontal movement
+              if (keys.r) p.vx = Math.min(6.7, p.vx + 1.35);
+              else if (keys.l) p.vx = Math.max(-6.7, p.vx - 1.35);
+              else p.vx *= 0.80;
+
+              const prevY = p.y;
+              p.vy += 0.63;
+              p.x = Math.max(24, Math.min(worldW - 28, p.x + p.vx));
+              p.y += p.vy;
+              p.onGround = false;
+
+              // Ground
+              grounds.forEach(gr => {
+                if (p.vy >= 0 && p.x > gr.x - 16 && p.x < gr.x + gr.w + 16 && prevY <= gr.y - 10 && p.y >= gr.y - pR) {
+                  p.y = gr.y - pR; p.vy = 0; p.onGround = true;
+                }
+              });
+
+              // Platforms
+              plats.forEach(pl => {
+                if (p.vy >= 0 && p.x > pl.x - 16 && p.x < pl.x + pl.w + 16 && prevY <= pl.y - 8 && p.y >= pl.y - pR) {
+                  p.y = pl.y - pR; p.vy = 0; p.onGround = true;
+                }
+              });
+
+              // Moving platforms
+              movingPlats.forEach(mp => {
+                const oldX = mp.x;
+                mp.x += mp.dir * mp.spd;
+                if (mp.x < mp.baseX - mp.range || mp.x > mp.baseX + mp.range) mp.dir *= -1;
+                const dx = mp.x - oldX;
+                if (p.vy >= 0 && p.x > mp.x - 16 && p.x < mp.x + mp.w + 16 && prevY <= mp.y - 8 && p.y >= mp.y - pR) {
+                  p.y = mp.y - pR; p.vy = 0; p.onGround = true; p.x += dx;
+                }
+              });
+
+              // Pipes
+              pipes.forEach(pp => {
+                if (p.vy >= 0 && p.x > pp.x - 14 && p.x < pp.x + pp.w + 14 && prevY <= pp.y - 8 && p.y >= pp.y - pR) {
+                  p.y = pp.y - pR; p.vy = 0; p.onGround = true;
+                } else if (p.y > pp.y - pR + 8 && p.x > pp.x - pR + 4 && p.x < pp.x + pp.w + pR - 4) {
+                  if (p.x < pp.x + pp.w / 2) { p.x = pp.x - pR + 4; p.vx = Math.min(0, p.vx); }
+                  else { p.x = pp.x + pp.w + pR - 4; p.vx = Math.max(0, p.vx); }
+                }
+              });
+
+              // Metallic power-up blocks! Headbutt from below spawns slow runaway growth item!
+              metalBlocks.forEach(mb => {
+                if (mb.bounce > 0) mb.bounce--;
+                if (p.vy >= 0 && p.x > mb.x - 14 && p.x < mb.x + mb.w + 14 && prevY <= mb.y - 8 && p.y >= mb.y - pR) {
+                  p.y = mb.y - pR; p.vy = 0; p.onGround = true;
+                } else if (p.vy < 0 && p.x > mb.x - 14 && p.x < mb.x + mb.w + 14 && p.y - pR <= mb.y + mb.h && prevY - pR >= mb.y + mb.h - 26) {
+                  p.y = mb.y + mb.h + pR;
+                  p.vy = 2.4;
+                  mb.bounce = 12;
+                  if (!mb.hit) {
+                    mb.hit = true;
+                    tone(660, 0.12);
+                    // Spawn slow-moving runaway growth object popping out from top!
+                    powerups.push({
+                      x: mb.x + mb.w / 2,
+                      y: mb.y - 16,
+                      vx: 1.45, // slow enough for kids to catch!
+                      vy: -5.2,
+                      got: false
+                    });
+                    addPopup(mb.x + mb.w / 2, mb.y - 24, "Yakala! ✨", "#38bdf8");
+                  } else {
+                    tone(220, 0.06);
+                  }
+                }
+              });
+
+              // Update runaway growth power-up objects
+              powerups.forEach(pw => {
+                if (pw.got) return;
+                pw.vy += 0.45;
+                pw.x += pw.vx;
+                pw.y += pw.vy;
+
+                // Keep on ground or platforms, bounce off pipes/edges
+                grounds.forEach(gr => {
+                  if (pw.vy >= 0 && pw.x > gr.x && pw.x < gr.x + gr.w && pw.y >= gr.y - 16 && pw.y <= gr.y + 18) {
+                    pw.y = gr.y - 16; pw.vy = 0;
+                  }
+                });
+                plats.forEach(pl => {
+                  if (pw.vy >= 0 && pw.x > pl.x && pw.x < pl.x + pl.w && pw.y >= pl.y - 16 && pw.y <= pl.y + 16) {
+                    pw.y = pl.y - 16; pw.vy = 0;
+                  }
+                });
+                metalBlocks.forEach(mb => {
+                  if (pw.vy >= 0 && pw.x > mb.x && pw.x < mb.x + mb.w && pw.y >= mb.y - 16 && pw.y <= mb.y + 16) {
+                    pw.y = mb.y - 16; pw.vy = 0;
+                  }
+                });
+                pipes.forEach(pp => {
+                  if (pw.y > pp.y && pw.x > pp.x - 14 && pw.x < pp.x + pp.w + 14) {
+                    pw.vx *= -1;
+                  }
+                });
+                if (pw.x < 40 || pw.x > flagX - 60) pw.vx *= -1;
+
+                // Player catches the growth object!
+                if (Math.hypot(p.x - pw.x, p.y - pw.y) < pR + 20) {
+                  pw.got = true;
+                  if (!isBig) {
+                    isBig = true;
+                    sfx.win();
+                    addPopup(p.x, p.y - 46, "BÜYÜDÜN! 🛡️", "#4ade80");
+                    speak("Süper! Büyüdün!");
+                  } else {
+                    score += 300;
+                    sfx.gem();
+                    addPopup(p.x, p.y - 46, "+300 Bonus!", "#facc15");
+                  }
+                  updateHud();
+                }
+              });
+
+              // Springs
+              springs.forEach(sp => {
+                if (sp.comp > 0) sp.comp--;
+                if (p.vy >= 0 && p.x > sp.x - 14 && p.x < sp.x + sp.w + 14 && p.y >= sp.y - pR && p.y <= sp.y + 14) {
+                  p.vy = -21; p.onGround = false; sp.comp = 12; tone(780, 0.14);
+                  addPopup(sp.x + 22, sp.y - 22, "ZIIIP!", "#4ade80");
+                }
+              });
+
+              // Pit fall
+              if (p.y > H + 40) hitByEnemy(true);
+
+              // Checkpoints
+              checkpoints.forEach(cp => {
+                if (!cp.reached && p.x >= cp.x - 20) {
+                  cp.reached = true;
+                  spawn = { x: cp.x, y: groundY - pR - 6 };
+                  sfx.ok(); confetti(14);
+                  addPopup(cp.x, groundY - 92, "Kayıt! 🚩", "#22c55e");
+                }
+              });
+
+              // Coins
+              coins.forEach(c => {
+                if (!c.got && Math.hypot(p.x - c.x, p.y - c.y) < pR + 14) {
+                  c.got = true; totalGotCoins += 1; score += 50; sfx.gem();
+                  addPopup(c.x, c.y - 14, "+50", "#fde047");
+                  updateHud();
+                }
+              });
+
+              // Extra hearts
+              hearts.forEach(hr => {
+                if (!hr.got && Math.hypot(p.x - hr.x, p.y - hr.y) < pR + 14) {
+                  hr.got = true; lives = Math.min(3, lives + 1); sfx.ok();
+                  addPopup(hr.x, hr.y - 14, "+1 ❤️", "#fb7185");
+                  updateHud();
+                }
+              });
+
+              // Enemies (Mushrooms & Turtles)
+              enemies.forEach(en => {
+                if (!en.alive) { if (en.squash > 0) en.squash--; return; }
+                en.x += en.dir * cfg.speed * (en.type === "turtle" ? 1.15 : 1);
+                if (en.x < en.min || en.x > en.max) en.dir *= -1;
+                const dx = Math.abs(p.x - en.x), dy = p.y - en.y;
+                if (dx < pR + 8 && dy > -(pR + 18) && dy < 24) {
+                  if (p.vy > 0 && prevY <= en.y - 6) {
+                    en.alive = false; en.squash = 24; p.vy = -11.5; score += 200;
+                    sfx.ok(); addPopup(en.x, en.y - 26, "+200! 💥", "#4ade80");
+                    updateHud();
+                  } else {
+                    hitByEnemy(false);
+                  }
+                }
+              });
+
+              // Stage flagpole or FINAL QUEEN RESCUE at Stage 5!
+              if (p.x >= flagX) {
+                if (stageIdx < STAGES.length - 1) {
+                  stageClearTimer = 85;
+                  score += 500;
+                  sfx.win(); confetti(38);
+                  addPopup(flagX, groundY - 120, `Bölüm ${cfg.num} Tamam! +500`, "#4ade80");
+                  speak(`Harika! ${cfg.num}. bölüm tamamlandı! Sıradaki bölüm geliyor!`);
+                } else {
+                  finished = true; stopMoto(); sfx.win(); confetti(120);
+                  markCorrect(null, `👸👑 Kraliçeyi kurtardın${kidTag()}! Skor: ${score}`);
+                  speak(`Tebrikler${kidTag()}! Beş bölümü geçtin ve kraliçeyi kurtardın!`, "badge");
+                  return;
+                }
               }
-            });
 
-            coins.forEach(c => {
-              if (!c.got && Math.hypot(p.x - c.x, p.y - c.y) < 38) {
-                c.got = true; gotCoins += 1; sfx.gem();
-                const el = $("mar-coins"); if (el) el.textContent = `⭐ ${gotCoins} / ${coins.length}`;
-              }
-            });
-
-            if (p.x >= 900 && !finished) {
-              finished = true; stopMoto(); confetti(30);
-              markCorrect(null, `🏁 Bayrağa ulaştın süper${kidTag()}!`);
-              return;
+              const targetCam = Math.max(0, Math.min(worldW - W, p.x - W * 0.36));
+              camX += (targetCam - camX) * 0.14;
+              if (frame % 12 === 0) updateHud();
             }
 
-            // Draw bright expanded Mario world
-            ctx.fillStyle = "#38bdf8"; ctx.fillRect(0, 0, W, H);
-            // Fluffy clouds
-            ctx.fillStyle = "rgba(255,255,255,0.85)";
-            [[140,80],[440,68],[760,86]].forEach(([cx,cy])=>{
-              ctx.beginPath(); ctx.arc(cx,cy,26,0,Math.PI*2); ctx.arc(cx+28,cy+6,22,0,Math.PI*2); ctx.arc(cx-24,cy+8,20,0,Math.PI*2); ctx.fill();
+            // --- RENDER ---
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+            skyGrad.addColorStop(0, cfg.skyTop);
+            skyGrad.addColorStop(1, cfg.skyBot);
+            ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
+
+            // Clouds & distant hills
+            ctx.fillStyle = "rgba(255,255,255,0.82)";
+            for (let i = 0; i < 12; i++) {
+              const cx = ((i * 290 - camX * 0.25) % (W + 300) + (W + 300)) % (W + 300) - 120;
+              const cy = 62 + (i % 3) * 28;
+              ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI*2); ctx.arc(cx+26, cy+5, 22, 0, Math.PI*2); ctx.arc(cx-24, cy+8, 20, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.fillStyle = cfg.hill; ctx.globalAlpha = 0.35;
+            for (let i = 0; i < 10; i++) {
+              const hx = ((i * 340 - camX * 0.4) % (W + 380) + (W + 380)) % (W + 380) - 150;
+              ctx.beginPath(); ctx.arc(hx, groundY + 4, 120, Math.PI, 0); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            ctx.save();
+            ctx.translate(-Math.round(camX), 0);
+
+            // Ground segments
+            grounds.forEach(gr => {
+              ctx.fillStyle = cfg.ground; ctx.fillRect(gr.x, gr.y, gr.w, 24);
+              ctx.fillStyle = cfg.dirt; ctx.fillRect(gr.x, gr.y + 24, gr.w, gr.h - 24);
             });
-            // Ground
-            ctx.fillStyle = "#22c55e"; ctx.fillRect(0, 390, W, 24);
-            ctx.fillStyle = "#92400e"; ctx.fillRect(0, 414, W, 66);
+
             // Brick platforms
-            plats.slice(1).forEach(pl => {
+            plats.forEach(pl => {
               ctx.fillStyle = "#f59e0b"; ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
               ctx.strokeStyle = "#78350f"; ctx.lineWidth = 3; ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
+              ctx.beginPath(); ctx.moveTo(pl.x + pl.w/2, pl.y); ctx.lineTo(pl.x + pl.w/2, pl.y + pl.h); ctx.stroke();
             });
-            ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.font = "34px sans-serif";
-            coins.forEach(c => { if (!c.got) ctx.fillText("⭐", c.x, c.y); });
-            ctx.font = "38px sans-serif";
-            enemies.forEach(en => ctx.fillText("🍄", en.x, 370));
-            ctx.font = "68px sans-serif";
-            ctx.fillText("🏁", 922, 355);
 
-            // Player with İlhan Baran head badge
-            if (heroImgM.complete) {
-              ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, Math.PI*2); ctx.closePath(); ctx.clip();
-              ctx.drawImage(heroImgM, p.x-26, p.y-26, 52, 52); ctx.restore();
-              ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4;
-              ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, Math.PI*2); ctx.stroke();
-            } else {
-              ctx.font = "46px sans-serif"; ctx.fillText("👦", p.x, p.y);
+            // Moving platforms
+            movingPlats.forEach(mp => {
+              ctx.fillStyle = "#38bdf8"; ctx.fillRect(mp.x, mp.y, mp.w, mp.h);
+              ctx.strokeStyle = "#075985"; ctx.lineWidth = 3; ctx.strokeRect(mp.x, mp.y, mp.w, mp.h);
+            });
+
+            // Pipes
+            pipes.forEach(pp => {
+              ctx.fillStyle = "#16a34a"; ctx.fillRect(pp.x + 5, pp.y + 18, pp.w - 10, pp.h - 18);
+              ctx.strokeStyle = "#14532d"; ctx.lineWidth = 3; ctx.strokeRect(pp.x + 5, pp.y + 18, pp.w - 10, pp.h - 18);
+              ctx.fillStyle = "#22c55e"; ctx.fillRect(pp.x, pp.y, pp.w, 20);
+              ctx.strokeRect(pp.x, pp.y, pp.w, 20);
+            });
+
+            // Metallic power-up blocks!
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            metalBlocks.forEach(mb => {
+              const by = mb.y - (mb.bounce > 0 ? Math.sin(mb.bounce * 0.32) * 11 : 0);
+              const mg = ctx.createLinearGradient(mb.x, by, mb.x, by + mb.h);
+              if (mb.hit) {
+                mg.addColorStop(0, "#94a3b8"); mg.addColorStop(1, "#475569");
+              } else {
+                mg.addColorStop(0, "#e2e8f0"); mg.addColorStop(0.5, "#cbd5e1"); mg.addColorStop(1, "#64748b");
+              }
+              ctx.fillStyle = mg; ctx.fillRect(mb.x, by, mb.w, mb.h);
+              ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.strokeRect(mb.x, by, mb.w, mb.h);
+              // Corner rivets
+              ctx.fillStyle = "#334155";
+              [[5,5],[mb.w-5,5],[5,mb.h-5],[mb.w-5,mb.h-5]].forEach(([rx,ry])=>{
+                ctx.beginPath(); ctx.arc(mb.x+rx, by+ry, 2.5, 0, Math.PI*2); ctx.fill();
+              });
+              ctx.font = "900 20px sans-serif";
+              ctx.fillStyle = mb.hit ? "#e2e8f0" : "#0284c7";
+              ctx.fillText(mb.hit ? "•" : "⬆", mb.x + mb.w/2, by + mb.h/2 + 1);
+            });
+
+            // Runaway growth power-up objects!
+            powerups.forEach(pw => {
+              if (pw.got) return;
+              ctx.save();
+              ctx.beginPath(); ctx.arc(pw.x, pw.y, 19, 0, Math.PI*2);
+              ctx.fillStyle = "rgba(250,204,21,0.45)"; ctx.fill();
+              ctx.restore();
+              ctx.font = "28px sans-serif";
+              ctx.fillText("🍄", pw.x, pw.y + 1);
+              ctx.font = "14px sans-serif";
+              ctx.fillText("✨", pw.x + 14, pw.y - 14);
+            });
+
+            // Springs
+            springs.forEach(sp => {
+              ctx.fillStyle = "#4ade80";
+              ctx.fillRect(sp.x, sp.y + (sp.comp > 0 ? 6 : 0), sp.w, sp.h - (sp.comp > 0 ? 6 : 0));
+              ctx.strokeStyle = "#166534"; ctx.lineWidth = 2.5;
+              ctx.strokeRect(sp.x, sp.y + (sp.comp > 0 ? 6 : 0), sp.w, sp.h - (sp.comp > 0 ? 6 : 0));
+            });
+
+            // Checkpoints
+            checkpoints.forEach(cp => {
+              ctx.fillStyle = "#cbd5e1"; ctx.fillRect(cp.x - 3, groundY - 78, 6, 78);
+              ctx.font = "34px sans-serif";
+              ctx.fillText(cp.reached ? "🏁" : "🚩", cp.x + 14, groundY - 64);
+            });
+
+            // Coins
+            ctx.font = "30px sans-serif";
+            coins.forEach(c => {
+              if (!c.got) ctx.fillText("⭐", c.x, c.y + Math.sin(frame * 0.08 + c.x) * 4);
+            });
+
+            // Hearts
+            ctx.font = "30px sans-serif";
+            hearts.forEach(hr => {
+              if (!hr.got) ctx.fillText("❤️", hr.x, hr.y + Math.sin(frame * 0.09) * 5);
+            });
+
+            // Enemies
+            enemies.forEach(en => {
+              if (!en.alive) {
+                if (en.squash > 0) { ctx.font = "22px sans-serif"; ctx.fillText("💥", en.x, en.y + 8); }
+                return;
+              }
+              ctx.font = "36px sans-serif";
+              ctx.fillText(en.type === "turtle" ? "🐢" : "🍄", en.x, en.y);
+            });
+
+            // End Flagpole / Castle / QUEEN at Stage 5!
+            ctx.fillStyle = "#e2e8f0"; ctx.fillRect(flagX - 4, 150, 8, groundY - 150);
+            ctx.font = "50px sans-serif"; ctx.fillText("🚩", flagX + 20, 178);
+            ctx.font = "116px sans-serif"; ctx.fillText("🏰", flagX + 106, groundY - 52);
+            if (stageIdx === STAGES.length - 1) {
+              // Waiting Queen with floating hearts!
+              const qBob = Math.sin(frame * 0.09) * 4;
+              ctx.font = "54px sans-serif"; ctx.fillText("👸", flagX + 34, groundY - 26 + qBob);
+              ctx.font = "24px sans-serif"; ctx.fillText("💖", flagX + 34, groundY - 76 + qBob * 1.4);
             }
+
+            // Player with İlhan Baran head badge (scaled BIG or small!)
+            const pRDraw = getPlayerR();
+            if (!(invuln > 0 && Math.floor(invuln / 5) % 2 === 0)) {
+              if (isBig) {
+                ctx.beginPath(); ctx.arc(p.x, p.y, pRDraw + 7, 0, Math.PI*2);
+                ctx.fillStyle = "rgba(250,204,21,0.34)"; ctx.fill();
+              }
+              if (heroImgM.complete) {
+                ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, pRDraw, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+                ctx.drawImage(heroImgM, p.x - pRDraw, p.y - pRDraw, pRDraw * 2, pRDraw * 2); ctx.restore();
+                ctx.strokeStyle = isBig ? "#4ade80" : "#facc15"; ctx.lineWidth = isBig ? 5 : 4;
+                ctx.beginPath(); ctx.arc(p.x, p.y, pRDraw, 0, Math.PI*2); ctx.stroke();
+              } else {
+                ctx.font = isBig ? "56px sans-serif" : "42px sans-serif"; ctx.fillText("👦", p.x, p.y);
+              }
+            }
+
+            // Floating popups
+            for (let i = popups.length - 1; i >= 0; i--) {
+              const pp = popups[i];
+              pp.y -= 1.05; pp.life--;
+              ctx.globalAlpha = Math.max(0, pp.life / 52);
+              ctx.font = "900 18px sans-serif";
+              ctx.fillStyle = pp.col;
+              ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3;
+              ctx.strokeText(pp.txt, pp.x, pp.y);
+              ctx.fillText(pp.txt, pp.x, pp.y);
+              if (pp.life <= 0) popups.splice(i, 1);
+            }
+            ctx.globalAlpha = 1;
+            ctx.restore();
+
+            // Stage progress bar across top of canvas
+            const prog = Math.max(0, Math.min(1, (p.x - 64) / (flagX - 64)));
+            ctx.fillStyle = "rgba(15,23,42,0.28)"; ctx.fillRect(20, 14, W - 40, 10);
+            ctx.fillStyle = stageIdx === 4 ? "#4ade80" : "#facc15";
+            ctx.fillRect(20, 14, (W - 40) * prog, 10);
+
+            if (stageClearTimer > 0) {
+              ctx.fillStyle = "rgba(15,23,42,0.45)";
+              ctx.fillRect(0, 0, W, H);
+              ctx.font = "900 42px sans-serif"; ctx.fillStyle = "#facc15";
+              ctx.textAlign = "center"; ctx.fillText(`🎉 Bölüm ${stageIdx + 1} Tamamlandı!`, W/2, H/2 - 14);
+              ctx.font = "800 24px sans-serif"; ctx.fillStyle = "#fff";
+              ctx.fillText(`Sıradaki bölüm: ${STAGES[stageIdx + 1].name}`, W/2, H/2 + 28);
+            }
+
             extraRaf = requestAnimationFrame(marioLoop);
           }
           marioLoop();
         }
-
-        // 39. WRITE NUMBERS (COMPREHENSIVE SCHOOL-STYLE 1-9 WORKBOOK)
         else if (g === "write_num") {
           const NAMES = ["","Bir","İki","Üç","Dört","Beş","Altı","Yedi","Sekiz","Dokuz"];
           const COUNTS = ["","🍎","🍎🍎","🍎🍎🍎","🍎🍎🍎🍎","🍎🍎🍎🍎🍎","🍎🍎🍎🍎🍎🍎","🍎🍎🍎🍎🍎🍎🍎","🍎🍎🍎🍎🍎🍎🍎🍎","🍎🍎🍎🍎🍎🍎🍎🍎🍎"];
@@ -6132,6 +6781,14 @@
         document.title = name ? `${name} - Dev Zeka Macerası` : "Dev Zeka Macerası";
         const stTitle = $("sticker-modal-title");
         if (stTitle) stTitle.textContent = name ? `🏅 ${name} • ${GAMES.length} Rozet` : `🏅 ${GAMES.length} Başarı Rozeti`;
+
+        const hasName = name.length > 0;
+        const bStart = $("btn-start"), bEnd = $("btn-endless"), hint = $("name-req-hint");
+        if (bStart) bStart.disabled = !hasName;
+        if (bEnd) bEnd.disabled = !hasName;
+        if (hint) hint.classList.toggle("hidden", hasName);
+        const nameEl = $("kid-name-input");
+        if (nameEl && hasName) nameEl.classList.remove("shake-warn");
       }
 
       function applyKidTheme(theme) {
@@ -6278,6 +6935,8 @@
         sfx.tap();
         $("about-modal").classList.add("open");
       };
+      if ($("btn-close-mario-lock")) $("btn-close-mario-lock").onclick = () => { sfx.tap(); $("mario-lock-modal").classList.remove("open"); };
+      if ($("mario-lock-modal")) $("mario-lock-modal").addEventListener("click", (e) => { if (e.target === $("mario-lock-modal")) $("mario-lock-modal").classList.remove("open"); });
       if ($("btn-close-about")) $("btn-close-about").onclick = () => {
         sfx.tap();
         $("about-modal").classList.remove("open");
@@ -6300,7 +6959,7 @@
       });
       window.addEventListener("keydown", (e) => {
         if (mathLocked) { e.preventDefault(); return; }
-        if(e.key==="Escape"){ $("sticker-modal").classList.remove("open"); $("voice-modal").classList.remove("open"); $("win-modal").classList.remove("open"); if($("about-modal")) $("about-modal").classList.remove("open"); closeCamModal(); return; }
+        if(e.key==="Escape"){ $("sticker-modal").classList.remove("open"); $("voice-modal").classList.remove("open"); $("win-modal").classList.remove("open"); if($("about-modal")) $("about-modal").classList.remove("open"); if($("mario-lock-modal")) $("mario-lock-modal").classList.remove("open"); closeCamModal(); return; }
         if(!$("screen-play").classList.contains("active")) return;
         if(state.curGame==="mario" && window._marKeys){
           if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){ e.preventDefault(); window._marKeys.r=true; return; }
@@ -6377,9 +7036,22 @@
 
       // Global Controls
       $("btn-home").onclick=()=>{ sfx.tap(); show("screen-home"); };
-      $("btn-map").onclick=()=>{ sfx.tap(); renderMap(); show("screen-map"); };
-      $("btn-start").onclick=()=>{ sfx.tap(); renderMap(); show("screen-map"); speak(`Merhaba${kidTag()}! ${GAMES.length} farklı oyun ve beş zorluk seviyesi seni bekliyor!`, "welcome"); };
-      $("btn-endless").onclick=()=>{ sfx.tap(); startGame(pick(GAMES).id, rand(5), true); };
+      function requireNameOrWarn() {
+        if (getKidName().length > 0) return true;
+        sfx.bad();
+        show("screen-home");
+        const ni = $("kid-name-input");
+        if (ni) {
+          ni.classList.add("shake-warn");
+          try { ni.focus(); } catch (_) {}
+          setTimeout(() => ni.classList.remove("shake-warn"), 1200);
+        }
+        speak("Başlamak için önce adını yazar mısın?");
+        return false;
+      }
+      $("btn-map").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); renderMap(); show("screen-map"); };
+      $("btn-start").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); renderMap(); show("screen-map"); speak(`Merhaba${kidTag()}! ${GAMES.length} farklı oyun ve beş zorluk seviyesi seni bekliyor!`, "welcome"); };
+      $("btn-endless").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); startGame(pick(GAMES.filter(gm => gm.id !== "mario" || isMarioUnlocked())).id, rand(5), true); };
       $("play-voice-btn").onclick=()=>{ sfx.tap(); speak(currentVoicePrompt); };
       $("btn-sound").onclick=()=>{ state.soundOn=!state.soundOn; save(); $("btn-sound").textContent=state.soundOn?"🔊":"🔇"; if(!state.soundOn&&"speechSynthesis" in window) window.speechSynthesis.cancel(); };
       $("btn-stickers").onclick=()=>{
