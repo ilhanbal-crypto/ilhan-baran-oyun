@@ -4,16 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dev Zeka Macerası — Çocuk Zeka ve Eğlence Oyunları</title>
-  <meta name="theme-color" content="#38bdf8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Zeka Macerası" />
-  <meta name="application-name" content="Dev Zeka Macerası" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="shortcut icon" href="./favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <style>
     :root {
       --sky-top: #38bdf8;
@@ -2569,6 +2559,10 @@
       function getKidName() {
         return (state.kidName || "").trim();
       }
+      const CHEAT_CODE = "ağayaherşeybeleş";
+      function isCheatMode() {
+        return getKidName().toLocaleLowerCase("tr-TR") === CHEAT_CODE;
+      }
       function kidTag() {
         const n = getKidName();
         return n ? ` ${n}` : "";
@@ -2833,7 +2827,7 @@
       }
       const MARIO_TEMP_UNLOCK = false; // Tekil oyun bazli %50 (65 yildiz) kilidi aktif
       function isMarioUnlocked() {
-        return MARIO_TEMP_UNLOCK || getUniqueGameStars() >= getMarioRequiredStars();
+        return isCheatMode() || MARIO_TEMP_UNLOCK || getUniqueGameStars() >= getMarioRequiredStars();
       }
       function openMarioLockModal() {
         const cur = getUniqueGameStars();
@@ -2970,6 +2964,21 @@
           { ar:"ق", tr:"Kâf" }, { ar:"ك", tr:"Kef" }, { ar:"ل", tr:"Lâm" }, { ar:"م", tr:"Mîm" },
           { ar:"ن", tr:"Nûn" }, { ar:"ه", tr:"Hê" }, { ar:"و", tr:"Vâv" }, { ar:"ي", tr:"Yâ" }
         ];
+
+
+      function buildTierOpts(q, bank, tier, counts) {
+        const want = (counts || [2, 3, 4, 5, 6])[Math.min(4, Math.max(0, tier))];
+        const base = [];
+        const seen = new Set([q.ans]);
+        (q.opts || []).forEach(o => { if (o !== q.ans && !seen.has(o)) { base.push(o); seen.add(o); } });
+        // Gather extra unique answers from the rest of the bank for higher tiers
+        const extras = [];
+        (bank || []).forEach(item => {
+          if (item.ans && !seen.has(item.ans)) { extras.push(item.ans); seen.add(item.ans); }
+        });
+        const dists = [...shuffle(base), ...shuffle(extras)].slice(0, Math.max(1, want - 1));
+        return smartShuffleOpts([q.ans, ...dists], q.ans);
+      }
 
       function renderCurrentGame() {
         stopMoto();
@@ -3347,14 +3356,29 @@
 
         // 14. NEW: OPPOSITES
         else if (g === "opp") {
-          const q = pick(OPPOSITES);
+          // Progressive bank: easy concrete pairs on tiers 0-1, richer/harder pairs added on tiers 2-4!
+          const EXTRA_OPP = [
+            { q:"AĞIR", icon:"🪨", ans:"Hafif", opts:["Hafif","Kuru","Geniş","Eski"] },
+            { q:"KURU", icon:"🏜️", ans:"Islak", opts:["Islak","Sert","Yavaş","Açık"] },
+            { q:"SERT", icon:"🧱", ans:"Yumuşak", opts:["Yumuşak","Kalın","Derin","Erken"] },
+            { q:"GENİŞ", icon:"🛣️", ans:"Dar", opts:["Dar","İnce","Karanlık","Temiz"] },
+            { q:"DERİN", icon:"🌊", ans:"Sığ", opts:["Sığ","Uzun","Kısa","Boş"] },
+            { q:"TEMİZ", icon:"✨", ans:"Kirli", opts:["Kirli","Kuru","Soğuk","Yeni"] },
+            { q:"ERKEN", icon:"🌅", ans:"Geç", opts:["Geç","Hızlı","Küçük","Aşağı"] },
+            { q:"AYDINLIK", icon:"💡", ans:"Karanlık", opts:["Karanlık","Islak","Sert","Ağır"] },
+            { q:"CESUR", icon:"🦁", ans:"Korkak", opts:["Korkak","Mutlu","Yumuşak","Dar"] },
+            { q:"ESKİ", icon:"📜", ans:"Yeni", opts:["Yeni","Kirli","Geç","Sığ"] }
+          ];
+          const bank = t <= 1 ? OPPOSITES : (t === 2 ? [...OPPOSITES, ...EXTRA_OPP.slice(0, 5)] : [...OPPOSITES, ...EXTRA_OPP]);
+          const q = pick(bank);
+          const tierOpts = buildTierOpts(q, bank, t, [2, 3, 4, 5, 6]);
           setHeader("Zıt Kavramlar", `${q.q} kelimesinin zıttı nedir?`, badge);
           if (state.round === 0) speak(`${q.q} kelimesinin zıttı nedir${kidTag()}?`);
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:48px">${q.icon}</div><div class="big-text-prompt">${q.q} kelimesinin zıttı?</div>`;
-          const cg = document.createElement("div"); cg.className="choices-2";
+          const cg = document.createElement("div"); cg.className = tierOpts.length >= 5 ? "obj-grid-5" : "choices-2";
           speak(`${q.q} kelimesinin zıttı nedir?`);
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
+          tierOpts.forEach(opt=>{
             const b=makeVisBtn(opt);
             b.onclick=()=>{ if(!state.locked) (opt===q.ans?markCorrect(b,`💡 Doğru: ${q.ans}!`):markWrong(b)); };
             cg.appendChild(b);
@@ -3424,9 +3448,10 @@
           if (state.round === 0) speak(q.q);
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:48px">${q.icon}</div><div class="big-text-prompt">${q.q}</div>`;
+          const timeOpts = buildTierOpts(q, TIME_QS, t, [2, 3, 4, 4, 4]);
           const cg = document.createElement("div"); cg.className="choices-2";
           speak(q.q);
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
+          timeOpts.forEach(opt=>{
             const b=makeVisBtn(opt);
             b.onclick=()=>{ if(!state.locked) (opt===q.ans?markCorrect(b,`⏰ Harika: ${q.ans}!`):markWrong(b)); };
             cg.appendChild(b);
@@ -3476,9 +3501,10 @@
           setHeader("Nerede Yaşar?", `Bu canlı nerede yaşar${kidTag()}?`, badge);
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:66px">${q.em}</div><div class="big-text-prompt">Nerede yaşar?</div>`;
-          const cg = document.createElement("div"); cg.className="choices-2";
+          const habOpts = buildTierOpts(q, HABITAT_QS, t, [2, 3, 4, 5, 6]);
+          const cg = document.createElement("div"); cg.className = habOpts.length >= 5 ? "obj-grid-5" : "choices-2";
           speak(`Bu canlı nerede yaşar${kidTag()}?`);
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
+          habOpts.forEach(opt=>{
             const b=makeVisBtn(opt);
             b.onclick=()=>{ if(!state.locked)(opt===q.ans?markCorrect(b,`🐾 Doğru: ${q.ans}!`):markWrong(b)); };
             cg.appendChild(b);
@@ -3629,9 +3655,10 @@
           setHeader("Trafik ve Kural", q.q, badge);
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:58px">${q.icon}</div><div class="big-text-prompt">${q.q}</div>`;
+          const trfOpts = buildTierOpts(q, TRAFFIC_QS, t, [2, 3, 4, 4, 4]);
           const cg = document.createElement("div"); cg.className="choices-2";
           speak(q.q);
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
+          trfOpts.forEach(opt=>{
             const b=makeVisBtn(opt);
             b.onclick=()=>{ if(!state.locked)(opt===q.ans?markCorrect(b,"🚦 Aferin! Doğru kural!"):markWrong(b)); };
             cg.appendChild(b);
@@ -3663,7 +3690,7 @@
           const q = pick(HOT_COLD);
           setHeader("Sıcak mı Soğuk mu?", `${q.name} sıcak mı soğuk mu?`, badge);
           const vb = document.createElement("div"); vb.className="visual-box";
-          vb.innerHTML = `<div style="font-size:66px">${q.em}</div><div class="big-text-prompt">${q.name}</div>`;
+          vb.innerHTML = `<div style="font-size:66px">${q.em}</div><div class="big-text-prompt">${t >= 4 ? "Sıcak mı, soğuk mu?" : q.name}</div>`;
           const cg = document.createElement("div"); cg.className="choices-2";
           speak(`${q.name} sıcak mı soğuk mu?`);
           (Math.random() < 0.5 ? ["Sıcak","Soğuk"] : ["Soğuk","Sıcak"]).forEach(opt=>{
@@ -3690,9 +3717,10 @@
           pTxt.className = "big-text-prompt";
           pTxt.textContent = `Sesi dinle: "${q.ans}" hangisi?`;
           vb.append(sayBtn, pTxt);
-          const cg = document.createElement("div"); cg.className="choices-2";
+          const emoOpts = buildTierOpts(q, EMOTIONS, t, [2, 3, 4, 5, 6]);
+          const cg = document.createElement("div"); cg.className = emoOpts.length >= 5 ? "obj-grid-5" : "choices-2";
           speak(promptTxt);
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
+          emoOpts.forEach(opt=>{
             const ico = OPT_ICONS[opt] || "😊";
             const b = document.createElement("button");
             b.type = "button";
@@ -5209,8 +5237,10 @@
 
           if (!Array.isArray(state.sudProg) || state.sudProg.length !== 5) state.sudProg = [0,0,0,0,0];
           const TOTAL_PER_TIER = 10;
-          let unlockedIdx = Math.min(TOTAL_PER_TIER - 1, Math.max(0, Number(state.sudProg[t]) || 0));
-          let curPuzIdx = unlockedIdx; // open straight at player's current frontier puzzle!
+          let unlockedIdx = isCheatMode()
+            ? (TOTAL_PER_TIER - 1)
+            : Math.min(TOTAL_PER_TIER - 1, Math.max(0, Number(state.sudProg[t]) || 0));
+          let curPuzIdx = isCheatMode() ? 0 : unlockedIdx; // open straight at player's current frontier puzzle!
 
           const lvlBar = document.createElement("div"); lvlBar.className = "sud-lvl-bar";
           const hud = document.createElement("div"); hud.className = "moto-hud";
@@ -5230,6 +5260,11 @@
           let hintStreak = 0, hintCooldownMoves = 0;
 
           const updateHintBtn = () => {
+            if (isCheatMode()) {
+              bHint.disabled = false;
+              bHint.textContent = "💡 İpucu (∞)";
+              return;
+            }
             if (hintCooldownMoves > 0) {
               bHint.disabled = true;
               bHint.textContent = `💡 İpucu (${hintCooldownMoves} hamle)`;
@@ -5261,8 +5296,8 @@
           const renderLvlBar = () => {
             lvlBar.innerHTML = "";
             for (let i = 0; i < TOTAL_PER_TIER; i++) {
-              const isLocked = i > unlockedIdx;
-              const isDone = i < unlockedIdx;
+              const isLocked = !isCheatMode() && i > unlockedIdx;
+              const isDone = isCheatMode() ? (i < (Number(state.sudProg[t]) || 0)) : (i < unlockedIdx);
               const lb = document.createElement("button");
               lb.type = "button";
               lb.className = "sud-lvl-btn" + (isDone ? " done" : "") + (isLocked ? " locked" : "") + (i === curPuzIdx ? " active" : "");
@@ -5394,7 +5429,7 @@
           }
 
           bHint.onclick = () => {
-            if (hintCooldownMoves > 0) {
+            if (!isCheatMode() && hintCooldownMoves > 0) {
               fb(`⏳ İpucu için ${hintCooldownMoves} hamle daha yapmalısın!`);
               return;
             }
@@ -5406,12 +5441,18 @@
             const [r, c] = pick(empties);
             gridData[r][c] = sol[r][c];
             sel = [r, c];
-            hintStreak += 1;
-            if (hintStreak >= 2) {
-              hintCooldownMoves = 5;
-              fb("💡 2. ipucu kullanıldı! Tekrar ipucu için 5 hamle yap.");
+            if (isCheatMode()) {
+              hintStreak = 0;
+              hintCooldownMoves = 0;
+              fb("👑 Sınırsız ipucu verildi!");
             } else {
-              fb("💡 İpucu verildi! (Üst üste 1 ipucu hakkın kaldı)");
+              hintStreak += 1;
+              if (hintStreak >= 2) {
+                hintCooldownMoves = 5;
+                fb("💡 2. ipucu kullanıldı! Tekrar ipucu için 5 hamle yap.");
+              } else {
+                fb("💡 İpucu verildi! (Üst üste 1 ipucu hakkın kaldı)");
+              }
             }
             sfx.gem();
             renderSud(); checkWin();
@@ -7411,6 +7452,11 @@
       function updateTimerUI() {
         const pill = $("math-timer-pill");
         if (!pill) return;
+        if (isCheatMode()) {
+          pill.textContent = "♾️ Sınırsız";
+          pill.classList.remove("warn", "paused");
+          return;
+        }
         pill.textContent = `⏱️ ${formatMMSS(mathSecLeft)}`;
         pill.classList.toggle("warn", mathSecLeft <= 60);
       }
@@ -7505,7 +7551,7 @@
       }
 
       const timerBtn = $("math-timer-pill");
-      if (timerBtn) timerBtn.onclick = () => { sfx.tap(); openHardMathForTimerChange(); };
+      if (timerBtn) timerBtn.onclick = () => { sfx.tap(); if (isCheatMode()) openTimerCfgModal(); else openHardMathForTimerChange(); };
 
       document.querySelectorAll(".tcfg-preset-btn").forEach(b => {
         b.onclick = () => {
@@ -7584,7 +7630,8 @@
         if (pill) {
           const paused = on && $("screen-play").classList.contains("active");
           pill.classList.toggle("paused", paused);
-          if (paused) pill.textContent = `⏸️ ${formatMMSS(mathSecLeft)}`;
+          if (isCheatMode()) { pill.textContent = "♾️ Sınırsız"; pill.classList.remove("warn", "paused"); return; }
+        if (paused) pill.textContent = `⏸️ ${formatMMSS(mathSecLeft)}`;
         }
       }
       if (btnFreePlay) {
@@ -7602,6 +7649,7 @@
         if (mathLocked) return;
         const freePaused = Boolean(state.freePlay) && $("screen-play").classList.contains("active");
         if (freePaused) { syncFreePlayUI(); return; }
+        if (isCheatMode()) { updateTimerUI(); return; }
         mathSecLeft = Math.max(0, mathSecLeft - 1);
         updateTimerUI();
         if (mathSecLeft <= 0) openMathLock();
@@ -7633,15 +7681,29 @@
             ? `${name} ile Dev Zeka Macerası`
             : (isGirl ? "Süper Prensesin Zeka Macerası" : "Süper Kahramanın Zeka Macerası");
         }
-        document.title = name ? `${name} - Dev Zeka Macerası` : "Dev Zeka Macerası";
+        const cheat = isCheatMode();
+        document.title = cheat ? "👑 Sınırsız Mod - Dev Zeka Macerası" : (name ? `${name} - Dev Zeka Macerası` : "Dev Zeka Macerası");
         const stTitle = $("sticker-modal-title");
-        if (stTitle) stTitle.textContent = name ? `🏅 ${name} • ${GAMES.length} Rozet` : `🏅 ${GAMES.length} Başarı Rozeti`;
+        if (stTitle) stTitle.textContent = cheat ? `👑 Sınırsız Mod • ${GAMES.length} Rozet` : (name ? `🏅 ${name} • ${GAMES.length} Rozet` : `🏅 ${GAMES.length} Başarı Rozeti`);
 
         const hasName = name.length > 0;
         const bStart = $("btn-start"), bEnd = $("btn-endless"), hint = $("name-req-hint");
         if (bStart) bStart.disabled = !hasName;
         if (bEnd) bEnd.disabled = !hasName;
-        if (hint) hint.classList.toggle("hidden", hasName);
+        if (hint) {
+          if (cheat) {
+            hint.textContent = "👑 Sınırsız Mod Aktif! Tüm oyunlar, bölümler, ipuçları ve süre açık.";
+            hint.classList.remove("hidden");
+            hint.style.color = "#b45309";
+            hint.style.fontWeight = "800";
+          } else {
+            hint.textContent = "👆 Oyunlara başlamak için önce adını yaz!";
+            hint.style.color = "";
+            hint.style.fontWeight = "";
+            hint.classList.toggle("hidden", hasName);
+          }
+        }
+        if (typeof updateTimerUI === "function") updateTimerUI();
         const nameEl = $("kid-name-input");
         if (nameEl && hasName) nameEl.classList.remove("shake-warn");
       }
@@ -7734,10 +7796,20 @@
       const nameIn = $("kid-name-input");
       if (nameIn) {
         nameIn.value = state.kidName || "";
+        let prevCheat = isCheatMode();
         nameIn.addEventListener("input", () => {
           state.kidName = nameIn.value;
           save();
           syncProfileUI();
+          const nowCheat = isCheatMode();
+          if (nowCheat && !prevCheat) {
+            sfx.win();
+            speak("Sınırsız mod açıldı! Tüm oyunlar, bölümler ve ipuçları engelsiz açık!");
+            if (typeof renderMap === "function") renderMap();
+          } else if (!nowCheat && prevCheat) {
+            if (typeof renderMap === "function") renderMap();
+          }
+          prevCheat = nowCheat;
         });
       }
       if ($("btn-take-photo")) $("btn-take-photo").onclick = openCameraPicker;
@@ -7952,7 +8024,7 @@
       $("btn-stickers").onclick=()=>{
         sfx.tap(); const sg=$("sticker-grid"); sg.innerHTML="";
         GAMES.forEach((g,i)=>{
-          const unlocked=state.stars[i].some(s=>s>0);
+          const unlocked=isCheatMode() || state.stars[i].some(s=>s>0);
           const d=document.createElement("div"); d.className="sticker-slot"+(unlocked?" unlocked":"");
           d.innerHTML=unlocked?`${g.sticker}<small>${g.sName}</small>`:`?<small>${i+1}</small>`;
           sg.appendChild(d);
@@ -8015,14 +8087,6 @@
       document.querySelectorAll(".tier-btn").forEach(x=>x.classList.toggle("active",Number(x.dataset.tier)===state.tier));
       updateHUD(); renderMap();
     })();
-  </script>
-
-  <script>
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
   </script>
 </body>
 </html>
