@@ -1897,6 +1897,112 @@
     }
     .rec-list { max-height: 310px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
 
+
+    /* === SUDOKU MOBILE OVERLAP-FREE LAYOUT & HINT COOLDOWN === */
+    .sud-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 3px !important;
+      width: 100% !important;
+      max-width: 480px !important;
+      margin: 8px auto 12px !important;
+      padding: 6px !important;
+      background: #0284c7 !important;
+      border-radius: 16px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+    .sud-grid.sz6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      max-width: 520px !important;
+    }
+    .sud-cell {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      aspect-ratio: 1 / 1 !important;
+      font-size: 28px !important;
+      font-size: clamp(18px, 6.2vw, 38px) !important;
+      overflow: hidden !important;
+    }
+    .sud-grid.sz6 .sud-cell {
+      font-size: 22px !important;
+      font-size: clamp(15px, 4.4vw, 28px) !important;
+    }
+    .sud-cell.br {
+      margin-right: 0 !important;
+      border-right: 4px solid #0369a1 !important;
+    }
+    .sud-cell.bb {
+      margin-bottom: 0 !important;
+      border-bottom: 4px solid #0369a1 !important;
+    }
+    .sud-pick-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      margin: 6px auto 10px !important;
+    }
+    .sud-pick-btn {
+      flex: 0 1 56px !important;
+      min-width: 46px !important;
+      height: 52px !important;
+      font-size: 24px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .sud-lvl-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+      width: 100%; max-width: 560px; margin: 4px auto 8px;
+    }
+    .sud-lvl-btn {
+      padding: 5px 10px; border-radius: 999px; border: 2px solid #bae6fd;
+      background: #f0f9ff; color: #0369a1; font-size: 12px; font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .sud-lvl-btn.active {
+      background: #0284c7; color: #fff; border-color: #075985;
+    }
+    body.theme-girl .sud-lvl-btn.active { background: #db2777; border-color: #9d174d; }
+    @media (max-width: 420px) {
+      .sud-grid { padding: 4px !important; gap: 2px !important; }
+      .sud-cell.br { border-right-width: 3px !important; }
+      .sud-cell.bb { border-bottom-width: 3px !important; }
+      .sud-pick-btn { flex: 0 1 46px !important; height: 46px !important; font-size: 21px !important; }
+    }
+    @supports not (aspect-ratio: 1 / 1) {
+      .sud-cell { height: 52px !important; }
+      .sud-grid.sz6 .sud-cell { height: 42px !important; }
+    }
+    .arc-btn:disabled {
+      opacity: 0.48 !important; cursor: not-allowed !important; filter: grayscale(0.5);
+    }
+
+
+    .sud-lvl-btn.locked {
+      background: #e2e8f0 !important; color: #64748b !important;
+      border-color: #cbd5e1 !important; cursor: not-allowed !important;
+    }
+    .sud-lvl-btn.done {
+      background: #dcfce7; color: #166534; border-color: #4ade80;
+    }
+    .sud-lvl-btn.done.active {
+      background: #16a34a; color: #fff; border-color: #14532d;
+    }
+
   </style>
 </head>
 <body>
@@ -2429,7 +2535,7 @@
       const starsMatrix = GAMES.map(() => [0,0,0,0,0]);
       const state = Object.assign({
         theme: "mixed", soundOn: true, tier: 0, streak: 0, stars: starsMatrix,
-        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
+        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, sudProg: [0,0,0,0,0], kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
       }, loadSaved(), {
         endless: false, freePlay: false, curGame: null, curTier: 0, round: 0, totalRounds: 5,
         mistakes: 0, locked: false, mazeGrid: [], mazePos: [0,0],
@@ -2451,7 +2557,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             theme: state.theme, soundOn: state.soundOn, tier: state.tier,
             stars: state.stars, voiceRate: state.voiceRate, voiceName: state.voiceName,
-            voiceGender: state.voiceGender, voiceMode: state.voiceMode, customClips: state.customClips, customVol: state.customVol, customFx: state.customFx,
+            voiceGender: state.voiceGender, voiceMode: state.voiceMode, customClips: state.customClips, customVol: state.customVol, customFx: state.customFx, sudProg: state.sudProg,
             mathMinutes: state.mathMinutes, kidTheme: state.kidTheme,
             kidName: state.kidName, kidPhoto: state.kidPhoto, silIdx: state.silIdx
           }));
@@ -5038,14 +5144,23 @@
 
         // 35. MINI SUDOKU (MAX SIZE • 4x4 & 6x6)
         else if (g === "sudoku") {
-          const isSix = t >= 3;
-          const sz = isSix ? 6 : 4;
-          const boxR = 2, boxC = isSix ? 3 : 2;
-          const useEmoji = t <= 1;
-          const syms = isSix
-            ? ["1","2","3","4","5","6"]
-            : (useEmoji ? ["🦖","🚗","⭐","🍎"] : ["1","2","3","4"]);
-
+          // 5 difficulty tiers x 10 sequential puzzles = 50 distinct Sudoku levels!
+          // Must finish puzzle k before puzzle k+1 unlocks. Tier strictly matches size & blanks.
+          const TIER_CFGS = [
+            { sz:4, boxR:2, boxC:2, emoji:true,  baseBlanks:4,  step:0.15, label:"4×4 Emoji" },
+            { sz:4, boxR:2, boxC:2, emoji:true,  baseBlanks:6,  step:0.15, label:"4×4 Kolay" },
+            { sz:4, boxR:2, boxC:2, emoji:false, baseBlanks:7,  step:0.25, label:"4×4 Orta" },
+            { sz:6, boxR:2, boxC:3, emoji:false, baseBlanks:12, step:0.45, label:"6×6 Zor" },
+            { sz:6, boxR:2, boxC:3, emoji:false, baseBlanks:17, step:0.45, label:"6×6 Usta" }
+          ];
+          const tCfg = TIER_CFGS[Math.min(4, Math.max(0, t))];
+          const sz = tCfg.sz, boxR = tCfg.boxR, boxC = tCfg.boxC;
+          const EMOJI_SETS = [
+            ["🦖","🚗","⭐","🍎"],
+            ["🌟","🎈","🐱","🍕"],
+            ["🍓","🍌","🍇","🍊"],
+            ["🐶","🐸","🦄","🌸"]
+          ];
           const BASE4 = [
             [0,1,2,3],
             [2,3,0,1],
@@ -5060,25 +5175,55 @@
             [2,0,1,5,3,4],
             [5,3,4,2,0,1]
           ];
-          const perm = shuffle(Array.from({length: sz}, (_, i) => i));
-          const sol = (isSix ? BASE6 : BASE4).map(r => r.map(v => perm[v]));
-          const blanks = [4, 6, 8, 12, 16][t];
-          const gridData = sol.map(r => r.slice());
-          const given = Array.from({length: sz}, () => Array(sz).fill(true));
-          shuffle(Array.from({length: sz*sz}, (_, i) => i)).slice(0, blanks).forEach(idx => {
-            const r = Math.floor(idx / sz), c = idx % sz;
-            gridData[r][c] = -1; given[r][c] = false;
-          });
-          let sel = null;
 
-          setHeader("Mini Sudoku", `${sz}×${sz} tabloda her satır ve sütunda her şekil 1 kez olsun!`, badge);
+          // Deterministic PRNG per (tier, puzzleIdx) so all 10 puzzles per tier are distinct & stable!
+          const seededRng = (seed) => {
+            let s = (seed >>> 0) || 1;
+            return () => {
+              s = (s * 1664525 + 1013904223) >>> 0;
+              return s / 4294967296;
+            };
+          };
+          const sShuffle = (arr, rng) => {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+              const j = Math.floor(rng() * (i + 1));
+              const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+            }
+            return a;
+          };
+
+          if (!Array.isArray(state.sudProg) || state.sudProg.length !== 5) state.sudProg = [0,0,0,0,0];
+          const TOTAL_PER_TIER = 10;
+          let unlockedIdx = Math.min(TOTAL_PER_TIER - 1, Math.max(0, Number(state.sudProg[t]) || 0));
+          let curPuzIdx = unlockedIdx; // open straight at player's current frontier puzzle!
+
+          const lvlBar = document.createElement("div"); lvlBar.className = "sud-lvl-bar";
           const hud = document.createElement("div"); hud.className = "moto-hud";
+          const chChip = document.createElement("span"); chChip.className = "hud-chip";
           const remChip = document.createElement("span"); remChip.className = "hud-chip active";
-          hud.appendChild(remChip);
+          hud.append(chChip, remChip);
 
           const board = document.createElement("div");
-          board.className = "sud-grid" + (isSix ? " sz6" : "");
+          board.className = "sud-grid" + (sz === 6 ? " sz6" : "");
           const pickRow = document.createElement("div"); pickRow.className = "sud-pick-row";
+          const actRow = document.createElement("div"); actRow.className = "arc-ctrls";
+          const bHint = document.createElement("button"); bHint.type = "button"; bHint.className = "arc-btn orange";
+          const bErase = document.createElement("button"); bErase.type = "button"; bErase.className = "arc-btn"; bErase.textContent = "⌫ Sil";
+          actRow.append(bHint, bErase);
+
+          let syms = [], sol = [], gridData = [], given = [], sel = null;
+          let hintStreak = 0, hintCooldownMoves = 0;
+
+          const updateHintBtn = () => {
+            if (hintCooldownMoves > 0) {
+              bHint.disabled = true;
+              bHint.textContent = `💡 İpucu (${hintCooldownMoves} hamle)`;
+            } else {
+              bHint.disabled = false;
+              bHint.textContent = hintStreak > 0 ? `💡 İpucu (${2 - hintStreak} kaldı)` : "💡 İpucu";
+            }
+          };
 
           const hasConflict = (r, c, val) => {
             for (let i = 0; i < sz; i++) {
@@ -5094,16 +5239,56 @@
           };
 
           const updateRem = () => {
-            const left = gridData.flat().filter(v => v < 0).length;
+            let left = 0;
+            for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) if (gridData[r][c] < 0) left++;
             remChip.textContent = `🧩 Kalan: ${left}`;
           };
 
+          const renderLvlBar = () => {
+            lvlBar.innerHTML = "";
+            for (let i = 0; i < TOTAL_PER_TIER; i++) {
+              const isLocked = i > unlockedIdx;
+              const isDone = i < unlockedIdx;
+              const lb = document.createElement("button");
+              lb.type = "button";
+              lb.className = "sud-lvl-btn" + (isDone ? " done" : "") + (isLocked ? " locked" : "") + (i === curPuzIdx ? " active" : "");
+              lb.textContent = isLocked ? `🔒 ${i + 1}` : (isDone ? `✅ ${i + 1}` : `${i + 1}`);
+              lb.title = isLocked ? `${i}. bulmacayı bitirmeden açılamaz!` : `${TIER_NAMES[t]} • Bulmaca ${i + 1} / ${TOTAL_PER_TIER}`;
+              lb.onclick = () => {
+                if (isLocked) {
+                  sfx.bad();
+                  fb(`🔒 Önce ${unlockedIdx + 1}. bulmacayı tamamla!`);
+                  return;
+                }
+                sfx.tap();
+                loadPuzzle(i);
+              };
+              lvlBar.appendChild(lb);
+            }
+          };
+
           const checkWin = () => {
-            const allFilled = gridData.flat().every(v => v >= 0);
-            const anyBad = gridData.some((row, rr) => row.some((v, cc) => hasConflict(rr, cc, v)));
+            let allFilled = true, anyBad = false;
+            for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+              if (gridData[r][c] < 0) allFilled = false;
+              else if (hasConflict(r, c, gridData[r][c])) anyBad = true;
+            }
             if (allFilled && !anyBad) {
-              sfx.ok(); confetti(28);
-              markCorrect(null, "🧠 Süpersin! Sudokuyu tamamen çözdün!");
+              sfx.ok(); confetti(36);
+              if (curPuzIdx >= unlockedIdx && unlockedIdx < TOTAL_PER_TIER - 1) {
+                unlockedIdx = curPuzIdx + 1;
+                state.sudProg[t] = unlockedIdx;
+                save();
+              }
+              if (curPuzIdx < TOTAL_PER_TIER - 1) {
+                fb(`🎉 Harika! ${curPuzIdx + 1}. bulmaca bitti, ${curPuzIdx + 2}. açılıyor...`);
+                speak(`Harika! ${curPuzIdx + 1}. bulmaca tamamlandı!`);
+                setTimeout(() => {
+                  if (state.curGame === "sudoku") loadPuzzle(curPuzIdx + 1);
+                }, 1100);
+              } else {
+                markCorrect(null, `🏆 Muhteşem! ${TIER_NAMES[t]} seviyesindeki 10 sudokunun tamamını çözdün!`);
+              }
             }
           };
 
@@ -5128,24 +5313,77 @@
               board.appendChild(btn);
             }
             updateRem();
+            updateHintBtn();
           };
 
-          syms.forEach((sym, val) => {
-            const pb = document.createElement("button"); pb.type = "button"; pb.className = "sud-pick-btn";
-            pb.textContent = sym;
-            pb.onclick = () => {
-              if (!sel) { fb("Önce boş bir kutuya dokun!"); return; }
-              const [r, c] = sel;
-              gridData[r][c] = val;
-              tone(hasConflict(r, c, val) ? 240 : 620, 0.06);
-              renderSud(); checkWin();
-            };
-            pickRow.appendChild(pb);
-          });
+          const onPlayerMove = () => {
+            if (hintCooldownMoves > 0) {
+              hintCooldownMoves -= 1;
+              if (hintCooldownMoves === 0) {
+                hintStreak = 0;
+                fb("💡 İpucu yeniden açıldı!");
+              }
+            } else if (hintStreak > 0) {
+              hintStreak = 0;
+            }
+            updateHintBtn();
+          };
 
-          const actRow = document.createElement("div"); actRow.className = "arc-ctrls";
-          const bHint = document.createElement("button"); bHint.type = "button"; bHint.className = "arc-btn orange"; bHint.textContent = "💡 İpucu";
+          function loadPuzzle(pIdx) {
+            curPuzIdx = pIdx;
+            const rng = seededRng(10007 * (t + 1) + 7919 * (pIdx + 1));
+            syms = sz === 6 ? ["1","2","3","4","5","6"] : (tCfg.emoji ? EMOJI_SETS[pIdx % EMOJI_SETS.length] : ["1","2","3","4"]);
+            const base = (sz === 6 ? BASE6 : BASE4);
+            const perm = sShuffle(Array.from({length: sz}, (_, i) => i), rng);
+            // Valid band/row/col transformations for 10 unique layouts per tier
+            let gridSol = base.map(r => r.map(v => perm[v]));
+            if (rng() > 0.5) gridSol.reverse();
+            if (rng() > 0.5) gridSol = gridSol.map(r => r.slice().reverse());
+            // Swap rows within same box band
+            for (let b = 0; b < sz; b += boxR) {
+              const band = sShuffle(Array.from({length: boxR}, (_, i) => b + i), rng);
+              const copy = band.map(ri => gridSol[ri]);
+              for (let k = 0; k < boxR; k++) gridSol[b + k] = copy[k];
+            }
+            sol = gridSol;
+
+            const blanks = Math.min(sz * sz - (sz === 6 ? 12 : 5), Math.round(tCfg.baseBlanks + pIdx * tCfg.step));
+            gridData = sol.map(r => r.slice());
+            given = Array.from({length: sz}, () => Array(sz).fill(true));
+            sShuffle(Array.from({length: sz * sz}, (_, i) => i), rng).slice(0, blanks).forEach(cellIdx => {
+              const r = Math.floor(cellIdx / sz), c = cellIdx % sz;
+              gridData[r][c] = -1; given[r][c] = false;
+            });
+
+            sel = null;
+            hintStreak = 0;
+            hintCooldownMoves = 0;
+            chChip.textContent = `${tCfg.label} • ${pIdx + 1}/10`;
+            setHeader(`Mini Sudoku • ${TIER_NAMES[t]}`, `Bulmaca ${pIdx + 1}/10 (${tCfg.label}) — Bitirmeden sıradakine geçilmez!`, badge);
+            renderLvlBar();
+
+            pickRow.innerHTML = "";
+            syms.forEach((sym, val) => {
+              const pb = document.createElement("button"); pb.type = "button"; pb.className = "sud-pick-btn";
+              pb.textContent = sym;
+              pb.onclick = () => {
+                if (!sel) { fb("Önce boş bir kutuya dokun!"); return; }
+                const [r, c] = sel;
+                gridData[r][c] = val;
+                tone(hasConflict(r, c, val) ? 240 : 620, 0.06);
+                onPlayerMove();
+                renderSud(); checkWin();
+              };
+              pickRow.appendChild(pb);
+            });
+            renderSud();
+          }
+
           bHint.onclick = () => {
+            if (hintCooldownMoves > 0) {
+              fb(`⏳ İpucu için ${hintCooldownMoves} hamle daha yapmalısın!`);
+              return;
+            }
             const empties = [];
             for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
               if (!given[r][c] && gridData[r][c] !== sol[r][c]) empties.push([r, c]);
@@ -5153,23 +5391,26 @@
             if (!empties.length) return;
             const [r, c] = pick(empties);
             gridData[r][c] = sol[r][c];
-            sel = [r, c]; sfx.gem(); renderSud(); checkWin();
+            sel = [r, c];
+            hintStreak += 1;
+            if (hintStreak >= 2) {
+              hintCooldownMoves = 5;
+              fb("💡 2. ipucu kullanıldı! Tekrar ipucu için 5 hamle yap.");
+            } else {
+              fb("💡 İpucu verildi! (Üst üste 1 ipucu hakkın kaldı)");
+            }
+            sfx.gem();
+            renderSud(); checkWin();
           };
-          const bEra = document.createElement("button"); bEra.type = "button"; bEra.className = "arc-btn"; bEra.textContent = "🧽 Sil";
-          bEra.onclick = () => {
-            if (!sel) return;
-            const [r, c] = sel;
-            if (!given[r][c]) { gridData[r][c] = -1; tone(300, 0.05); renderSud(); }
+          bErase.onclick = () => {
+            if (!sel || given[sel[0]][sel[1]]) return;
+            gridData[sel[0]][sel[1]] = -1;
+            tone(320, 0.05); renderSud();
           };
-          actRow.append(bHint, bEra);
 
-          const tip = document.createElement("p"); tip.className = "subtitle";
-          tip.textContent = "Boş kutuya dokun, sonra alttan uygun şekli seç!";
-          body.append(hud, board, pickRow, actRow, tip);
-          renderSud();
+          body.append(lvlBar, hud, board, pickRow, actRow);
+          loadPuzzle(curPuzIdx);
         }
-
-        // 36. ROBOTIC CODING (ROBOTİK KODLAMA)
         else if (g === "coding") {
           const LEVELS = [
             { rows:5, cols:6, start:[4,0], goal:[0,5], rocks:[[3,1],[2,1],[2,3],[1,3],[3,4]] },
