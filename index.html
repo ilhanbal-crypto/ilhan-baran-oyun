@@ -2279,7 +2279,7 @@
     <div class="modal-box">
       <div style="font-size:54px;line-height:1;">🔒🏁</div>
       <h2 class="stage-title" style="margin-top:6px;">Final Oyunu Kilitli!</h2>
-      <p class="subtitle" id="mario-lock-desc" style="margin-bottom:4px;">Süpper Maryo oyununu açmak için tüm yıldızların %25'ini toplamalısın!</p>
+      <p class="subtitle" id="mario-lock-desc" style="margin-bottom:4px;">Süpper Maryo oyununu açmak için farklı oyunlardan 65 yıldız (%50) toplamalısın!</p>
       <div class="lock-modal-bar">
         <div class="lock-modal-bar-fill" id="mario-lock-fill" style="width:0%;"></div>
       </div>
@@ -2376,7 +2376,7 @@
         { id:"rhythm",    name:"41. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
         { id:"ear",       name:"42. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
         { id:"elifba_mem",name:"43. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
-        { id:"mario",     name:"44. Süpper Maryo",      sub:"FİNAL • %25 yıldızla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"mario",     name:"44. Süpper Maryo",      sub:"FİNAL • 65 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2812,28 +2812,42 @@
       function getTotalStars() {
         return state.stars.reduce((s,row)=>s+row.reduce((a,b)=>a+b,0), 0);
       }
+      function getUniqueGameStars() {
+        // Best single-tier star per playable game (excludes Süpper Maryo itself -> max 43 * 3 = 129)
+        let sum = 0;
+        GAMES.forEach((gm, idx) => {
+          if (gm.id === "mario") return;
+          const row = state.stars[idx] || [0];
+          sum += Math.max(0, ...row);
+        });
+        return sum;
+      }
+      function getMaxUniqueStars() {
+        return (GAMES.length - 1) * 3;
+      }
       function getMaxTotalStars() {
         return GAMES.length * 5 * 3;
       }
       function getMarioRequiredStars() {
-        return Math.ceil(getMaxTotalStars() * 0.25);
+        return Math.ceil(getMaxUniqueStars() * 0.5); // 50% of 129 = 65 stars
       }
-      const MARIO_TEMP_UNLOCK = false; // %25 yildiz kilidi aktif
+      const MARIO_TEMP_UNLOCK = false; // Tekil oyun bazli %50 (65 yildiz) kilidi aktif
       function isMarioUnlocked() {
-        return MARIO_TEMP_UNLOCK || getTotalStars() >= getMarioRequiredStars();
+        return MARIO_TEMP_UNLOCK || getUniqueGameStars() >= getMarioRequiredStars();
       }
       function openMarioLockModal() {
-        const cur = getTotalStars();
+        const cur = getUniqueGameStars();
         const req = getMarioRequiredStars();
+        const maxU = getMaxUniqueStars();
         const pct = Math.min(100, Math.round((cur / req) * 100));
         const rem = Math.max(0, req - cur);
         const f = $("mario-lock-fill"), st = $("mario-lock-stats"), ds = $("mario-lock-desc");
         if (f) f.style.width = `${pct}%`;
-        if (ds) ds.textContent = `Süpper Maryo Final Oyununu açmak için tüm yıldızların %25'ini (${req} yıldız) toplamalısın!`;
+        if (ds) ds.textContent = `Süpper Maryo Final Oyununu açmak için 43 oyundaki en yüksek yıldızlarının %50'sini (${req} / ${maxU}) toplamalısın!`;
         if (st) st.textContent = `⭐ ${cur} / ${req} yıldız (%${pct}) • Kalan: ${rem} yıldız`;
         if ($("mario-lock-modal")) $("mario-lock-modal").classList.add("open");
         sfx.bad();
-        speak(`Süpper Maryo final oyununu açmak için tüm yıldızların yüzde yirmi beşini toplamalısın. Şu an ${cur} yıldızın var, ${rem} yıldız daha gerekli.`);
+        speak(`Süpper Maryo final oyununu açmak için farklı oyunlardan en az ${req} yıldız toplamalısın. Şu an ${cur} yıldızın var, ${rem} yıldız daha gerekli.`);
       }
       function updateHUD() {
         const total = getTotalStars();
@@ -2855,7 +2869,7 @@
         const t = state.tier;
         const qEl = $("map-search");
         const q = qEl ? qEl.value.trim().toLowerCase() : "";
-        const totalAllStars = getTotalStars();
+        const totalAllStars = getUniqueGameStars();
         const marioReq = getMarioRequiredStars();
         const marioOpen = isMarioUnlocked();
         GAMES.forEach((g,idx) => {
@@ -2868,7 +2882,7 @@
           if (isLocked) {
             const pct = Math.min(100, Math.round((totalAllStars / marioReq) * 100));
             const rem = Math.max(0, marioReq - totalAllStars);
-            const tipMsg = `🔒 Tüm yıldızların %25'ini (${marioReq} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${marioReq} (${rem} yıldız kaldı).`;
+            const tipMsg = `🔒 Farklı oyunlardaki en yüksek yıldızların %50'sini (${marioReq} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${marioReq} (${rem} yıldız kaldı).`;
             btn.title = tipMsg;
             btn.setAttribute("aria-label", tipMsg);
             btn.innerHTML = `
@@ -2876,7 +2890,7 @@
               <div class="node-badge">${badge}</div>
               <div class="node-info">
                 <div class="node-name">${g.name}</div>
-                <div class="node-sub">🔒 %25 yıldızla açılır</div>
+                <div class="node-sub">🔒 65 yıldızla açılır (%50)</div>
                 <div class="lock-progress-wrap"><div class="lock-progress-fill" style="width:${pct}%"></div></div>
                 <div class="lock-progress-txt">⭐ ${totalAllStars} / ${marioReq} (%${pct})</div>
               </div>`;
