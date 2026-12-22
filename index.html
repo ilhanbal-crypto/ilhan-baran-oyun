@@ -4010,16 +4010,16 @@
         // 33. DRAWING & COLORING BOARD
         else if (g === "draw") {
           const prompts = [
-            "Serbestçe güzel bir resim çiz!",
-            "Bir dinozor veya araba çiz!",
-            "Güneşli bir park çiz!",
-            "Kendi evini ve ağacını çiz!",
-            "Hayalindeki uzay gemisini çiz!"
+            "Renk seç ve kapalı alana dokunup otomatik boya!",
+            "Otomatik boya veya fırçayla resmi renklendir!",
+            "Fırça, boya kovası ve damgalarla resim yap!",
+            "Fotoğraf seçip çizgiye çevir veya serbestçe çiz!",
+            "Tam stüdyo! Kamera, fotoğraf ve tüm araçlar açık!"
           ];
           const task = prompts[t] || prompts[0];
-          let mode = "brush"; // brush | eraser | stamp
+          let mode = (t <= 1) ? "bucket" : "brush"; // bucket | brush | eraser | stamp
           let color = "#ef4444";
-          let size = 10;
+          let size = (t === 1) ? 20 : 10;
           let stamp = "🦖";
           let drawing = false;
           let strokes = 0;
@@ -4054,6 +4054,79 @@
               y: (ev.clientY - r.top) * (cv.height / r.height)
             };
           }
+          function hexToRgb(hex) {
+            const h = String(hex || "#ef4444").replace("#", "");
+            return [
+              parseInt(h.slice(0, 2), 16) || 0,
+              parseInt(h.slice(2, 4), 16) || 0,
+              parseInt(h.slice(4, 6), 16) || 0
+            ];
+          }
+          function bucketFill(fx, fy, hexCol) {
+            const W = cv.width, H = cv.height;
+            const sx = Math.max(0, Math.min(W - 1, Math.round(fx)));
+            const sy = Math.max(0, Math.min(H - 1, Math.round(fy)));
+            const ovData = octx.getImageData(0, 0, W, H).data;
+            const startIdx = sy * W + sx;
+            // Ignore clicks directly on thick outline strokes
+            if (ovData[startIdx * 4 + 3] > 110) {
+              fb("🖍️ Boyamak için çizginin içine dokun!");
+              return false;
+            }
+            const paintImg = dctx.getImageData(0, 0, W, H);
+            const pData = paintImg.data;
+            const [tr, tg, tb] = hexToRgb(hexCol);
+            const sP = startIdx * 4;
+            const sr = pData[sP], sg = pData[sP + 1], sb = pData[sP + 2];
+            if (sr === tr && sg === tg && sb === tb) return false;
+
+            const barrier = 75;
+            const visited = new Uint8Array(W * H);
+            const queue = new Int32Array(W * H);
+            let head = 0, tail = 0;
+            queue[tail++] = startIdx;
+            visited[startIdx] = 1;
+
+            while (head < tail) {
+              const idx = queue[head++];
+              const p = idx * 4;
+              pData[p] = tr; pData[p + 1] = tg; pData[p + 2] = tb; pData[p + 3] = 255;
+
+              const x = idx % W;
+              const y = (idx - x) / W;
+              // 4-neighbor expansion respecting outline canvas alpha barrier
+              if (x > 0) {
+                const n = idx - 1;
+                if (!visited[n]) {
+                  if (ovData[n * 4 + 3] <= barrier) { visited[n] = 1; queue[tail++] = n; }
+                  else { const np = n * 4; pData[np] = tr; pData[np + 1] = tg; pData[np + 2] = tb; pData[np + 3] = 255; visited[n] = 1; }
+                }
+              }
+              if (x < W - 1) {
+                const n = idx + 1;
+                if (!visited[n]) {
+                  if (ovData[n * 4 + 3] <= barrier) { visited[n] = 1; queue[tail++] = n; }
+                  else { const np = n * 4; pData[np] = tr; pData[np + 1] = tg; pData[np + 2] = tb; pData[np + 3] = 255; visited[n] = 1; }
+                }
+              }
+              if (y > 0) {
+                const n = idx - W;
+                if (!visited[n]) {
+                  if (ovData[n * 4 + 3] <= barrier) { visited[n] = 1; queue[tail++] = n; }
+                  else { const np = n * 4; pData[np] = tr; pData[np + 1] = tg; pData[np + 2] = tb; pData[np + 3] = 255; visited[n] = 1; }
+                }
+              }
+              if (y < H - 1) {
+                const n = idx + W;
+                if (!visited[n]) {
+                  if (ovData[n * 4 + 3] <= barrier) { visited[n] = 1; queue[tail++] = n; }
+                  else { const np = n * 4; pData[np] = tr; pData[np + 1] = tg; pData[np + 2] = tb; pData[np + 3] = 255; visited[n] = 1; }
+                }
+              }
+            }
+            dctx.putImageData(paintImg, 0, 0);
+            return true;
+          }
 
           const finishBtn = document.createElement("button");
           finishBtn.type = "button"; finishBtn.className = "big-btn small";
@@ -4066,6 +4139,12 @@
             cv.setPointerCapture(ev.pointerId);
             const p = getPos(ev);
             pushHist();
+            if (mode === "bucket") {
+              const filled = bucketFill(p.x, p.y, color);
+              if (filled) { strokes += 1; tone(580, 0.06); }
+              else { history.pop(); }
+              return;
+            }
             if (mode === "stamp") {
               dctx.font = "44px sans-serif";
               dctx.textAlign = "center";
@@ -4099,15 +4178,17 @@
 
           // Colors row (19 vivid colors!)
           const colorBar = document.createElement("div"); colorBar.className = "draw-toolbar";
-          const colors = [
-            "#ef4444","#b91c1c","#f97316","#fb923c","#facc15","#fde047",
-            "#84cc16","#22c55e","#15803d","#14b8a6","#06b6d4","#0ea5e9",
-            "#2563eb","#6366f1","#a855f7","#ec4899","#f472b6","#92400e",
-            "#64748b","#0f172a"
+          const allColors = [
+            "#ef4444","#f97316","#facc15","#22c55e","#0ea5e9",
+            "#2563eb","#a855f7","#ec4899","#92400e","#0f172a",
+            "#84cc16","#14b8a6","#f472b6","#64748b",
+            "#b91c1c","#fb923c","#fde047","#15803d","#06b6d4","#6366f1"
           ];
+          const paletteCount = [10, 14, 20, 20, 20][t] || 20;
+          const colors = allColors.slice(0, paletteCount);
           const syncColorActive = () => {
             colorBar.querySelectorAll(".swatch-btn").forEach(x => {
-              x.classList.toggle("active", mode === "brush" && x.dataset.col === color);
+              x.classList.toggle("active", (mode === "brush" || mode === "bucket") && x.dataset.col === color);
             });
           };
           colors.forEach(c => {
@@ -4116,10 +4197,12 @@
             sb.className = "swatch-btn" + (c === color ? " active" : "");
             sb.style.background = c;
             sb.onclick = () => {
-              mode = "brush"; color = c;
+              color = c;
+              if (mode === "eraser" || mode === "stamp") mode = (t <= 0) ? "bucket" : "brush";
               syncColorActive();
-              // Keep active brush size highlighted, clear eraser/stamp highlight
-              toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x=>x.classList.remove("active"));
+              toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => {
+                x.classList.toggle("active", mode === "bucket" && x.dataset.mode === "bucket");
+              });
               syncBrushActive();
             };
             colorBar.appendChild(sb);
@@ -4145,32 +4228,53 @@
             brushBtns.push({ el: b, sz });
             return b;
           };
-          const bThin  = mkBrush("• İnce", 5);
-          const bMed   = mkBrush("● Orta", 11);
-          const bBig   = mkBrush("⬤ Kalın", 20);
-          const bHuge  = mkBrush("⭕ En Kalın", 100); // 5x Kalın (20 * 5 = 100)!
-          syncBrushActive();
-          const bEra  = mkTool("🧽 Silgi", () => {
-            mode="eraser";
-            brushBtns.forEach(o=>o.el.classList.remove("active"));
-            toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x=>x.classList.remove("active"));
-            bEra.classList.add("active");
+          const bBucket = mkTool("🪣 Otomatik Boya", () => {
+            mode = "bucket";
+            brushBtns.forEach(o => o.el.classList.remove("active"));
+            toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => x.classList.remove("active"));
+            bBucket.classList.add("active");
             syncColorActive();
           });
-          bEra.classList.add("mode-other");
-          toolBar.append(bThin, bMed, bBig, bHuge, bEra);
+          bBucket.classList.add("mode-other");
+          bBucket.dataset.mode = "bucket";
+          if (mode === "bucket") bBucket.classList.add("active");
+          toolBar.appendChild(bBucket);
 
-          ["🦖","🚗","🏍️","⭐","❤️","🌈"].forEach(em => {
-            const sb = mkTool(em, () => {
-              mode="stamp"; stamp=em;
-              brushBtns.forEach(o=>o.el.classList.remove("active"));
-              toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x=>x.classList.remove("active"));
-              sb.classList.add("active");
+          if (t >= 1) {
+            const bThin = mkBrush("• İnce", 5);
+            const bBig  = mkBrush("⬤ Kalın", 20);
+            if (t >= 2) {
+              const bMed  = mkBrush("● Orta", 11);
+              const bHuge = mkBrush("⭕ En Kalın", 100);
+              toolBar.append(bThin, bMed, bBig, bHuge);
+            } else {
+              toolBar.append(bThin, bBig);
+            }
+            const bEra = mkTool("🧽 Silgi", () => {
+              mode = "eraser";
+              brushBtns.forEach(o => o.el.classList.remove("active"));
+              toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => x.classList.remove("active"));
+              bEra.classList.add("active");
               syncColorActive();
             });
-            sb.classList.add("mode-other");
-            toolBar.appendChild(sb);
-          });
+            bEra.classList.add("mode-other");
+            toolBar.appendChild(bEra);
+          }
+          syncBrushActive();
+
+          if (t >= 2) {
+            ["🦖","🚗","🏍️","⭐","❤️","🌈"].forEach(em => {
+              const sb = mkTool(em, () => {
+                mode = "stamp"; stamp = em;
+                brushBtns.forEach(o => o.el.classList.remove("active"));
+                toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => x.classList.remove("active"));
+                sb.classList.add("active");
+                syncColorActive();
+              });
+              sb.classList.add("mode-other");
+              toolBar.appendChild(sb);
+            });
+          }
 
           // Transparent-interior Outline Coloring Templates (rendered on top overlay layer so colors stay UNDER lines!)
           const colorPagesBar = document.createElement("div"); colorPagesBar.className = "coloring-bar";
@@ -4833,7 +4937,7 @@
             { id:"house",     lbl:"🏠 Ev" },
             { id:"star",      lbl:"🌙 Ay Yıldız" },
             { id:"butterfly", lbl:"🦋 Kelebek" },
-            { id:"none",      lbl:"⬜ Boş" }
+            ...(t >= 2 ? [{ id:"none", lbl:"⬜ Boş" }] : [])
           ].forEach(tpl => {
             const cb = document.createElement("button");
             cb.type = "button"; cb.className = "coloring-chip";
@@ -4899,7 +5003,9 @@
             setTimeout(() => drawPhotoInput.setAttribute("capture", "environment"), 300);
           };
 
-          colorPagesBar.append(camSketchBtn, uploadSketchBtn, drawPhotoInput);
+          if (t >= 4) colorPagesBar.appendChild(camSketchBtn);
+          if (t >= 3) colorPagesBar.appendChild(uploadSketchBtn);
+          colorPagesBar.appendChild(drawPhotoInput);
 
           const skRange = sketchBar.querySelector("#draw-sketch-range");
           const skVal = sketchBar.querySelector("#draw-sketch-val");
@@ -4947,6 +5053,9 @@
           actBar.append(bUndo, bClr, bSave);
 
           body.append(colorPagesBar, sketchBar, wrap, colorBar, toolBar, actBar, finishBtn);
+          if (t <= 1) {
+            setTimeout(() => drawOutlineTemplate("dino"), 0);
+          }
           body.append(colorPagesBar, wrap, colorBar, toolBar, actBar, finishBtn);
         }
 
