@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https:; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#38bdf8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Dev Zeka" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <title>Dev Zeka Macerası — Çocuk Zeka ve Eğlence Oyunları</title>
   <style>
     :root {
@@ -703,30 +713,20 @@
       display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
       margin: 0 auto 12px;
     }
-    .rps-arena {
       display: flex; align-items: center; justify-content: center; gap: 16px;
       margin: 6px auto 14px; max-width: 520px; width: 100%;
     }
-    .rps-fighter {
       flex: 1; min-width: 118px; max-width: 190px;
       background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
       border: 4px solid #bae6fd; border-radius: 22px; padding: 14px 10px;
       text-align: center; box-shadow: 0 6px 0 rgba(2,132,199,0.14);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .rps-fighter.win { border-color: #22c55e; background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); transform: scale(1.04); }
-    .rps-fighter.lose { border-color: #f87171; background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%); }
-    .rps-fighter.draw { border-color: #facc15; background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%); }
-    .rps-f-label { font-size: 13px; font-weight: 800; color: #0369a1; margin-bottom: 6px; }
-    .rps-f-hand { font-size: 62px; line-height: 1.1; min-height: 70px; display: flex; align-items: center; justify-content: center; }
-    .rps-vs { font-size: 24px; font-weight: 900; color: #f97316; text-shadow: 0 2px 0 rgba(255,255,255,0.9); }
-    .rps-shake { animation: rpsBounce 0.35s ease-in-out infinite alternate; }
-    @keyframes rpsBounce { from { transform: translateY(-6px) rotate(-6deg); } to { transform: translateY(6px) rotate(6deg); } }
+to { transform: translateY(6px) rotate(6deg); } }
     .rps-choice-row {
       display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
       margin: 6px auto 10px;
     }
-    .rps-btn {
       min-width: 112px; padding: 14px 16px; border-radius: 20px; border: 4px solid #fff;
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); color: #fff;
       font-weight: 900; font-size: 17px; cursor: pointer;
@@ -734,11 +734,6 @@
       transition: transform 0.12s ease; display: flex; flex-direction: column; align-items: center; gap: 4px;
       touch-action: manipulation;
     }
-    .rps-btn:nth-child(2) { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 5px 0 #075985, 0 8px 18px rgba(0,0,0,0.12); }
-    .rps-btn:nth-child(3) { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); box-shadow: 0 5px 0 #9f1239, 0 8px 18px rgba(0,0,0,0.12); }
-    .rps-btn:active { transform: translateY(3px); }
-    .rps-btn:disabled { opacity: 0.55; cursor: default; transform: none; }
-    .rps-btn .rps-ico { font-size: 38px; line-height: 1; }
 
     /* 35. Spin the Wheel */
     .wheel-wrap {
@@ -783,10 +778,6 @@
       border-radius: 999px; padding: 4px 10px; font-size: 14px; font-weight: 800;
     }
     @media (max-width: 520px) {
-      .rps-arena { gap: 8px; }
-      .rps-f-hand { font-size: 48px; min-height: 56px; }
-      .rps-btn { min-width: 92px; padding: 11px 10px; font-size: 15px; }
-      .rps-btn .rps-ico { font-size: 32px; }
       .wheel-wrap { max-width: 264px; }
     }
 
@@ -2548,10 +2539,19 @@
       function loadSaved() {
         try {
           const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (p && Array.isArray(p.stars) && p.stars[0] && p.stars[0].length === 5) {
-            if (p.stars.length === 44) return p;
-            if (p.stars.length === 43) { p.stars.splice(13, 0, [0,0,0,0,0]); return p; }
-          }
+          if (!p || typeof p !== "object") return {};
+          if (!Array.isArray(p.stars) || !p.stars[0] || p.stars[0].length !== 5) return {};
+          if (p.stars.length === 43) p.stars.splice(13, 0, [0,0,0,0,0]);
+          if (p.stars.length !== 44) return {};
+          p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
+          if (typeof p.kidName === "string") p.kidName = p.kidName.slice(0, 24);
+          else p.kidName = "";
+          if (p.kidPhoto && !isSafeImageDataUrl(p.kidPhoto)) p.kidPhoto = "";
+          if (!Array.isArray(p.sudProg) || p.sudProg.length !== 5) p.sudProg = [0,0,0,0,0];
+          else p.sudProg = p.sudProg.map(v => Math.max(0, Math.min(9, Number(v) || 0)));
+          const mm = Number(p.mathMinutes);
+          p.mathMinutes = Number.isFinite(mm) ? Math.max(1, Math.min(240, Math.round(mm))) : 45;
+          return p;
         } catch (_) {}
         return {};
       }
@@ -2575,6 +2575,17 @@
       const CHEAT_CODE = "ağayaherşeybeleş";
       function isCheatMode() {
         return getKidName().toLocaleLowerCase("tr-TR") === CHEAT_CODE;
+      }
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function isSafeImageDataUrl(u) {
+        return typeof u === "string" && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(u);
       }
       function kidTag() {
         const n = getKidName();
@@ -2604,7 +2615,7 @@
       ];
       function getCurrentAvatarHTML() {
         if (state.kidPhoto) {
-          return `<img src="${state.kidPhoto}" alt="${getKidName() || 'Oyuncu'}" />`;
+          return isSafeImageDataUrl(state.kidPhoto) ? `<img src="${state.kidPhoto}" alt="${escHtml(getKidName() || 'Oyuncu')}" />` : "";
         }
         const list = state.kidTheme === "girl" ? GIRL_SILHOUETTES : BOY_SILHOUETTES;
         const idx = Math.abs(state.silIdx || 0) % list.length;
@@ -2963,7 +2974,7 @@
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
-        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "rps" || gameId === "wheel" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
+        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
       }
 
@@ -3175,26 +3186,6 @@
             ch.appendChild(b);
           });
           body.append(slots, ch);
-        }
-
-        // 7. MISSING NUMBER
-        else if (g === "number") {
-          const step = [1, 1, 2, -1, 3][t];
-          const start = step<0 ? 8+rand(6) : 1+rand(5+t*2);
-          const len = t>=3 ? 5 : 4;
-          const seq = Array.from({length:len},(_,i)=>start+i*step);
-          const m = rand(len), ans = seq[m];
-          setHeader("Eksik Sayı", "Boş kutuya hangi sayı gelmeli?", badge);
-          const vb = document.createElement("div"); vb.className="visual-box";
-          seq.forEach((v,i)=>{ const c=document.createElement("div"); c.className="p-cell"+(i===m?" missing":""); c.textContent=i===m?"?":String(v); vb.appendChild(c); });
-          const opts = numDistractors(ans, 0);
-          const cg = document.createElement("div"); cg.className="choices-grid";
-          opts.forEach(num=>{
-            const b=document.createElement("button"); b.type="button"; b.className="toy-card"; b.textContent=String(num);
-            b.onclick=()=>{ if(!state.locked) (num===ans?markCorrect(b,`🎉 Doğru: ${ans}`):markWrong(b)); };
-            cg.appendChild(b);
-          });
-          body.append(vb, cg);
         }
 
         // 8. VISUAL MATH
@@ -3525,32 +3516,27 @@
           body.append(vb, cg);
         }
 
-        // 18. FIRST LETTER (TURKISH)
-        else if (g === "letter") {
-          const q = pick(LETTER_QS);
-          setHeader("İlk Harfi Bul", "Bu kelimenin ilk harfi hangisi?", badge);
-          const vb = document.createElement("div"); vb.className="visual-box";
-          vb.innerHTML = `<div style="font-size:56px">${q.em}</div><div class="big-text-prompt" style="letter-spacing:4px;font-size:32px">${q.word}</div>`;
-          const cg = document.createElement("div"); cg.className="choices-grid";
-          smartShuffleOpts(q.opts, q.ans).forEach(opt=>{
-            const b=document.createElement("button"); b.type="button"; b.className="toy-card"; b.textContent=opt;
-            b.onclick=()=>{ if(!state.locked)(opt===q.ans?markCorrect(b,`🔤 Doğru harf: ${q.ans}!`):markWrong(b)); };
-            cg.appendChild(b);
-          });
-          body.append(vb, cg);
-        }
-
         // 19. MIRROR / TWIN 2x2 PATTERN
         else if (g === "mirror") {
           const p = shuffle(uniquePool());
-          const targetGrid = [pick(p.slice(0,3)), pick(p.slice(0,3)), pick(p.slice(0,3)), pick(p.slice(0,3))];
+          const optCount = [2, 3, 4, 4, 4][t];
+          const symPool = p.slice(0, t >= 3 ? 2 : 3);
+          const targetGrid = [pick(symPool), pick(symPool), pick(symPool), pick(symPool)];
           const opts = [targetGrid.slice()];
-          while (opts.length < 4) {
+          let guard = 0;
+          while (opts.length < optCount && guard++ < 60) {
             const fake = targetGrid.slice();
-            fake[rand(4)] = p[3 + rand(Math.max(1, p.length-3))];
+            if (t >= 3) {
+              // Harder: swap two adjacent cells or replace with same-set symbol
+              const i1 = rand(4), i2 = (i1 + 1 + rand(3)) % 4;
+              const tmp = fake[i1]; fake[i1] = fake[i2]; fake[i2] = tmp;
+              if (fake.join("") === targetGrid.join("")) fake[rand(4)] = pick(p.slice(0, 4));
+            } else {
+              fake[rand(4)] = p[3 + rand(Math.max(1, p.length - 3))];
+            }
             if (!opts.some(o => o.join("") === fake.join(""))) opts.push(fake);
           }
-          setHeader("İkiz Tablo", "Yukarıdaki tablonun birebir aynısını bul!", badge);
+          setHeader("İkiz Tablo", t >= 3 ? "Dikkat! Yer değişmiş olabilir, birebir aynısını bul!" : "Yukarıdaki tablonun birebir aynısını bul!", badge);
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div class="mini-pat-grid" style="font-size:36px">${targetGrid.map(x=>`<div>${x}</div>`).join("")}</div>`;
           const cg = document.createElement("div"); cg.className="choices-2";
@@ -3621,15 +3607,21 @@
         // 23. 2x2 LOGIC MATRIX
         else if (g === "matrix") {
           const p = shuffle(uniquePool());
-          const A=p[0], B=p[1];
-          const isRow = Math.random() > 0.5;
-          const cells = isRow ? [A,A,B,B] : [A,B,A,B];
+          const A = p[0], B = p[1];
+          const rules = t <= 1 ? ["row", "col"] : ["row", "col", "diag"];
+          const rule = pick(rules);
+          const cells = rule === "row" ? [A, A, B, B] : (rule === "col" ? [A, B, A, B] : [A, B, B, A]);
           const ans = cells[3];
-          setHeader("Zeka Matrisi", "Soru işareti yerine hangisi gelmeli?", badge);
+          const nOpts = [2, 3, 4, 4, 5][t];
+          const rawOpts = [ans];
+          for (let k = 0; k < p.length && rawOpts.length < nOpts; k++) {
+            if (!rawOpts.includes(p[k])) rawOpts.push(p[k]);
+          }
+          setHeader("Zeka Matrisi", rule === "diag" ? "Çapraz kurala göre soru işareti yerine hangisi gelmeli?" : "Soru işareti yerine hangisi gelmeli?", badge);
           const mg = document.createElement("div"); mg.className="matrix-grid";
           mg.innerHTML = `<div class="matrix-cell">${cells[0]}</div><div class="matrix-cell">${cells[1]}</div><div class="matrix-cell">${cells[2]}</div><div class="matrix-cell q">?</div>`;
           const cg = document.createElement("div"); cg.className="choices-grid";
-          smartShuffleOpts([ans, ...p.slice(2,5)], ans).forEach(em=>{
+          smartShuffleOpts(rawOpts, ans).forEach(em=>{
             const b=document.createElement("button"); b.type="button"; b.className="toy-card"; b.textContent=em;
             b.onclick=()=>{ if(!state.locked)(em===ans?markCorrect(b,"💡 Zeka şahane!"):markWrong(b)); };
             cg.appendChild(b);
@@ -3674,25 +3666,6 @@
           trfOpts.forEach(opt=>{
             const b=makeVisBtn(opt);
             b.onclick=()=>{ if(!state.locked)(opt===q.ans?markCorrect(b,"🚦 Aferin! Doğru kural!"):markWrong(b)); };
-            cg.appendChild(b);
-          });
-          body.append(vb, cg);
-        }
-
-        // 26. EQUAL SHARING
-        else if (g === "share") {
-          const em = pick(["🍎","🍪","🍓","🚗","🦖","⭐"]);
-          const people = t>=3 ? 3 : 2;
-          const each = 1 + rand(2 + Math.floor(t/2));
-          const total = people * each;
-          setHeader("Eşit Paylaşım", `${total} tane ${em} eşit paylaştırılırsa her birine kaç tane düşer?`, badge);
-          const vb = document.createElement("div"); vb.className="visual-box";
-          vb.innerHTML = `<div class="big-text-prompt">${total} taneyi ${people} kişiye eşit böl!</div><div style="font-size:30px;letter-spacing:3px">${em.repeat(total)}</div>`;
-          const opts = numDistractors(each, 1);
-          const cg = document.createElement("div"); cg.className="choices-grid";
-          opts.forEach(num=>{
-            const b=document.createElement("button"); b.type="button"; b.className="toy-card"; b.textContent=String(num);
-            b.onclick=()=>{ if(!state.locked)(num===each?markCorrect(b,`🤝 Her birine ${each} tane!`):markWrong(b)); };
             cg.appendChild(b);
           });
           body.append(vb, cg);
@@ -3745,27 +3718,6 @@
           });
           body.append(vb, cg);
         }
-
-        // 29. ROCKET COUNTDOWN (10 -> 1)
-        else if (g === "rocket") {
-          const top = [5, 7, 8, 9, 10][t];
-          let next = top;
-          setHeader("Geri Sayım", `Roketi uçurmak için ${top}'dan 1'e geriye say!`, badge);
-          const grid = document.createElement("div"); grid.className="obj-grid-5";
-          shuffle(Array.from({length:top},(_,i)=>i+1)).forEach(num=>{
-            const b=document.createElement("button"); b.type="button"; b.className="rocket-btn"; b.textContent=String(num);
-            b.onclick=()=>{
-              if(state.locked||b.classList.contains("used")) return;
-              if(num===next){
-                tone(320+(top-num)*60,0.09); b.classList.add("used"); next-=1;
-                if(next<1) markCorrect(null,"🚀 Roket fırlatıldı!");
-              } else markWrong(b, `Şimdi ${next} sayısına dokun!`);
-            };
-            grid.appendChild(b);
-          });
-          body.appendChild(grid);
-        }
-
 
         // 31. MOTORCYCLE RACE (Canvas side-scrolling!)
         else if (g === "moto") {
@@ -4250,16 +4202,16 @@
             } else {
               toolBar.append(bThin, bBig);
             }
-            const bEra = mkTool("🧽 Silgi", () => {
-              mode = "eraser";
-              brushBtns.forEach(o => o.el.classList.remove("active"));
-              toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => x.classList.remove("active"));
-              bEra.classList.add("active");
-              syncColorActive();
-            });
-            bEra.classList.add("mode-other");
-            toolBar.appendChild(bEra);
           }
+          const bEra = mkTool("🧽 Silgi", () => {
+            mode = "eraser";
+            brushBtns.forEach(o => o.el.classList.remove("active"));
+            toolBar.querySelectorAll(".tool-chip.mode-other").forEach(x => x.classList.remove("active"));
+            bEra.classList.add("active");
+            syncColorActive();
+          });
+          bEra.classList.add("mode-other");
+          toolBar.appendChild(bEra);
           syncBrushActive();
 
           if (t >= 2) {
@@ -4908,6 +4860,406 @@
               }
               octx.closePath(); octx.stroke();
 
+            } else if (kind === "rocket") {
+              // FULL SPACE SCENE: Ringed Saturn left + Big Rocket center + Stars & Planet right!
+              // Ringed planet left
+              const px = 175, py = 185;
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(px, py, 64, 0, Math.PI * 2); });
+              octx.beginPath(); octx.ellipse(px, py + 4, 118, 28, -0.22, -0.22, Math.PI + 0.22); octx.stroke();
+              octx.beginPath(); octx.ellipse(px, py + 4, 118, 28, -0.22, Math.PI + 0.22, Math.PI * 2 - 0.22); octx.stroke();
+
+              // Little planet & stars on right
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(815, 365, 48, 0, Math.PI * 2); });
+              octx.beginPath(); octx.arc(800, 354, 10, 0, Math.PI * 2); octx.arc(834, 380, 14, 0, Math.PI * 2); octx.stroke();
+              const drawMiniStar = (sx, sy, R) => {
+                const r = R * 0.44;
+                octx.beginPath();
+                for (let i = 0; i < 10; i++) {
+                  const a = -Math.PI / 2 + i * Math.PI / 5;
+                  const rad = i % 2 === 0 ? R : r;
+                  const x = sx + Math.cos(a) * rad, y = sy + Math.sin(a) * rad;
+                  if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+                }
+                octx.closePath(); octx.stroke();
+              };
+              drawMiniStar(770, 130, 36);
+              drawMiniStar(870, 210, 24);
+              drawMiniStar(140, 385, 30);
+              drawMiniStar(280, 445, 20);
+              drawMiniStar(675, 465, 22);
+
+              // Big flames under rocket
+              const rx = 490;
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(rx - 52, 412);
+                octx.quadraticCurveTo(rx - 68, 472, rx - 28, 500);
+                octx.lineTo(rx, 542);
+                octx.lineTo(rx + 28, 500);
+                octx.quadraticCurveTo(rx + 68, 472, rx + 52, 412);
+                octx.closePath();
+              });
+              octx.beginPath();
+              octx.moveTo(rx - 26, 412); octx.quadraticCurveTo(rx - 22, 462, rx, 496);
+              octx.quadraticCurveTo(rx + 22, 462, rx + 26, 412); octx.stroke();
+
+              // Left & right fins
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(rx - 86, 290);
+                octx.quadraticCurveTo(rx - 178, 340, rx - 170, 430);
+                octx.lineTo(rx - 76, 392);
+                octx.closePath();
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(rx + 86, 290);
+                octx.quadraticCurveTo(rx + 178, 340, rx + 170, 430);
+                octx.lineTo(rx + 76, 392);
+                octx.closePath();
+              });
+
+              // Rocket body
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(rx, 38);
+                octx.quadraticCurveTo(rx + 102, 140, rx + 96, 326);
+                octx.lineTo(rx + 68, 412);
+                octx.lineTo(rx - 68, 412);
+                octx.lineTo(rx - 96, 326);
+                octx.quadraticCurveTo(rx - 102, 140, rx, 38);
+                octx.closePath();
+              });
+              // Nose cone & stripes
+              octx.beginPath();
+              octx.moveTo(rx - 62, 134); octx.quadraticCurveTo(rx, 152, rx + 62, 134);
+              octx.moveTo(rx - 82, 368); octx.lineTo(rx + 82, 368);
+              octx.stroke();
+              // 2 round porthole windows
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(rx, 212, 42, 0, Math.PI * 2); });
+              octx.beginPath(); octx.arc(rx, 212, 28, 0, Math.PI * 2); octx.stroke();
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(rx, 304, 28, 0, Math.PI * 2); });
+              octx.beginPath(); octx.arc(rx, 304, 18, 0, Math.PI * 2); octx.stroke();
+
+            } else if (kind === "ship") {
+              // FULL SEA SCENE: Sun & Clouds + Big Sailboat on Waves + Seagulls!
+              // Smiling sun top-left
+              octx.beginPath(); octx.arc(150, 118, 48, 0, Math.PI * 2); octx.stroke();
+              for (let i = 0; i < 10; i++) {
+                const a = i * (Math.PI * 2 / 10);
+                octx.beginPath();
+                octx.moveTo(150 + Math.cos(a) * 58, 118 + Math.sin(a) * 58);
+                octx.lineTo(150 + Math.cos(a) * 80, 118 + Math.sin(a) * 80);
+                octx.stroke();
+              }
+              // Cloud right & little birds
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(718, 148);
+                octx.arc(736, 128, 24, Math.PI * 0.65, Math.PI * 1.48);
+                octx.arc(770, 112, 32, Math.PI * 1.05, Math.PI * 1.88);
+                octx.arc(808, 124, 26, Math.PI * 1.25, Math.PI * 2.02);
+                octx.arc(828, 134, 18, Math.PI * 1.45, Math.PI * 0.5);
+                octx.closePath();
+              });
+              octx.beginPath();
+              octx.moveTo(270, 110); octx.quadraticCurveTo(290, 92, 308, 112); octx.quadraticCurveTo(326, 92, 346, 110);
+              octx.moveTo(645, 155); octx.quadraticCurveTo(660, 142, 674, 157); octx.quadraticCurveTo(688, 142, 702, 155);
+              octx.stroke();
+
+              // Big Mast & Flag
+              octx.beginPath(); octx.rect(476, 86, 22, 290); octx.stroke();
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(498, 90); octx.lineTo(598, 112); octx.lineTo(498, 136); octx.closePath();
+              });
+              // Big LEFT Sail
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(474, 108);
+                octx.quadraticCurveTo(292, 200, 212, 344);
+                octx.lineTo(474, 344);
+                octx.closePath();
+              });
+              // Big RIGHT Sail
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(500, 128);
+                octx.quadraticCurveTo(690, 212, 756, 344);
+                octx.lineTo(500, 344);
+                octx.closePath();
+              });
+              // Sail stripes
+              octx.beginPath();
+              octx.moveTo(318, 250); octx.lineTo(474, 250);
+              octx.moveTo(500, 254); octx.lineTo(668, 254);
+              octx.stroke();
+
+              // Ship Hull
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(118, 368);
+                octx.lineTo(862, 368);
+                octx.quadraticCurveTo(806, 480, 718, 486);
+                octx.lineTo(256, 486);
+                octx.quadraticCurveTo(170, 480, 118, 368);
+                octx.closePath();
+              });
+              // Portholes on hull
+              [310, 415, 520, 625, 725].forEach(hx => {
+                octx.beginPath(); octx.arc(hx, 424, 24, 0, Math.PI * 2); octx.stroke();
+              });
+              // Hull top stripe
+              octx.beginPath(); octx.moveTo(138, 388); octx.lineTo(842, 388); octx.stroke();
+
+              // Sea waves across bottom
+              octx.beginPath();
+              octx.moveTo(15, 488);
+              for (let x = 15; x < 955; x += 94) {
+                octx.quadraticCurveTo(x + 24, 466, x + 47, 488);
+                octx.quadraticCurveTo(x + 70, 510, x + 94, 488);
+              }
+              octx.stroke();
+              octx.beginPath();
+              octx.moveTo(15, 530);
+              for (let x = 15; x < 955; x += 94) {
+                octx.quadraticCurveTo(x + 24, 512, x + 47, 530);
+                octx.quadraticCurveTo(x + 70, 548, x + 94, 530);
+              }
+              octx.stroke();
+
+            } else if (kind === "train") {
+              // FULL STEAM TRAIN: Locomotive + Wagon on Rails + Big Smoke Puffs!
+              // Rails & sleepers
+              octx.beginPath();
+              octx.moveTo(15, 490); octx.lineTo(965, 490);
+              octx.moveTo(15, 516); octx.lineTo(965, 516);
+              octx.stroke();
+              for (let sx = 35; sx < 955; sx += 58) {
+                octx.beginPath(); octx.moveTo(sx, 490); octx.lineTo(sx - 12, 516); octx.stroke();
+              }
+
+              // Puffy smoke trail from chimney
+              [[225, 118, 28], [282, 86, 36], [358, 72, 42], [446, 68, 34], [520, 62, 26]].forEach(([x, y, r]) => {
+                octx.beginPath(); octx.arc(x, y, r, 0, Math.PI * 2); octx.stroke();
+              });
+
+              // Coupling bar between locomotive & wagon
+              octx.beginPath(); octx.rect(520, 398, 76, 18); octx.stroke();
+
+              // RIGHT WAGON (Passenger car)
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.rect(588, 240, 318, 192);
+              });
+              // Wagon roof
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.roundRect ? octx.roundRect(574, 214, 346, 30, 12) : octx.rect(574, 214, 346, 30);
+              });
+              // Wagon 3 big windows
+              [620, 712, 804].forEach(wx => {
+                octx.beginPath(); octx.rect(wx, 274, 72, 76); octx.stroke();
+              });
+              // Wagon stripe
+              octx.beginPath(); octx.moveTo(588, 384); octx.lineTo(906, 384); octx.stroke();
+
+              // LEFT LOCOMOTIVE
+              // Chimney
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(192, 240); octx.lineTo(176, 162); octx.lineTo(256, 162); octx.lineTo(240, 240); octx.closePath();
+              });
+              // Steam dome
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(312, 242, 32, Math.PI, 0); });
+              // Boiler front & body
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(144, 238, 246, 178); });
+              // Front cowcatcher
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.moveTo(144, 378); octx.lineTo(68, 466); octx.lineTo(144, 466); octx.closePath();
+              });
+              // Headlight
+              octx.beginPath(); octx.arc(144, 290, 22, Math.PI / 2, -Math.PI / 2, true); octx.stroke();
+              // Cab
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(358, 168, 172, 250); });
+              // Cab roof
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(342, 140, 204, 30); });
+              // Cab window
+              octx.beginPath(); octx.rect(392, 204, 106, 94); octx.stroke();
+              // Lower chassis bar
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(134, 404, 404, 32); });
+
+              // Train Wheels (big + small)
+              const drawTrWheel = (wx, wy, R) => {
+                punchAndStroke(octx, () => { octx.beginPath(); octx.arc(wx, wy, R, 0, Math.PI * 2); });
+                octx.beginPath(); octx.arc(wx, wy, Math.round(R * 0.42), 0, Math.PI * 2); octx.stroke();
+              };
+              drawTrWheel(206, 446, 44);
+              drawTrWheel(316, 446, 44);
+              drawTrWheel(456, 434, 56);
+              drawTrWheel(658, 446, 44);
+              drawTrWheel(836, 446, 44);
+
+            } else if (kind === "robot") {
+              // BIG FRIENDLY ROBOT filling the page with stars & gears!
+              const rx = 490;
+              // Ground line
+              octx.beginPath(); octx.moveTo(20, 502); octx.lineTo(960, 502); octx.stroke();
+              // Antenna
+              octx.beginPath(); octx.moveTo(rx, 86); octx.lineTo(rx, 46); octx.stroke();
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(rx, 36, 18, 0, Math.PI * 2); });
+
+              // Side ears
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx - 144, 134, 30, 58); });
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx + 114, 134, 30, 58); });
+              // Head
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.roundRect ? octx.roundRect(rx - 114, 86, 228, 134, 28) : octx.rect(rx - 114, 86, 228, 134);
+              });
+              // Big eyes + happy mouth
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(rx - 46, 144, 28, 0, Math.PI * 2); });
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(rx + 46, 144, 28, 0, Math.PI * 2); });
+              octx.fillStyle = "#0f172a";
+              octx.beginPath(); octx.arc(rx - 46, 144, 10, 0, Math.PI * 2); octx.arc(rx + 46, 144, 10, 0, Math.PI * 2); octx.fill();
+              octx.beginPath(); octx.rect(rx - 52, 186, 104, 20); octx.stroke();
+              octx.beginPath();
+              octx.moveTo(rx - 26, 186); octx.lineTo(rx - 26, 206);
+              octx.moveTo(rx, 186);      octx.lineTo(rx, 206);
+              octx.moveTo(rx + 26, 186); octx.lineTo(rx + 26, 206);
+              octx.stroke();
+
+              // Neck
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx - 36, 220, 72, 26); });
+
+              // Arms & claw hands (spreading wide to fill left & right!)
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.rect(rx - 280, 264, 140, 44);
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.arc(rx - 310, 286, 40, 0.35 * Math.PI, 1.65 * Math.PI);
+                octx.lineTo(rx - 286, 286); octx.closePath();
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.rect(rx + 140, 264, 140, 44);
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.arc(rx + 310, 286, 40, -0.65 * Math.PI, 0.65 * Math.PI);
+                octx.lineTo(rx + 286, 286); octx.closePath();
+              });
+
+              // Torso body
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.roundRect ? octx.roundRect(rx - 142, 246, 284, 166, 22) : octx.rect(rx - 142, 246, 284, 166);
+              });
+              // Chest control screen + 3 big buttons + heart
+              octx.beginPath(); octx.rect(rx - 102, 276, 204, 70); octx.stroke();
+              octx.beginPath(); octx.moveTo(rx - 86, 316); octx.lineTo(rx - 44, 300); octx.lineTo(rx - 8, 324); octx.lineTo(rx + 38, 294); octx.lineTo(rx + 84, 314); octx.stroke();
+              [-62, 0, 62].forEach(bx => {
+                octx.beginPath(); octx.arc(rx + bx, 376, 18, 0, Math.PI * 2); octx.stroke();
+              });
+
+              // Legs & chunky boots
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx - 94, 412, 54, 62); });
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx + 40, 412, 54, 62); });
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx - 122, 474, 98, 28); });
+              punchAndStroke(octx, () => { octx.beginPath(); octx.rect(rx + 24, 474, 98, 28); });
+
+              // Decorative stars & gears on sides
+              [[175, 130, 32], [805, 140, 36], [140, 420, 26], [840, 415, 28]].forEach(([sx, sy, R]) => {
+                octx.beginPath();
+                octx.arc(sx, sy, R, 0, Math.PI * 2); octx.stroke();
+                octx.beginPath(); octx.arc(sx, sy, R * 0.45, 0, Math.PI * 2); octx.stroke();
+              });
+
+            } else if (kind === "fish") {
+              // FULL UNDERWATER AQUARIUM: Big Tropical Fish + Baby Fish + Seaweed + Coral + Bubbles!
+              // Sandy seabed
+              octx.beginPath();
+              octx.moveTo(15, 488);
+              octx.quadraticCurveTo(250, 466, 490, 490);
+              octx.quadraticCurveTo(730, 514, 965, 482);
+              octx.stroke();
+
+              // Wavy seaweed on left & right
+              const drawWeed = (wx, h) => {
+                octx.beginPath();
+                octx.moveTo(wx, 490);
+                octx.quadraticCurveTo(wx - 28, 490 - h * 0.3, wx + 6, 490 - h * 0.6);
+                octx.quadraticCurveTo(wx + 32, 490 - h * 0.85, wx - 4, 490 - h);
+                octx.quadraticCurveTo(wx - 34, 490 - h * 0.72, wx - 16, 490 - h * 0.42);
+                octx.quadraticCurveTo(wx - 40, 490 - h * 0.18, wx - 22, 490);
+                octx.closePath(); octx.stroke();
+              };
+              drawWeed(110, 230);
+              drawWeed(175, 155);
+              drawWeed(875, 250);
+              drawWeed(810, 165);
+
+              // Bubbles rising
+              [[650, 168, 22], [692, 112, 16], [634, 78, 12], [295, 140, 18], [260, 88, 14], [735, 215, 10]].forEach(([bx, by, r]) => {
+                octx.beginPath(); octx.arc(bx, by, r, 0, Math.PI * 2); octx.stroke();
+              });
+
+              // Big tail fin
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(315, 286);
+                octx.quadraticCurveTo(185, 178, 128, 162);
+                octx.quadraticCurveTo(192, 286, 128, 412);
+                octx.quadraticCurveTo(192, 392, 315, 286);
+                octx.closePath();
+              });
+              // Top dorsal fin & bottom fin
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(395, 168);
+                octx.quadraticCurveTo(465, 68, 565, 106);
+                octx.quadraticCurveTo(548, 146, 540, 168);
+                octx.closePath();
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(420, 404);
+                octx.quadraticCurveTo(485, 476, 560, 444);
+                octx.quadraticCurveTo(542, 420, 536, 404);
+                octx.closePath();
+              });
+              // Big tropical fish body facing RIGHT
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.ellipse(490, 286, 206, 126, 0, 0, Math.PI * 2);
+              });
+              // Stripes for super fun coloring!
+              octx.beginPath();
+              octx.moveTo(410, 174); octx.quadraticCurveTo(372, 286, 410, 398);
+              octx.moveTo(485, 160); octx.quadraticCurveTo(446, 286, 485, 412);
+              octx.moveTo(560, 168); octx.quadraticCurveTo(525, 286, 560, 404);
+              octx.stroke();
+              // Big smiling eye & smile
+              punchAndStroke(octx, () => { octx.beginPath(); octx.arc(624, 256, 26, 0, Math.PI * 2); });
+              octx.fillStyle = "#0f172a"; octx.beginPath(); octx.arc(632, 256, 10, 0, Math.PI * 2); octx.fill();
+              octx.beginPath(); octx.arc(656, 304, 28, 0.25 * Math.PI, 0.85 * Math.PI); octx.stroke();
+              // Side flipper fin
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(526, 304);
+                octx.quadraticCurveTo(458, 344, 486, 368);
+                octx.quadraticCurveTo(528, 352, 540, 316);
+                octx.closePath();
+              });
+
+              // Cute baby fish on the right facing LEFT
+              punchAndStroke(octx, () => {
+                octx.beginPath();
+                octx.moveTo(875, 290); octx.lineTo(930, 250); octx.lineTo(930, 330); octx.closePath();
+              });
+              punchAndStroke(octx, () => {
+                octx.beginPath(); octx.ellipse(825, 290, 58, 38, 0, 0, Math.PI * 2);
+              });
+              octx.beginPath(); octx.arc(792, 282, 8, 0, Math.PI * 2); octx.stroke();
+              octx.fillStyle = "#0f172a"; octx.beginPath(); octx.arc(790, 282, 3, 0, Math.PI * 2); octx.fill();
+
             } else if (kind === "butterfly") {
               octx.save();
               octx.translate(cx, cy + 8);
@@ -4937,6 +5289,11 @@
             { id:"house",     lbl:"🏠 Ev" },
             { id:"star",      lbl:"🌙 Ay Yıldız" },
             { id:"butterfly", lbl:"🦋 Kelebek" },
+            { id:"rocket",    lbl:"🚀 Roket" },
+            { id:"ship",      lbl:"🚢 Gemi" },
+            { id:"train",     lbl:"🚂 Tren" },
+            { id:"robot",     lbl:"🤖 Robot" },
+            { id:"fish",      lbl:"🐠 Balık" },
             ...(t >= 2 ? [{ id:"none", lbl:"⬜ Boş" }] : [])
           ].forEach(tpl => {
             const cb = document.createElement("button");
@@ -4971,6 +5328,11 @@
           drawPhotoInput.onchange = () => {
             const f = drawPhotoInput.files && drawPhotoInput.files[0];
             if (!f) return;
+            if ((f.type && !f.type.startsWith("image/")) || f.size > 15 * 1024 * 1024) {
+              fb("⚠️ Lütfen 15 MB altında geçerli bir resim dosyası seçin.");
+              drawPhotoInput.value = "";
+              return;
+            }
             const r = new FileReader();
             r.onload = () => { if (r.result) applySketchFromDataURL(String(r.result)); };
             r.readAsDataURL(f);
@@ -5057,271 +5419,6 @@
             setTimeout(() => drawOutlineTemplate("dino"), 0);
           }
           body.append(colorPagesBar, wrap, colorBar, toolBar, actBar, finishBtn);
-        }
-
-        // 34. ROCK PAPER SCISSORS (TAŞ KAĞIT MAKAS)
-        else if (g === "rps") {
-          const targetWins = [2, 3, 3, 4, 5][t];
-          let playerWins = 0, cpuWins = 0, draws = 0, busy = false;
-          const items = [
-            { id: "rock",     label: "Taş",   ico: "✊", beats: "scissors" },
-            { id: "paper",    label: "Kağıt", ico: "✋", beats: "rock" },
-            { id: "scissors", label: "Makas", ico: "✌️", beats: "paper" }
-          ];
-          setHeader("Taş Kağıt Makas", `${targetWins} kez kazanınca yıldız senin!`, badge);
-
-          const scoreBar = document.createElement("div");
-          scoreBar.className = "rps-score-bar";
-          const renderScore = () => {
-            scoreBar.innerHTML =
-              `<span class="hud-chip active">${getKidName() || "Sen"}: ${playerWins}/${targetWins}</span>` +
-              `<span class="hud-chip">Robot: ${cpuWins}</span>` +
-              `<span class="hud-chip">Berabere: ${draws}</span>`;
-          };
-          renderScore();
-
-          const arena = document.createElement("div");
-          arena.className = "rps-arena";
-          arena.innerHTML = `
-            <div class="rps-fighter" id="rps-p-box">
-              <div class="rps-f-label">👦 Sen</div>
-              <div class="rps-f-hand" id="rps-p-hand">❔</div>
-            </div>
-            <div class="rps-vs">VS</div>
-            <div class="rps-fighter" id="rps-c-box">
-              <div class="rps-f-label">🤖 Robot</div>
-              <div class="rps-f-hand" id="rps-c-hand">❔</div>
-            </div>`;
-
-          const row = document.createElement("div");
-          row.className = "rps-choice-row";
-
-          const pickItem = (id) => items.find(x => x.id === id);
-
-          const buttons = items.map(it => {
-            const b = document.createElement("button");
-            b.type = "button"; b.className = "rps-btn";
-            b.innerHTML = `<span class="rps-ico">${it.ico}</span><span>${it.label}</span>`;
-            b.onclick = () => {
-              if (busy || state.locked) return;
-              busy = true;
-              buttons.forEach(x => x.disabled = true);
-
-              const pBox = $("rps-p-box"), cBox = $("rps-c-box");
-              const pHand = $("rps-p-hand"), cHand = $("rps-c-hand");
-              pBox.className = "rps-fighter"; cBox.className = "rps-fighter";
-              pHand.textContent = "✊"; cHand.textContent = "✊";
-              pHand.classList.add("rps-shake"); cHand.classList.add("rps-shake");
-              fb("Taş... Kağıt... Makas!");
-              tone(330, 0.08);
-
-              setTimeout(() => { tone(410, 0.08); }, 250);
-              setTimeout(() => {
-                pHand.classList.remove("rps-shake");
-                cHand.classList.remove("rps-shake");
-                const pChoice = it;
-                // Fair random choice with gentle friendliness on lower tiers
-                let cChoice = pick(items);
-                if (t === 0 && Math.random() < 0.35) {
-                  cChoice = pickItem(pChoice.beats);
-                } else if (t === 1 && Math.random() < 0.18) {
-                  cChoice = pickItem(pChoice.beats);
-                }
-                pHand.textContent = pChoice.ico;
-                cHand.textContent = cChoice.ico;
-
-                if (pChoice.id === cChoice.id) {
-                  draws += 1;
-                  pBox.classList.add("draw"); cBox.classList.add("draw");
-                  tone(440, 0.12);
-                  fb(`🤝 Berabere! İkiniz de ${pChoice.label} seçtiniz.`);
-                  speak("Berabere! Tekrar seçelim.");
-                } else if (pChoice.beats === cChoice.id) {
-                  playerWins += 1;
-                  pBox.classList.add("win"); cBox.classList.add("lose");
-                  sfx.ok(); confetti(16);
-                  fb(`🎉 Harika! ${pChoice.label}, ${cChoice.label}'ı yendi!`);
-                  speak(`Kazandın${kidTag()}! Aferin!`, "correct");
-                } else {
-                  cpuWins += 1;
-                  pBox.classList.add("lose"); cBox.classList.add("win");
-                  sfx.bad();
-                  fb(`😊 Robotun ${cChoice.label}'ı kazandı, bir daha dene!`);
-                  speak("Olsun, bir daha deneyelim.", "retry");
-                }
-
-                renderScore();
-                if (playerWins >= targetWins) {
-                  setTimeout(() => {
-                    markCorrect(null, "🏆 Taş Kağıt Makas Şampiyonu!");
-                  }, 550);
-                } else {
-                  busy = false;
-                  buttons.forEach(x => x.disabled = false);
-                }
-              }, 680);
-            };
-            row.appendChild(b);
-            return b;
-          });
-
-          const tip = document.createElement("p");
-          tip.className = "subtitle";
-          tip.style.margin = "4px auto 0";
-          tip.textContent = "Taş makası kırar • Makas kağıdı keser • Kağıt taşı sarar";
-
-          body.append(scoreBar, arena, row, tip);
-        }
-
-        // 35. SPIN THE WHEEL (ŞANS ÇARKI)
-        else if (g === "wheel") {
-          const targetSpins = [3, 4, 5, 6, 7][t];
-          let spinsDone = 0, spinning = false, angle = 0;
-          const slices = [
-            { ico: "🦖", label: "Dinozor",   color: "#f97316", msg: "Dinozor çıktı! Kükre bakalım: Roooar!" },
-            { ico: "🚗", label: "Araba",     color: "#0ea5e9", msg: "Hızlı araba çıktı! Vın vın vın!" },
-            { ico: "⭐", label: "Süper Yıldız", color: "#eab308", msg: "Süper yıldız çıktı! Harikasın!" },
-            { ico: "🏍️", label: "Motor",     color: "#ef4444", msg: "Motosiklet çıktı! Gazla şampiyon!" },
-            { ico: "🚀", label: "Roket",     color: "#8b5cf6", msg: "Roket çıktı! Üç, iki, bir, fırlat!" },
-            { ico: "🎨", label: "Boya",      color: "#ec4899", msg: "Boya çıktı! En sevdiğin rengi söyle!" },
-            { ico: "🦁", label: "Aslan",     color: "#14b8a6", msg: "Cesur aslan çıktı! Çok güçlüsün!" },
-            { ico: "🏆", label: "Kupa",      color: "#22c55e", msg: "Şampiyon kupası çıktı! Alkış sana!" }
-          ];
-          setHeader("Şans Çarkı", `Çarkı ${targetSpins} kez çevir, sürprizleri topla!`, badge);
-
-          const prog = document.createElement("div");
-          prog.className = "rps-score-bar";
-          const renderProg = () => {
-            prog.innerHTML = `<span class="hud-chip active">🎡 Çevirme: ${spinsDone}/${targetSpins}</span>`;
-          };
-          renderProg();
-
-          const wrap = document.createElement("div");
-          wrap.className = "wheel-wrap";
-          const pointer = document.createElement("div");
-          pointer.className = "wheel-pointer";
-          const cv = document.createElement("canvas");
-          cv.width = 320; cv.height = 320;
-          const wctx = cv.getContext("2d");
-          wrap.append(pointer, cv);
-
-          const prizeCard = document.createElement("div");
-          prizeCard.className = "wheel-prize-card";
-          prizeCard.textContent = "🎡 Çarkı çevirmek için butona ya da çarka dokun!";
-
-          const collected = document.createElement("div");
-          collected.className = "wheel-collected";
-
-          const spinBtn = document.createElement("button");
-          spinBtn.type = "button"; spinBtn.className = "wheel-spin-btn";
-          spinBtn.textContent = "🎡 ÇARKI ÇEVİR!";
-
-          const drawWheel = (rot) => {
-            const cx = cv.width / 2, cy = cv.height / 2, r = 148;
-            const n = slices.length, arc = (Math.PI * 2) / n;
-            wctx.clearRect(0, 0, cv.width, cv.height);
-            wctx.save();
-            wctx.translate(cx, cy);
-            wctx.rotate(rot);
-            for (let i = 0; i < n; i++) {
-              const a0 = i * arc, a1 = a0 + arc;
-              wctx.beginPath();
-              wctx.moveTo(0, 0);
-              wctx.arc(0, 0, r, a0, a1);
-              wctx.closePath();
-              wctx.fillStyle = slices[i].color;
-              wctx.fill();
-              wctx.lineWidth = 4;
-              wctx.strokeStyle = "#ffffff";
-              wctx.stroke();
-
-              wctx.save();
-              wctx.rotate(a0 + arc / 2);
-              wctx.textAlign = "center";
-              wctx.textBaseline = "middle";
-              wctx.font = "30px sans-serif";
-              wctx.fillText(slices[i].ico, r * 0.68, 0);
-              wctx.font = "bold 13px system-ui, sans-serif";
-              wctx.fillStyle = "#ffffff";
-              wctx.fillText(slices[i].label.split(" ")[0], r * 0.42, 0);
-              wctx.restore();
-            }
-            // Center button hub
-            wctx.beginPath();
-            wctx.arc(0, 0, 26, 0, Math.PI * 2);
-            wctx.fillStyle = "#ffffff";
-            wctx.fill();
-            wctx.lineWidth = 4;
-            wctx.strokeStyle = "#0284c7";
-            wctx.stroke();
-            wctx.font = "22px sans-serif";
-            wctx.textAlign = "center";
-            wctx.textBaseline = "middle";
-            wctx.fillText("🎯", 0, 1);
-            wctx.restore();
-          };
-          drawWheel(angle);
-
-          const startSpin = () => {
-            if (spinning || state.locked) return;
-            spinning = true;
-            spinBtn.disabled = true;
-            prizeCard.textContent = "✨ Çark dönüyor...";
-
-            const startAngle = angle;
-            const extraTurns = 5 + Math.floor(Math.random() * 4);
-            const targetDelta = extraTurns * Math.PI * 2 + Math.random() * Math.PI * 2;
-            const dur = 2600 + Math.random() * 600;
-            const t0 = performance.now();
-            const n = slices.length, arc = (Math.PI * 2) / n;
-            let lastIdx = -1;
-
-            const step = (now) => {
-              const p = Math.min(1, (now - t0) / dur);
-              const ease = 1 - Math.pow(1 - p, 3);
-              angle = startAngle + targetDelta * ease;
-              drawWheel(angle);
-
-              // Normalize pointer at top (-Math.PI / 2)
-              const norm = ((-Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-              const idx = Math.floor(norm / arc) % n;
-              if (idx !== lastIdx) {
-                lastIdx = idx;
-                tone(520 + (idx % 4) * 55, 0.03);
-              }
-
-              if (p < 1) {
-                wheelRaf = requestAnimationFrame(step);
-              } else {
-                wheelRaf = null;
-                spinning = false;
-                const won = slices[idx];
-                spinsDone += 1;
-                renderProg();
-                prizeCard.textContent = `${won.ico} ${won.msg}`;
-                const chip = document.createElement("span");
-                chip.className = "wheel-chip";
-                chip.textContent = `${won.ico} ${won.label}`;
-                collected.appendChild(chip);
-                sfx.ok(); confetti(16);
-                speak(won.msg, "correct");
-
-                if (spinsDone >= targetSpins) {
-                  setTimeout(() => {
-                    markCorrect(null, "🎡 Tüm sürprizleri topladın!");
-                  }, 950);
-                } else {
-                  spinBtn.disabled = false;
-                }
-              }
-            };
-            wheelRaf = requestAnimationFrame(step);
-          };
-
-          spinBtn.onclick = startSpin;
-          cv.onclick = startSpin;
-
-          body.append(prog, wrap, spinBtn, prizeCard, collected);
         }
 
         // 36. PUZZLE (YAPBOZ)
@@ -7165,7 +7262,15 @@
           let history = [];
           let demoRaf = null;
 
-          setHeader("Rakam Yazma Defteri (1-9)", "Yeşil noktadan başla, ok yönünde çiz!", badge);
+          const wnGuideAlpha = [0.95, 0.78, 0.52, 0.28, 0.11][t];
+          const wnHints = [
+            "Yeşil noktadan başla, belirgin çizgiyi takip et!",
+            "Çizgiyi takip ederek rakamı düzgün yaz!",
+            "Kılavuz biraz silikleşti, dikkatle yaz!",
+            "Çok silik kılavuz — aklında tutarak yaz!",
+            "Usta seviye! Neredeyse hiç kılavuz olmadan yaz!"
+          ];
+          setHeader("Rakam Yazma Defteri (1-9)", wnHints[t] || wnHints[0], badge);
           const numRow = document.createElement("div"); numRow.className = "wn-num-row";
           const countBar = document.createElement("div"); countBar.className = "wn-count-bar";
 
@@ -7203,8 +7308,9 @@
                 const p = mapPt(nx, ny);
                 if (i === 0) wctx.moveTo(p.x, p.y); else wctx.lineTo(p.x, p.y);
               });
+              wctx.globalAlpha = wnGuideAlpha;
               wctx.setLineDash([18, 14]);
-              wctx.lineWidth = 22;
+              wctx.lineWidth = [24, 22, 18, 14, 10][t];
               wctx.lineCap = "round"; wctx.lineJoin = "round";
               wctx.strokeStyle = "#cbd5e1";
               wctx.stroke();
@@ -7596,22 +7702,40 @@
           bLinkCancel.onclick = () => { linkBar.style.display = "none"; };
           bLinkGo.onclick = async () => {
             const trimmed = (linkInput.value || "").trim();
-            if (!/^https?:\/\//i.test(trimmed)) {
+            if (!/^https:\/\//i.test(trimmed)) {
               statusEl.classList.remove("hidden");
-              statusEl.textContent = "⚠️ Geçerli bir http:// veya https:// ses bağlantısı girin.";
+              statusEl.textContent = "⚠️ Güvenlik için yalnızca https:// ile başlayan doğrudan ses bağlantısı girin.";
               return;
             }
+            const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
             statusEl.classList.remove("hidden");
             statusEl.textContent = "⏳ Ses bağlantısı indiriliyor (en fazla 5 dk)...";
+            const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
             try {
-              const resp = await fetch(trimmed);
+              const resp = await fetch(trimmed, { signal: ctrl ? ctrl.signal : undefined, credentials: "omit", referrerPolicy: "no-referrer" });
               if (!resp.ok) throw new Error("http");
+              const ct = (resp.headers.get("content-type") || "").toLowerCase();
+              if (ct && !ct.startsWith("audio/") && !ct.includes("octet-stream") && !ct.includes("ogg")) {
+                throw new Error("ctype");
+              }
+              const cl = Number(resp.headers.get("content-length") || 0);
+              if (cl > MAX_AUDIO_BYTES) {
+                statusEl.textContent = "⚠️ Ses dosyası çok büyük (en fazla 25 MB).";
+                return;
+              }
               const arrBuf = await resp.arrayBuffer();
-              const label = trimmed.split("/").pop().split("?")[0] || "Link Parçası";
+              if (arrBuf.byteLength > MAX_AUDIO_BYTES) {
+                statusEl.textContent = "⚠️ Ses dosyası çok büyük (en fazla 25 MB).";
+                return;
+              }
+              const label = trimmed.split("/").pop().split("?")[0].slice(0, 60) || "Link Parçası";
               await analyzeAudioBuffer(arrBuf, label);
               linkBar.style.display = "none";
             } catch (_) {
-              statusEl.textContent = "⚠️ Bu bağlantı tarayıcı tarafından doğrudan indirilemedi (YouTube vb. engellidir). Doğrudan .mp3/.wav linki veya dosya yüklemeyi kullanın.";
+              statusEl.textContent = "⚠️ Bu bağlantı doğrudan indirilemedi (güvenlik, CORS veya boyut sınırı). Doğrudan https:// .mp3/.wav linki veya dosya yüklemeyi kullanın.";
+            } finally {
+              if (timer) clearTimeout(timer);
             }
           };
           linkBar.append(linkInput, bLinkGo, bLinkCancel);
@@ -7827,8 +7951,10 @@
             const isLow = Math.random() < 0.5;
             ans = isLow ? "Kalın" : "İnce";
             qText = "Bu ses KALIN mı yoksa İNCE mi?";
+            const lowFreqs  = [130.81, 174.61, 220.00, 261.63, 277.18];
+            const highFreqs = [880.00, 659.25, 523.25, 392.00, 329.63];
             playFn = () => {
-              const f = isLow ? 130.81 : 880.0;
+              const f = isLow ? lowFreqs[t] : highFreqs[t];
               tone(f, 0.55, isLow ? "triangle" : "sine", 0.25);
             };
             opts = [
@@ -7839,8 +7965,10 @@
             const isSlow = Math.random() < 0.5;
             ans = isSlow ? "Yavaş" : "Hızlı";
             qText = "Bu melodi YAVAŞ mı yoksa HIZLI mı?";
+            const slowGaps = [460, 400, 340, 285, 245];
+            const fastGaps = [130, 145, 160, 172, 182];
             playFn = () => {
-              const gap = isSlow ? 440 : 140;
+              const gap = isSlow ? slowGaps[t] : fastGaps[t];
               [262, 330, 392, 523].forEach((f, i) => tone(f, 0.16, "triangle", 0.22, (i * gap) / 1000));
             };
             opts = [
@@ -7851,8 +7979,16 @@
             const isSame = Math.random() < 0.5;
             ans = isSame ? "Aynı" : "Farklı";
             qText = "İki ses birbirinin AYNISI mı FARKLI mı?";
-            const f1 = pick([262, 330, 392, 440]);
-            const f2 = isSame ? f1 : pick([262, 330, 392, 523].filter(x => x !== f1));
+            const earDiffPools = [
+              [262, 523],
+              [262, 392, 523],
+              [262, 330, 392, 494],
+              [262, 294, 330, 349, 392],
+              [262, 277, 294, 311, 330]
+            ];
+            const ep = earDiffPools[t];
+            const f1 = pick(ep);
+            const f2 = isSame ? f1 : pick(ep.filter(x => x !== f1));
             playFn = () => {
               tone(f1, 0.28, "triangle", 0.24, 0);
               tone(f2, 0.28, "triangle", 0.24, 0.55);
@@ -7882,82 +8018,6 @@
 
           body.append(vb, cg);
           setTimeout(() => { if (state.curGame === "ear" && playFn) playFn(); }, 350);
-        }
-
-        // 43. ELIF-BA HARF BUL
-        else if (g === "elifba") {
-          const maxCount = [6, 12, 18, 24, 28][t];
-          const optCount = [4, 4, 6, 6, 8][t];
-          const pool = ELIFBA_LETTERS.slice(0, maxCount);
-          const target = pick(pool);
-          const rawOpts = shuffle([target, ...shuffle(pool.filter(x => x.ar !== target.ar)).slice(0, optCount - 1)]);
-          const opts = smartShuffleOpts(rawOpts, target);
-
-          setHeader("Elif-Bâ Harf Bul", `"${target.tr}" harfi hangisi${kidTag()}?`, badge);
-          const vb = document.createElement("div"); vb.className = "visual-box en-audio-box";
-          const btnSay = document.createElement("button"); btnSay.type = "button"; btnSay.className = "big-btn small orange";
-          btnSay.textContent = "🔊 Tekrar Dinle";
-          btnSay.onclick = () => { sfx.tap(); speak(`${target.tr} harfi hangisi?`); };
-          const wEl = document.createElement("div"); wEl.className = "en-word-badge";
-          wEl.textContent = `Bul: ${target.tr}`;
-          vb.append(btnSay, wEl);
-
-          const cg = document.createElement("div"); cg.className = optCount >= 6 ? "obj-grid-5" : "choices-2";
-          speak(`${target.tr} harfi hangisi${kidTag()}?`);
-          opts.forEach(item => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "toy-card vis-opt";
-            b.innerHTML = `<span class="ar-letter">${item.ar}</span>`;
-            b.setAttribute("aria-label", item.tr);
-            b.onclick = () => {
-              if (!state.locked) (item.ar === target.ar ? markCorrect(b, `📖 Maşallah! Doğru harf: ${target.tr}!`) : markWrong(b));
-            };
-            cg.appendChild(b);
-          });
-          body.append(vb, cg);
-        }
-
-        // 44. HAREKE ÖĞRENİYORUM (ÜSTÜN / ESRE / ÖTRE)
-        else if (g === "hareke") {
-          const BASES = [
-            { ar:"ب", ustun:"بَ", esre:"بِ", otre:"بُ", sU:"Be", sE:"Bi", sO:"Bu" },
-            { ar:"ت", ustun:"تَ", esre:"تِ", otre:"تُ", sU:"Te", sE:"Ti", sO:"Tu" },
-            { ar:"د", ustun:"دَ", esre:"دِ", otre:"دُ", sU:"De", sE:"Di", sO:"Du" },
-            { ar:"ر", ustun:"رَ", esre:"رِ", otre:"رُ", sU:"Re", sE:"Ri", sO:"Ru" },
-            { ar:"س", ustun:"سَ", esre:"سِ", otre:"سُ", sU:"Se", sE:"Si", sO:"Su" },
-            { ar:"م", ustun:"مَ", esre:"مِ", otre:"مُ", sU:"Me", sE:"Mi", sO:"Mu" },
-            { ar:"ن", ustun:"نَ", esre:"نِ", otre:"نُ", sU:"Ne", sE:"Ni", sO:"Nu" },
-            { ar:"ل", ustun:"لَ", esre:"لِ", otre:"لُ", sU:"Le", sE:"Li", sO:"Lu" }
-          ];
-          const base = pick(BASES);
-          const choices = [
-            { id:"ustun", label:"Üstün (üstte)",   sound:base.sU, ar:base.ustun, col:"#ef4444" },
-            { id:"esre",  label:"Esre (altta)",    sound:base.sE, ar:base.esre,  col:"#0284c7" },
-            { id:"otre",  label:"Ötre (kıvrımlı)", sound:base.sO, ar:base.otre,  col:"#16a34a" }
-          ];
-          const target = pick(choices);
-          const opts = shuffle(choices.slice());
-
-          setHeader("Hareke Öğreniyorum", `"${target.sound}" sesi (${target.label}) hangisi?`, badge);
-          const vb = document.createElement("div"); vb.className = "visual-box en-audio-box";
-          const btnSay = document.createElement("button"); btnSay.type = "button"; btnSay.className = "big-btn small orange";
-          btnSay.textContent = "🔊 Tekrar Dinle";
-          btnSay.onclick = () => { sfx.tap(); speak(`${target.sound} sesi, ${target.label}, hangisi?`); };
-          const wEl = document.createElement("div"); wEl.className = "en-word-badge";
-          wEl.innerHTML = `<span style="color:${target.col};">"${target.sound}"</span> • ${target.label}`;
-          vb.append(btnSay, wEl);
-
-          const cg = document.createElement("div"); cg.className = "choices-2";
-          cg.style.gridTemplateColumns = "repeat(3, 1fr)";
-          speak(`${target.sound} sesi hangisi?`);
-          opts.forEach(item => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "toy-card vis-opt";
-            b.innerHTML = `<span class="ar-letter hareke" style="color:${item.col};">${item.ar}</span>`;
-            b.onclick = () => {
-              if (!state.locked) (item.id === target.id ? markCorrect(b, `✨ Aferin! ${target.ar} = ${target.sound}!`) : markWrong(b));
-            };
-            cg.appendChild(b);
-          });
-          body.append(vb, cg);
         }
 
         // 45. ELIF-BA HARF EŞLEŞTİRME (3-SECOND PREVIEW MEMORY)
@@ -8005,66 +8065,6 @@
             mPreview = false;
             $("play-tip").textContent = `🔊 ${pairs} çift Elif-Bâ harfini eşleştir!`;
           }, 3000);
-        }
-
-        // 46. KISA DUALAR & ZİKİR SIRASI
-        else if (g === "dua_order") {
-          const DUAS = [
-            { title:"Besmele", ico:"🌟", parts:["Bismillâhi", "rrahmâni", "rrahîm"] },
-            { title:"Selâm",   ico:"🤝", parts:["Selâmün", "aleyküm", "ve rahmetullâh"] },
-            { title:"Zikirler",ico:"📿", parts:["Sübhânallâh", "Elhamdülillâh", "Allâhu Ekber"] },
-            { title:"Kolaylık Duası", ico:"🤲", parts:["Rabbi", "yessir", "velâ", "tuassir"] },
-            { title:"Başlangıç", ico:"✨", parts:["Eûzü", "billâhi", "mineşşeytânir", "racîm"] }
-          ];
-          const dua = DUAS[Math.min(DUAS.length - 1, t)];
-          const shuffledParts = shuffle(dua.parts.slice());
-          let pickedIdx = 0;
-
-          setHeader("Kısa Dualar Sırası", `${dua.ico} ${dua.title} — Doğru sırayla dokun!`, badge);
-          const vb = document.createElement("div"); vb.className = "visual-box en-audio-box";
-          const bSay = document.createElement("button"); bSay.type = "button"; bSay.className = "big-btn small orange";
-          bSay.textContent = "🔊 Tekrar Dinle";
-          const fullTxt = dua.parts.join(" ");
-          bSay.onclick = () => { sfx.tap(); speak(`${dua.title}: ${fullTxt}`); };
-          const titleEl = document.createElement("div"); titleEl.className = "en-word-badge";
-          titleEl.textContent = `${dua.ico} ${dua.title}`;
-          vb.append(bSay, titleEl);
-
-          const slotRow = document.createElement("div"); slotRow.className = "dua-slot-row";
-          const renderSlots = () => {
-            slotRow.innerHTML = "";
-            if (pickedIdx === 0) {
-              slotRow.innerHTML = `<span style="color:#15803d;font-weight:800;">İlk kelimeye dokunarak başla!</span>`;
-            } else {
-              for (let i = 0; i < pickedIdx; i++) {
-                const sp = document.createElement("span"); sp.className = "dua-picked";
-                sp.textContent = `${i+1}. ${dua.parts[i]}`; slotRow.appendChild(sp);
-              }
-            }
-          };
-
-          const optsRow = document.createElement("div"); optsRow.className = "arc-ctrls";
-          shuffledParts.forEach(word => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "dua-btn";
-            b.textContent = word;
-            b.onclick = () => {
-              if (state.locked) return;
-              if (word === dua.parts[pickedIdx]) {
-                b.classList.add("used");
-                pickedIdx += 1; sfx.gem(); speak(word); renderSlots();
-                if (pickedIdx >= dua.parts.length) {
-                  setTimeout(() => { markCorrect(null, `🤲 Maşallah! ${dua.title} tamamlandı!`); }, 450);
-                }
-              } else {
-                sfx.bad(); fb(`Önce "${dua.parts[pickedIdx]}" kelimesini seçelim!`);
-              }
-            };
-            optsRow.appendChild(b);
-          });
-
-          renderSlots();
-          body.append(vb, slotRow, optsRow);
-          speak(`${dua.title}: ${fullTxt}`);
         }
 
         // 30. GRAND MIXED CHAMPION ARENA
@@ -8482,6 +8482,10 @@
       function handlePhotoFileInput(inputEl) {
         const f = inputEl && inputEl.files && inputEl.files[0];
         if (!f) return;
+        if ((f.type && !f.type.startsWith("image/")) || f.size > 15 * 1024 * 1024) {
+          inputEl.value = "";
+          return;
+        }
         const r = new FileReader();
         r.onload = () => { if (r.result) setKidPhotoFromDataURL(String(r.result)); };
         r.readAsDataURL(f);
@@ -8842,6 +8846,13 @@
       document.querySelectorAll(".tier-btn").forEach(x=>x.classList.toggle("active",Number(x.dataset.tier)===state.tier));
       updateHUD(); renderMap();
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
   </script>
 </body>
 </html>
