@@ -1,7 +1,7 @@
 {
   "name": "Dev Zeka Macerası",
   "short_name": "Zeka Macerası",
-  "description": "Çocuklar için 48 oyunlu, sesli yönlendirmeli, müzik, bulmaca ve eğlence dolu zeka geliştirme uygulaması.",
+  "description": "Çocuklar için 53 oyunlu, sesli yönlendirmeli, müzik, bulmaca ve eğlence dolu zeka geliştirme uygulaması.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

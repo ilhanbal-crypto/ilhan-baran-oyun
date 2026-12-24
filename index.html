@@ -2280,6 +2280,83 @@ to { transform: translateY(6px) rotate(6deg); } }
       .g24-desc { text-align: center; }
       .g24-dpad { display: grid; }
     }
+  
+    .arc-ov-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.68); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; animation: arcFadeIn 0.22s ease; }
+    @keyframes arcFadeIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+    .arc-ov-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); border: 4px solid #38bdf8; border-radius: 26px; padding: 24px 20px; text-align: center; box-shadow: 0 22px 50px rgba(15,23,42,0.45); display: flex; flex-direction: column; gap: 12px; }
+    .arc-ov-emoji { font-size: 54px; line-height: 1; }
+    .arc-ov-title { font-size: 26px; font-weight: 900; color: #0f172a; line-height: 1.15; }
+    .arc-ov-sub { font-size: 15px; font-weight: 800; color: #334155; line-height: 1.35; }
+    .arc-ov-badge { display: inline-block; margin: 0 auto; background: #fef08a; color: #854d0e; border: 2px solid #eab308; border-radius: 99px; padding: 4px 14px; font-size: 13px; font-weight: 900; }
+    .arc-ov-btns { display: flex; gap: 10px; justify-content: center; margin-top: 6px; flex-wrap: wrap; }
+    .arc-ov-btn { flex: 1; min-width: 140px; border: none; border-radius: 16px; padding: 13px 16px; font-size: 16px; font-weight: 900; cursor: pointer; transition: transform 0.08s ease; }
+    .arc-ov-btn:active { transform: scale(0.96); }
+    .arc-ov-btn.next { background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; box-shadow: 0 5px 0 #14532d; }
+    .arc-ov-btn.retry { background: linear-gradient(180deg, #e2e8f0, #cbd5e1); color: #0f172a; box-shadow: 0 5px 0 #94a3b8; flex: 0 0 auto; min-width: 120px; }
+  
+    /* 3D Animated Glossy Menu Badges (v.4.5) */
+    .map-node { perspective: 480px; }
+    .map-node .node-badge {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      background: linear-gradient(155deg, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%) !important;
+      border: 3px solid rgba(255,255,255,0.95) !important;
+      box-shadow: 0 7px 0 rgba(15,23,42,0.18), 0 12px 20px rgba(15,23,42,0.18), inset 0 -4px 8px rgba(15,23,42,0.12), inset 0 4px 8px rgba(255,255,255,0.9) !important;
+      animation: badge3dFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    .map-node .node-badge::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -130%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(22deg);
+      animation: badgeSheen 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .map-node:nth-child(3n+1) .node-badge { animation-delay: 0s; }
+    .map-node:nth-child(3n+2) .node-badge { animation-delay: -1.2s; }
+    .map-node:nth-child(3n)   .node-badge { animation-delay: -2.4s; }
+    .map-node:nth-child(2n)   .node-badge::after { animation-delay: -2.1s; }
+    .map-node.tile-orange .node-badge { background: linear-gradient(155deg, #fff7ed 0%, #fed7aa 65%, #fdba74 100%) !important; }
+    .map-node.tile-purple .node-badge { background: linear-gradient(155deg, #faf5ff 0%, #e9d5ff 65%, #d8b4fe 100%) !important; }
+    .map-node.tile-yellow .node-badge, .map-node.tile-amber .node-badge { background: linear-gradient(155deg, #fefce8 0%, #fef08a 65%, #fde047 100%) !important; }
+    .map-node.tile-teal   .node-badge, .map-node.tile-cyan  .node-badge { background: linear-gradient(155deg, #f0fdfa 0%, #99f6e4 65%, #5eead4 100%) !important; }
+    .map-node.tile-pink   .node-badge { background: linear-gradient(155deg, #fdf2f8 0%, #fbcfe8 65%, #f9a8d4 100%) !important; }
+    .map-node.tile-red    .node-badge { background: linear-gradient(155deg, #fef2f2 0%, #fecaca 65%, #fca5a5 100%) !important; }
+    .map-node.tile-green  .node-badge { background: linear-gradient(155deg, #f0fdf4 0%, #bbf7d0 65%, #86efac 100%) !important; }
+    .map-node.tile-blue   .node-badge { background: linear-gradient(155deg, #eff6ff 0%, #bfdbfe 65%, #93c5fd 100%) !important; }
+    .map-node.done .node-badge {
+      border-color: #facc15 !important;
+      box-shadow: 0 7px 0 #b45309, 0 0 18px rgba(250,204,21,0.65), inset 0 4px 8px rgba(255,255,255,0.9) !important;
+    }
+    .map-node.mario-locked .node-badge {
+      animation: badgeLockPulse 2.4s ease-in-out infinite;
+    }
+    .map-node:hover .node-badge, .map-node:active .node-badge {
+      animation-play-state: paused;
+      transform: perspective(260px) scale(1.13) rotateY(14deg) rotateX(8deg) translateY(-4px) !important;
+    }
+    @keyframes badge3dFloat {
+      0%, 100% { transform: perspective(260px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50%      { transform: perspective(260px) rotateY(9deg)  rotateX(-5deg) translateY(-5px) scale(1.04); }
+    }
+    @keyframes badgeSheen {
+      0%, 62% { left: -130%; opacity: 0; }
+      72%     { opacity: 0.95; }
+      100%    { left: 165%; opacity: 0; }
+    }
+    @keyframes badgeLockPulse {
+      0%, 100% { transform: perspective(260px) scale(1) rotateZ(0deg); }
+      50%      { transform: perspective(260px) scale(1.05) rotateZ(-4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-node .node-badge, .map-node .node-badge::after { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -2358,7 +2435,7 @@ to { transform: translateY(6px) rotate(6deg); } }
     <!-- Map (16 Games x 5 Levels = 80 Stages / 240 Stars!) -->
     <section class="screen" id="screen-map">
       <div class="panel">
-        <h2 class="stage-title">Macera Haritası (48 Oyun)</h2>
+        <h2 class="stage-title">Macera Haritası (53 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-grid" id="map-grid"></div>
       </div>
@@ -2394,7 +2471,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.3</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.5</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2541,7 +2618,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.4.3</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.4.5</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3339,6 +3416,60 @@ to { transform: translateY(6px) rotate(6deg); } }
         state.mistakes += 1; state.streak = 0; updateHUD();
         if (el) { el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong"); }
         sfx.bad(); fb(msg); speak("Olsun, bir daha deneyelim.", "retry");
+      }
+
+      const ARC_LVL_KEY = "zeka_arcade_lvls_v1";
+      function getArcadeLvl(gameId) {
+        try {
+          const d = JSON.parse(localStorage.getItem(ARC_LVL_KEY) || "{}");
+          return Math.max(1, Number(d[gameId]) || 1);
+        } catch { return 1; }
+      }
+      function setArcadeLvl(gameId, lvl) {
+        try {
+          const d = JSON.parse(localStorage.getItem(ARC_LVL_KEY) || "{}");
+          d[gameId] = Math.max(1, Number(lvl) || 1);
+          localStorage.setItem(ARC_LVL_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function completeArcadeLevel(gameId, curTier, summaryTxt) {
+        const gIdx = GAMES.findIndex(x => x.id === gameId);
+        if (gIdx !== -1 && state.stars[gIdx]) {
+          state.stars[gIdx][curTier] = 3;
+          save();
+        }
+        const curLvl = Math.max(getArcadeLvl(gameId), curTier + 1);
+        const nextLvl = curLvl + 1;
+        setArcadeLvl(gameId, nextLvl);
+        // Remove any previous overlay
+        document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
+
+        const ov = document.createElement("div");
+        ov.className = "arc-ov-backdrop";
+        const card = document.createElement("div");
+        card.className = "arc-ov-card";
+        const em = document.createElement("div"); em.className = "arc-ov-emoji"; em.textContent = "🏆";
+        const bdg = document.createElement("div"); bdg.className = "arc-ov-badge"; bdg.textContent = `⭐ +3 Yıldız Kazanıldı • Kaydedildi`;
+        const ttl = document.createElement("div"); ttl.className = "arc-ov-title"; ttl.textContent = `Bölüm ${curLvl} Tamamlandı!`;
+        const sub = document.createElement("div"); sub.className = "arc-ov-sub"; sub.textContent = summaryTxt;
+        const btns = document.createElement("div"); btns.className = "arc-ov-btns";
+
+        const bRetry = document.createElement("button"); bRetry.type = "button"; bRetry.className = "arc-ov-btn retry"; bRetry.textContent = "↺ Tekrar";
+        const bNext = document.createElement("button"); bNext.type = "button"; bNext.className = "arc-ov-btn next"; bNext.textContent = `➡️ Bölüm ${nextLvl}'e Geç`;
+
+        bRetry.onclick = () => {
+          ov.remove();
+          startGame(gameId, curTier, state.endless);
+        };
+        bNext.onclick = () => {
+          ov.remove();
+          const nextTier = Math.min(4, (nextLvl - 1) % 5);
+          startGame(gameId, nextTier, state.endless);
+        };
+        btns.append(bRetry, bNext);
+        card.append(em, bdg, ttl, sub, btns);
+        ov.appendChild(card);
+        document.body.appendChild(ov);
       }
 
       function startGame(gameId, tier, endless) {
@@ -9304,6 +9435,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
         // 30. GRAND MIXED CHAMPION ARENA
         else if (g === "snake3d") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
           const targetBonus = [12, 18, 25, 32, 42][t];
           const numBots = [6, 9, 12, 15, 18][t];
           const arenaR = [900, 1080, 1240, 1400, 1580][t];
@@ -9619,9 +9751,10 @@ to { transform: translateY(6px) rotate(6deg); } }
             if (player.alive && (Math.floor(bonuses) >= targetBonus || aliveCount === 1)) {
               cleanup();
               confetti(28);
-              fb(`🏆 Görev tamamlandı! Skor: ${player.score} • Elenen: ${kos}`);
+              const sum = `Skor: ${player.score} • Elenen Rakip: ${kos}`;
+              fb(`🏆 Görev tamamlandı! ${sum}`);
               speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
-              advanceRound();
+              completeArcadeLevel("snake3d", t, sum);
               return;
             }
           };
@@ -10056,6 +10189,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           reset();
         }
         else if (g === "countcontrol") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
           const CC_KEY = "zeka_countcontrol_coins_v1";
           let totalCoins = 0;
           try { totalCoins = Math.max(0, Number(localStorage.getItem(CC_KEY)) || 0); } catch {}
@@ -10325,9 +10459,10 @@ to { transform: translateY(6px) rotate(6deg); } }
               totalCoins += bonus;
               saveCoins(totalCoins);
               confetti(40);
-              fb(`🏆 Bitişe ulaştın! Kalan Ordu: ${count} • +${bonus} 🪙 Altın!`);
+              const sum = `Kalan Ordu: ${count} • +${bonus} 🪙 Altın kazandın!`;
+              fb(`🏆 Bitişe ulaştın! ${sum}`);
               speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
-              advanceRound();
+              completeArcadeLevel("countcontrol", t, sum);
             }
 
             for (let i = particles.length - 1; i >= 0; i--) {
@@ -10642,7 +10777,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             return out;
           };
 
-          let level = t + 1;
+          let level = Math.max(getArcadeLvl("bubblestorm"), t + 1);
           let numColors = Math.min(5, 3 + Math.floor((level - 1) / 2));
           let grid = [];
           let score = 0;
@@ -10827,6 +10962,7 @@ to { transform: translateY(6px) rotate(6deg); } }
                 confetti(36);
                 const gIdx = GAMES.findIndex(x => x.id === "bubblestorm");
                 if (gIdx !== -1 && state.stars[gIdx]) { state.stars[gIdx][t] = 3; save(); }
+                setArcadeLvl("bubblestorm", level + 1);
                 fb(`🎉 Seviye ${level} temizlendi! Skor: ${score} • Yeni seviye başlıyor!`);
                 speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
                 initLevel(level + 1, true);
@@ -11409,6 +11545,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           startLevel(curLvl);
         }
         else if (g === "holeio") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
           const THEMES = [
             { name: "Şehir Merkezi", road: "#575c65", line: "#f1f5f9", sidewalk: "#d1d5db", curb: "#9ca3af", park: "#65a30d", bg: "#4b5563", night: false, buildings: [["#7c6c5f","#9a8979","#dc2626"],["#b95142","#d96b59","#0284c7"],["#5c6773","#7d8b99","#16a34a"],["#9e7b56","#bd9a72","#f59e0b"],["#4a5568","#64748b","#9333ea"]] },
             { name: "Park & Bulvar", road: "#5a6368", line: "#f8fafc", sidewalk: "#d6d3d1", curb: "#a8a29e", park: "#4d7c0f", bg: "#3f6212", night: false, buildings: [["#a16207","#ca8a04","#16a34a"],["#0f766e","#14b8a6","#f59e0b"],["#475569","#64748b","#ef4444"],["#9a3412","#c2410c","#fde047"]] },
@@ -11995,9 +12132,10 @@ to { transform: translateY(6px) rotate(6deg); } }
               const myRank = sorted.indexOf(player) + 1;
               if (player.pts >= targetPts || myRank <= 2) {
                 confetti(42);
-                fb(`🕳️ Harika! #${myRank} oldun • ${player.pts} PTS • LVL ${player.lvl} • KO: ${player.kos}`);
+                const sum = `#${myRank} oldun • ${player.pts} PTS • LVL ${player.lvl} • KO: ${player.kos}`;
+                fb(`🕳️ Harika! ${sum}`);
                 speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
-                advanceRound();
+                completeArcadeLevel("holeio", t, sum);
               } else {
                 fb(`⏱️ Süre doldu! #${myRank} oldun (${player.pts}/${targetPts} PTS). Tekrar deneyelim!`);
                 speak("Olsun, bir daha deneyelim.", "retry");
@@ -12402,6 +12540,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           rafId = requestAnimationFrame(loop);
         }
         else if (g === "stuntbike") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
           const THEMES = [
             { name: "Sisli Orman", sky0: "#6d9387", sky1: "#b8ccc0", sky2: "#496957", fog: "rgba(198,219,205,0.28)", mtn: "#557867", treeFar: "rgba(56,88,72,0.48)", treeNear: "rgba(37,66,50,0.72)", rockTop: "#5c6d42", rock: "#4c4a44", rockDark: "#2b2926", deck: "#8b5a2b", deckEdge: "#c08a4e", beam: "#4a2e16", bikeMain: "#65d41d", bikeHi: "#a3e635", bikeAccent: "#ffffff", suit: "#dc2626", suitTrim: "#f8fafc", helmet: "#dc2626" },
             { name: "Ahşap Köprüler", sky0: "#5f8d9c", sky1: "#c6dce0", sky2: "#476a5d", fog: "rgba(210,228,230,0.24)", mtn: "#53727d", treeFar: "rgba(48,79,76,0.46)", treeNear: "rgba(34,64,52,0.70)", rockTop: "#55753c", rock: "#554b3e", rockDark: "#2c241d", deck: "#9a612d", deckEdge: "#d49c5a", beam: "#4d2e14", bikeMain: "#65d41d", bikeHi: "#bef264", bikeAccent: "#ffffff", suit: "#16a34a", suitTrim: "#fef08a", helmet: "#0f172a" },
@@ -12917,9 +13056,10 @@ to { transform: translateY(6px) rotate(6deg); } }
               cleanup();
               confetti(36);
               const bonus = flips + wheelieCount;
-              fb(`🏁 Bitişe ulaştın! Süre: ${elapsed.toFixed(1)}s • Takla: ${flips} • Ön Teker: ${wheelieCount} • Yıldız: ${gotStars}`);
+              const sum = `Süre: ${elapsed.toFixed(1)}s • Takla: ${flips} • Ön Teker: ${wheelieCount} • Yıldız: ${gotStars}`;
+              fb(`🏁 Bitişe ulaştın! ${sum}`);
               speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
-              advanceRound();
+              completeArcadeLevel("stuntbike", t, sum);
             }
           };
 
