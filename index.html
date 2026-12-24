@@ -509,19 +509,7 @@
 
     /* 32. Block World (Minecraft-style) */
     .block-hud { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; font-weight:900; font-size:14px; }
-    .block-grid {
-      display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px;
-      width: 100%; max-width: 960px; margin: 0 auto 12px;
-      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 70%, #e0f2fe 100%);
-      padding: 6px; border-radius: 20px; border: 4px solid #0284c7;
-    }
-    .blk-cell {
-      aspect-ratio: 1 / 1; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px;
-      padding: 0; font-size: 21px; font-size: clamp(16px, 4vw, 26px); cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      background: transparent; transition: transform 0.08s ease;
-    }
-    .blk-cell:active { transform: scale(0.88); }
+    
     .blk-grass   { background: linear-gradient(180deg, #4ade80 0%, #22c55e 40%, #92400e 42%, #78350f 100%); border-color:#15803d; }
     .blk-dirt    { background: #92400e; border-color: #78350f; }
     .blk-stone   { background: #94a3b8; border-color: #64748b; }
@@ -530,10 +518,6 @@
     .blk-water   { background: rgba(14,165,233,0.8); border-color: #0284c7; }
     .blk-leaf    { background: #16a34a; border-color: #15803d; }
     .blk-diamond { background: linear-gradient(135deg, #67e8f9, #06b6d4); border-color: #0891b2; }
-    .blk-palette {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-      max-width: 520px; margin: 0 auto 10px;
-    }
     .pal-btn {
       border: 3px solid #cbd5e1; background: #fff; border-radius: 14px;
       padding: 6px 10px; font-size: 13px; font-weight: 900; color: #0f172a;
@@ -972,17 +956,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       .maze-dpad {
         transform: scale(0.92);
       }
-      .block-grid {
-        max-width: 100% !important;
-        gap: 1px !important;
-        padding: 3px !important;
-        border-radius: 12px !important;
-      }
-      .blk-cell {
-        border-radius: 3px !important;
-        font-size: 14px !important; font-size: clamp(10px, 2.9vw, 18px) !important;
-      }
-      .moto-canvas-wrap {
+    .moto-canvas-wrap {
         max-width: 100% !important;
         border-radius: 14px !important;
       }
@@ -3020,7 +2994,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <button class="icon-btn" id="btn-map" aria-label="Harita" title="Harita">🗺️</button>
       <button class="icon-btn" id="btn-stickers" aria-label="Rozetler" title="Rozetler">🏅</button>
     </div>
-    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 795</span></div>
+    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span id="star-max">/ 810</span></div>
     <div class="timer-wrap">
       <button type="button" class="math-timer-pill" id="math-timer-pill" title="Süreyi değiştirmek için dokun (Matematik sorusu sorulur)">⏱️ 45:00</button>
       <span class="timer-hint">Süreyi Değiştir</span>
@@ -3084,15 +3058,15 @@ to { transform: translateY(6px) rotate(6deg); } }
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
         </div>
         <div class="hero-3d-features" aria-label="Öne çıkan özellikler">
-          <div class="feat-pill-3d feat-blue"><span>🎮</span><b>53 Oyun</b></div>
-          <div class="feat-pill-3d feat-gold"><span>⭐</span><b>795 Yıldız</b></div>
+          <div class="feat-pill-3d feat-blue"><span>🎮</span><b>54 Oyun</b></div>
+          <div class="feat-pill-3d feat-gold"><span>⭐</span><b>810 Yıldız</b></div>
           <button type="button" class="feat-pill-3d feat-pink" id="btn-home-stories" title="Doğrudan Sesli Hikayelere Git"><span>🎧</span><b>Sesli Hikâye</b></button>
         </div>
 
         <div class="age-filter-card" id="age-filter-card" aria-label="Yaş aralığı filtresi">
           <div class="age-head">
             <span>🎯 Yaş Aralığı Seç</span>
-            <span class="age-count-badge" id="age-count-badge">53 oyun</span>
+            <span class="age-count-badge" id="age-count-badge">54 oyun</span>
           </div>
           <div class="age-labels-row">
             <span id="age-min-lbl">0 Yaş</span>
@@ -3121,7 +3095,7 @@ to { transform: translateY(6px) rotate(6deg); } }
     <!-- Map (16 Games x 5 Levels = 80 Stages / 240 Stars!) -->
     <section class="screen" id="screen-map">
       <div class="panel">
-        <h2 class="stage-title">Macera Haritası (53 Oyun)</h2>
+        <h2 class="stage-title">Macera Haritası (54 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-age-banner" id="map-age-banner" style="display:none;"></div>
         <div class="map-grid" id="map-grid"></div>
@@ -3158,7 +3132,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.4</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.3.5</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3305,7 +3279,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.4</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.3.5</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3428,11 +3402,12 @@ to { transform: translateY(6px) rotate(6deg); } }
         { id:"holeio",     name:"46. Kara Delik", sub:"Şehri yut, büyü, rakipleri geç!",   icon:"🕳️", cls:"tile-purple", sticker:"🌌", sName:"Şehir Yutan", ages:[4,10] },
         { id:"familysort",  name:"47. Renk Ayırma", sub:"Şişelerdeki renkleri ayır, bölüm atla!", icon:"🧪", cls:"tile-pink", sticker:"🌈", sName:"Ayırma Ustası", ages:[4,10] },
         { id:"bubblestorm",  name:"48. Balon Fırtınası", sub:"Ortadan 360° nişan al, balonları patlat!", icon:"🫧", cls:"tile-blue", sticker:"💥", sName:"Fırtına Avcısı", ages:[4,10] },
-        { id:"countcontrol", name:"49. Ordu Koşusu", sub:"Kapılardan geç, ordunu büyüt, engelleri aş!", icon:"🏃", cls:"tile-cyan", sticker:"⛄", sName:"Ordu Lideri", ages:[4,10] },
-        { id:"game2048",     name:"50. 2048 Sayı Birleştir", sub:"Aynı sayıları birleştir, 2048'e ulaş!", icon:"🔢", cls:"tile-amber", sticker:"🏆", sName:"2048 Ustası", ages:[6,10] },
-        { id:"jigsaw",       name:"51. Yapboz Ustası",     sub:"Gerçek kilitli parçaları birleştir, tamamla!", icon:"🧩", cls:"tile-teal",   sticker:"🧩", sName:"Yapboz Ustası", ages:[3,9] },
-        { id:"drive3d",      name:"52. 3D Yarış & Sürüş",  sub:"8 yıldızla (%5) açılır • Eğimle 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot", ages:[5,10] },
-        { id:"mario",        name:"53. Süpper Maryo",      sub:"FİNAL • 16 yıldızla (%10) açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı", ages:[5,10] }
+        { id:"countcontrol", name:"49. Ordu Koşusu", sub:"10 Seviye • Kapılar, Düşman, Boss & Gökkuşağı Piramit!", icon:"🏃", cls:"tile-cyan", sticker:"👑", sName:"Ordu Lideri", ages:[4,10] },
+        { id:"countwar",     name:"50. Sayı Savaşı",       sub:"10 Seviye • Ateş et, kapıları büyüt, zombileri yen!", icon:"🔫", cls:"tile-green", sticker:"🧟", sName:"Savaş Komutanı", ages:[5,10] },
+        { id:"game2048",     name:"51. 2048 Sayı Birleştir", sub:"Aynı sayıları birleştir, 2048'e ulaş!", icon:"🔢", cls:"tile-amber", sticker:"🏆", sName:"2048 Ustası", ages:[6,10] },
+        { id:"jigsaw",       name:"52. Yapboz Ustası",     sub:"Gerçek kilitli parçaları birleştir, tamamla!", icon:"🧩", cls:"tile-teal",   sticker:"🧩", sName:"Yapboz Ustası", ages:[4,10] },
+        { id:"drive3d",      name:"53. 3D Yarış & Sürüş",  sub:"9 yıldızla (%5) açılır • Eğimle 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot", ages:[4,10] },
+        { id:"mario",        name:"54. Süpper Maryo",      sub:"FİNAL • 17 yıldızla (%10) açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı", ages:[5,10] }
       ];
 
       const POOL = {
@@ -3654,10 +3629,10 @@ to { transform: translateY(6px) rotate(6deg); } }
             // Migrate v4.7 -> v4.8: insert jigsaw before drive3d & mario
             p.stars.splice(p.stars.length - 2, 0, [0,0,0,0,0]);
           }
-          if (p.stars.length === 54) {
-            // Migrate v4.8 -> v4.9: remove #27 arena (index 26)
+          if (p.stars.length === 54 && typeof GAMES !== "undefined" && GAMES.length === 53) {
             p.stars.splice(26, 1);
           }
+          while (p.stars.length < GAMES.length) p.stars.push([0,0,0,0,0]);
           if (p.stars.length !== 53) return {};
           p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
           if (typeof p.kidName === "string") p.kidName = p.kidName.slice(0, 24);
@@ -4006,10 +3981,10 @@ to { transform: translateY(6px) rotate(6deg); } }
         return GAMES.length * 5 * 3;
       }
       function getDriveRequiredStars() {
-        return Math.ceil(getMaxUniqueStars() * 0.05); // 5% of 132 = 7 stars
+        return Math.ceil(getMaxUniqueStars() * 0.05); // 5% dynamic of GAMES.length * 3 (54*3=162 -> 9)
       }
       function getMarioRequiredStars() {
-        return Math.ceil(getMaxUniqueStars() * 0.10); // 10% of 132 = 14 stars
+        return Math.ceil(getMaxUniqueStars() * 0.10); // 10% dynamic of GAMES.length * 3 (54*3=162 -> 17)
       }
       const MARIO_TEMP_UNLOCK = false;
       function isDriveUnlocked() {
@@ -4042,6 +4017,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         const total = getTotalStars();
         $("star-count").textContent = String(total);
         const _stEl = $("streak-count"); if (_stEl) _stEl.textContent = String(state.streak);
+        const sMax = $("star-max"); if (sMax) sMax.textContent = "/ " + (GAMES.length * 15);
         const pill = $("star-pill"); pill.classList.remove("pulse"); void pill.offsetWidth; pill.classList.add("pulse");
       }
       function renderDots() {
@@ -4111,6 +4087,20 @@ to { transform: translateY(6px) rotate(6deg); } }
       setTimeout(() => {
         const hsBtn = $("btn-home-stories");
         if (hsBtn) hsBtn.addEventListener("click", () => {
+          const ne = $("kid-name-input");
+          const rawName = (ne && ne.value ? ne.value : "").trim();
+          const savedName = (typeof state === "object" && state && state.profile && state.profile.name ? String(state.profile.name) : "").trim();
+          if (!rawName && !savedName) {
+            if (ne) {
+              ne.classList.remove("shake-warn");
+              void ne.offsetWidth;
+              ne.classList.add("shake-warn");
+              try { ne.focus(); } catch(e){}
+            }
+            try { speak("Oyunlara başlamak için önce adını yazar mısın?", "name_req"); } catch(e){}
+            try { if (sfx && sfx.wrong) sfx.wrong(); } catch(e){}
+            return;
+          }
           try { sfx.tap(); } catch(e){}
           startGame("stories", state.tier, false);
         });
@@ -4149,6 +4139,10 @@ to { transform: translateY(6px) rotate(6deg); } }
           const reqVal = isDriveLock ? driveReq : marioReq;
           const pctLabel = isDriveLock ? 5 : 10;
           const btn = document.createElement("button"); btn.type = "button";
+          const _dynSub = g.id === "drive3d"
+            ? `${getDriveRequiredStars()} yıldızla (%5) açılır • Eğimle 3D sürüş!`
+            : (g.id === "mario" ? `FİNAL • ${getMarioRequiredStars()} yıldızla (%10) açılır!` : g.sub);
+          const _gObj = Object.assign({}, g, { sub: _dynSub });
           btn.className = `map-node ${g.cls}` + (earned === 3 && !isLocked ? " done" : "") + (isLocked ? " mario-locked" : "");
           const badge = g.icon === "IMG" ? `<img src="${HERO_IMG}" alt="Labirent" />` : (isLocked ? "🔒" : g.icon);
           if (isLocked) {
@@ -4157,7 +4151,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             const tipMsg = `🔒 Farklı oyunlardaki en yüksek yıldızların %${pctLabel}'ini (${reqVal} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${reqVal} (${rem} yıldız kaldı).`;
             btn.title = tipMsg;
             btn.setAttribute("aria-label", tipMsg);
-            btn.innerHTML = `
+            /* dynSub */ btn.innerHTML = `
               <div class="lock-hover-tip">${tipMsg}</div>
               <div class="node-badge">${badge}</div>
               <div class="node-info">
@@ -4168,7 +4162,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               </div>`;
             btn.addEventListener("click", () => isDriveLock ? openGameLockModal(g.name, driveReq, 5) : openMarioLockModal());
           } else {
-            btn.innerHTML = `
+            /* dynSub */ btn.innerHTML = `
               <div class="node-badge">${badge}</div>
               <div class="node-info">
                 <div class="node-name">${g.name}</div>
@@ -9055,7 +9049,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             const btn = document.createElement("button");
             btn.type = "button"; btn.className = "pw-key";
             btn.style.background = `linear-gradient(180deg, ${nt.col} 0%, ${nt.col}dd 100%)`;
-            btn.innerHTML = `<span>${nt.lbl}</span><small style="opacity:0.95;background:rgba(0,0,0,0.22);padding:1px 5px;border-radius:6px;margin-top:3px;">${nt.k}</small>`;
+            /* dynSub */ btn.innerHTML = `<span>${nt.lbl}</span><small style="opacity:0.95;background:rgba(0,0,0,0.22);padding:1px 5px;border-radius:6px;margin-top:3px;">${nt.k}</small>`;
             btn.addEventListener("pointerdown", e => { e.preventDefault(); handlePress(nt.id); });
             keyElMap[nt.id] = btn;
             kbStage.appendChild(btn);
@@ -11155,504 +11149,1496 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
         else if (g === "countcontrol") {
           document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
-          const CC_KEY = "zeka_countcontrol_coins_v1";
-          let totalCoins = 0;
-          try { totalCoins = Math.max(0, Number(localStorage.getItem(CC_KEY)) || 0); } catch {}
-          const saveCoins = (v) => { try { localStorage.setItem(CC_KEY, String(v)); } catch {} };
 
-          const trackLen = [2100, 2600, 3100, 3700, 4300][t];
-          setHeader("Ordu Koşusu", "Doğru kapıdan geç, mavi ordunu büyüt ve bitişe ulaş!", badge);
+          const CC_STORE = "zeka_ccl_v2_save";
+          const loadSave = () => {
+            try {
+              const d = JSON.parse(localStorage.getItem(CC_STORE) || "{}");
+              return {
+                coins: Math.max(0, Number(d.coins) || 0),
+                stage: Math.max(1, Math.min(10, Number(d.stage) || (t * 2 + 1))),
+                armyLv: Math.max(1, Number(d.armyLv) || 1),
+                incomeLv: Math.max(1, Number(d.incomeLv) || 1)
+              };
+            } catch {
+              return { coins: 0, stage: Math.max(1, t * 2 + 1), armyLv: 1, incomeLv: 1 };
+            }
+          };
+          const save = loadSave();
+          const persist = () => { try { localStorage.setItem(CC_STORE, JSON.stringify(save)); } catch {} };
+
+          // 10 Biomes for all 10 Stages
+          const BIOMES = [
+            { name:"Güneşli Sahil",   sky:["#38bdf8","#bae6fd"], ground:"#34d399", road:"#f1f5f9", lane:"#cbd5e1", side:"#0ea5e9", curb:"#ef4444" },
+            { name:"Gün Batımı",      sky:["#f97316","#fde68a"], ground:"#d97706", road:"#fef3c7", lane:"#fcd34d", side:"#b45309", curb:"#dc2626" },
+            { name:"Zümrüt Orman",    sky:["#10b981","#a7f3d0"], ground:"#15803d", road:"#ecfdf5", lane:"#86efac", side:"#166534", curb:"#eab308" },
+            { name:"Altın Çöl",       sky:["#eab308","#fef9c3"], ground:"#f59e0b", road:"#fffbeb", lane:"#fde047", side:"#b45309", curb:"#f97316" },
+            { name:"Karlı Zirve",     sky:["#60a5fa","#e0f2fe"], ground:"#e2e8f0", road:"#f8fafc", lane:"#94a3b8", side:"#38bdf8", curb:"#2563eb" },
+            { name:"Neon Gece",       sky:["#1e1b4b","#4c1d95"], ground:"#312e81", road:"#1e293b", lane:"#38bdf8", side:"#0f172a", curb:"#ec4899" },
+            { name:"Lav Vadisi",      sky:["#7f1d1d","#fb923c"], ground:"#450a0a", road:"#292524", lane:"#f97316", side:"#dc2626", curb:"#facc15" },
+            { name:"Şeker Diyarı",    sky:["#ec4899","#fbcfe8"], ground:"#f472b6", road:"#fdf2f8", lane:"#f9a8d4", side:"#db2777", curb:"#8b5cf6" },
+            { name:"Uzay İstasyonu",  sky:["#020617","#1e3a8a"], ground:"#0f172a", road:"#334155", lane:"#22d3ee", side:"#020617", curb:"#38bdf8" },
+            { name:"Efsane Kale",     sky:["#4c1d95","#f59e0b"], ground:"#3b0764", road:"#fef9c3", lane:"#eab308", side:"#581c87", curb:"#ef4444" }
+          ];
+
+          const STAIRS = [
+            { mult: 1.2, col: "#38bdf8" },
+            { mult: 1.5, col: "#22c55e" },
+            { mult: 2.0, col: "#eab308" },
+            { mult: 3.0, col: "#f97316" },
+            { mult: 4.0, col: "#ef4444" },
+            { mult: 5.0, col: "#ec4899" },
+            { mult: 10.0, col: "#8b5cf6" }
+          ];
+
+          setHeader("Ordu Koşusu • Count Control", `Seviye ${save.stage}/10 • Kapılardan geç, Boss'u yen, Gökkuşağı Piramide çık!`, badge);
           if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
 
           const wrap = document.createElement("div"); wrap.className = "cc-wrap";
           const hud = document.createElement("div"); hud.className = "moto-hud";
-          const squadChip = document.createElement("span"); squadChip.className = "hud-chip active";
-          const coinChip = document.createElement("span"); coinChip.className = "hud-chip";
-          const progChip = document.createElement("span"); progChip.className = "hud-chip";
-          hud.append(squadChip, coinChip, progChip);
+          const stChip = document.createElement("span"); stChip.className = "hud-chip";
+          const sqChip = document.createElement("span"); sqChip.className = "hud-chip active";
+          const cnChip = document.createElement("span"); cnChip.className = "hud-chip";
+          const prChip = document.createElement("span"); prChip.className = "hud-chip";
+          hud.append(stChip, sqChip, cnChip, prChip);
 
-          const stage = document.createElement("div"); stage.className = "cc-stage";
+          // Upgrade bar (Coins -> Starting Army & Gold Multiplier!)
+          const upgBar = document.createElement("div");
+          upgBar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:960px;margin:2px auto;";
+          const bArmy = document.createElement("button"); bArmy.type = "button"; bArmy.className = "big-btn small blue";
+          const bGold = document.createElement("button"); bGold.type = "button"; bGold.className = "big-btn small orange";
+          const bStageSel = document.createElement("select");
+          bStageSel.style.cssText = "border:2.5px solid #38bdf8;border-radius:14px;padding:6px 10px;font-weight:900;font-family:inherit;background:#f0f9ff;color:#0c4a6e;cursor:pointer;";
+          for (let i = 1; i <= 10; i++) {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = `Seviye ${i}: ${BIOMES[i-1].name}`;
+            if (i === save.stage) opt.selected = true;
+            bStageSel.appendChild(opt);
+          }
+          upgBar.append(bStageSel, bArmy, bGold);
+
+          const stageBox = document.createElement("div"); stageBox.className = "cc-stage";
           const cv = document.createElement("canvas");
           cv.width = 960; cv.height = 540;
           cv.className = "cc-canvas";
+          cv.style.touchAction = "none";
           const ctx = cv.getContext("2d");
-          stage.appendChild(cv);
+          stageBox.appendChild(cv);
 
           const tipEl = document.createElement("div"); tipEl.className = "cc-tip";
-          tipEl.textContent = "Parmağınla / fareyle sağa sola kaydır veya ← / → (A/D) tuşlarını kullan! Mavi + / × kapılar ordunu büyütür!";
-          wrap.append(hud, stage, tipEl);
+          tipEl.textContent = "Sağa-sola kaydır veya ← / → (A/D) kullan! + / × kapılar ordunu büyütür, − / ÷ kapılar küçültür!";
+          wrap.append(hud, upgBar, stageBox, tipEl);
           body.appendChild(wrap);
 
           const W = cv.width, H = cv.height;
-          const ccRRect = (x, y, w, h, r) => {
-            const rr = Math.min(r, w / 2, h / 2);
-            ctx.beginPath();
-            ctx.moveTo(x + rr, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-            ctx.lineTo(x + w, y + h - rr);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-            ctx.lineTo(x + rr, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-            ctx.lineTo(x, y + rr);
-            ctx.quadraticCurveTo(x, y, x + rr, y);
-            ctx.closePath();
+          const armyCost = () => 30 + (save.armyLv - 1) * 40;
+          const goldCost = () => 40 + (save.incomeLv - 1) * 50;
+          const incomeMult = () => 1 + (save.incomeLv - 1) * 0.25;
+
+          const refreshUpgUI = () => {
+            bArmy.textContent = `➕ Ordu +1 (Sv ${save.armyLv}) • ${armyCost()} 💰`;
+            bGold.textContent = `💰 Altın ×${incomeMult().toFixed(2)} (Sv ${save.incomeLv}) • ${goldCost()} 💰`;
+            bArmy.disabled = save.coins < armyCost();
+            bGold.disabled = save.coins < goldCost();
+            cnChip.textContent = `💰 ${save.coins}`;
+            bStageSel.value = String(save.stage);
           };
 
-          // Build track entities: Math Gates, Spiked Winter Pillars, Coin Ribbons & Red Enemy Squads!
-          const gates = [];
-          const spikes = [];
-          const coins = [];
-          const enemies = [];
-          const flakes = [];
-          for (let i = 0; i < 60; i++) {
-            flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 2.5, spd: 28 + Math.random() * 38, drift: Math.random() * 20 - 10 });
-          }
-
-          const makeGatePair = (z) => {
-            const leftGood = Math.random() < 0.5;
-            const goodOps = [
-              { lbl: `+${8 + t * 4}`, op: "+", val: 8 + t * 4, good: true },
-              { lbl: `×2`, op: "x", val: 2, good: true },
-              { lbl: `+${14 + t * 5}`, op: "+", val: 14 + t * 5, good: true },
-              { lbl: `×3`, op: "x", val: 3, good: true }
-            ];
-            const badOps = [
-              { lbl: `-${6 + t * 3}`, op: "-", val: 6 + t * 3, good: false },
-              { lbl: `÷2`, op: "/", val: 2, good: false },
-              { lbl: `-${10 + t * 4}`, op: "-", val: 10 + t * 4, good: false }
-            ];
-            const gOpt = goodOps[Math.floor(Math.random() * goodOps.length)];
-            const bOpt = badOps[Math.floor(Math.random() * badOps.length)];
-            gates.push({ z, left: leftGood ? gOpt : bOpt, right: leftGood ? bOpt : gOpt, used: false });
+          bArmy.onclick = () => {
+            const c = armyCost();
+            if (save.coins >= c) {
+              save.coins -= c; save.armyLv++; persist();
+              sfx.correct && sfx.correct();
+              if (phase === "run" && z < 80) { squad = Math.max(squad, save.armyLv); }
+              refreshUpgUI();
+            }
+          };
+          bGold.onclick = () => {
+            const c = goldCost();
+            if (save.coins >= c) {
+              save.coins -= c; save.incomeLv++; persist();
+              sfx.correct && sfx.correct();
+              refreshUpgUI();
+            }
+          };
+          bStageSel.onchange = () => {
+            save.stage = Number(bStageSel.value) || 1;
+            persist();
+            sfx.tap();
+            initLevel(save.stage);
           };
 
-          for (let z = 340; z < trackLen - 340; z += 420) {
-            makeGatePair(z);
-            // Golden coin curved ribbon between gates
-            const laneBase = (Math.random() - 0.5) * 0.9;
-            for (let k = 0; k < 6; k++) {
-              coins.push({ z: z + 110 + k * 34, lx: laneBase * Math.sin(k * 0.55), got: false });
-            }
-            // Spiked winter cylinder pillars (matches screenshot!)
-            const spZ = z + 215;
-            if (spZ < trackLen - 260) {
-              const side = Math.random() < 0.5 ? -0.58 : 0.58;
-              spikes.push({ z: spZ, lx: side, hit: false });
-              if (t >= 2 && Math.random() < 0.55) spikes.push({ z: spZ + 42, lx: side, hit: false });
-            }
-            // Red enemy squad every other segment
-            if ((Math.floor(z / 420)) % 2 === 1 && z + 300 < trackLen - 200) {
-              enemies.push({ z: z + 300, count: 10 + t * 8 + Math.floor(z / 450) * 6, alive: true });
-            }
-          }
-          // Final Boss Red Squad right at the finish line!
-          const bossCount = 24 + t * 18;
-          enemies.push({ z: trackLen - 60, count: bossCount, alive: true, boss: true });
-
-          let playerZ = 0;
-          let playerX = 0; // -1..1 normalized across bridge width
+          // Level state
+          let stageNum = save.stage;
+          let biome = BIOMES[stageNum - 1];
+          let trackLen = 2800;
+          let speed = 340;
+          let z = 0;
+          let playerX = 0; // -1..1
           let targetX = 0;
-          let count = 12;
+          let squad = 1;
           let runCoins = 0;
-          let speed = 225 + t * 18;
-          let elapsed = 0;
-          let particles = [];
-          let pops = [];
-          let finished = false, lost = false, ended = false, rafId = null;
+          let phase = "run"; // "run" | "boss" | "pyramid" | "win" | "lose"
+          let bossHp = 100, bossMaxHp = 100, bossHit = 0, bossTick = 0;
+          let pyramidStep = 0, pyramidZ = 0, bonusMult = 1.0, phaseTimer = 0;
+          let items = []; // gates, enemies, saws, barriers
+          let fx = [];    // particles
+          let floats = []; // floating text
+          let runTime = 0;
+          let shake = 0;
+          let overlayEl = null;
 
-          let dragging = false, lastPX = 0;
-          const keys = { l: false, r: false };
-
-          const onPD = (e) => { if (!isActive()) return; if (lost) { startGame("countcontrol", t, state.endless); return; } dragging = true; lastPX = e.clientX; };
-          const onPM = (e) => {
-            if (!dragging) return;
-            const rect = cv.getBoundingClientRect();
-            const dx = (e.clientX - lastPX) / Math.max(1, rect.width);
-            lastPX = e.clientX;
-            targetX = Math.max(-0.82, Math.min(0.82, targetX + dx * 2.5));
+          const makeGatePair = (gz, st) => {
+            const goodIsLeft = Math.random() < 0.5;
+            const multChance = st >= 2 ? 0.42 : 0.30;
+            const goodType = Math.random() < multChance ? "x" : "+";
+            const goodVal = goodType === "x"
+              ? (st >= 6 && Math.random() < 0.35 ? 3 : 2)
+              : (5 + Math.floor(Math.random() * (6 + st * 2)));
+            const badType = Math.random() < 0.35 && st >= 3 ? "/" : "-";
+            const badVal = badType === "/" ? 2 : (4 + Math.floor(Math.random() * (5 + st * 2)));
+            const good = { side: goodIsLeft ? -1 : 1, op: goodType, val: goodVal, good: true };
+            const bad  = { side: goodIsLeft ? 1 : -1, op: badType, val: badVal, good: false };
+            // On harder stages, occasionally give two different good choices!
+            if (st >= 4 && Math.random() < 0.25) {
+              const altVal = goodType === "x" ? goodVal + 1 : goodVal + 4;
+              return { type:"gates", z: gz, used:false, a: { side:-1, op:"+", val: altVal, good:true }, b: { side:1, op:"x", val: 2, good:true } };
+            }
+            return { type:"gates", z: gz, used:false, a: goodIsLeft ? good : bad, b: goodIsLeft ? bad : good };
           };
-          const onPU = () => { dragging = false; };
+
+          const initLevel = (st) => {
+            if (overlayEl) { overlayEl.remove(); overlayEl = null; }
+            stageNum = Math.max(1, Math.min(10, st));
+            biome = BIOMES[stageNum - 1];
+            trackLen = 2700 + stageNum * 340;
+            speed = 320 + stageNum * 18;
+            z = 0; playerX = 0; targetX = 0;
+            squad = Math.max(1, save.armyLv);
+            runCoins = 0;
+            phase = "run";
+            bossMaxHp = 18 + stageNum * 22 + Math.floor(stageNum * stageNum * 3.5);
+            bossHp = bossMaxHp; bossHit = 0; bossTick = 0;
+            pyramidStep = 0; pyramidZ = 0; bonusMult = 1.0; phaseTimer = 0;
+            fx = []; floats = []; items = []; shake = 0;
+
+            // Structured level pacing like Count Control Legends!
+            let cur = 360;
+            let rowIdx = 0;
+            while (cur < trackLen - 380) {
+              if (rowIdx % 3 === 0) {
+                items.push(makeGatePair(cur, stageNum));
+              } else if (rowIdx % 3 === 1) {
+                const kind = Math.random() < 0.55 ? "enemy" : (stageNum >= 2 ? "saw" : "barrier");
+                if (kind === "enemy") {
+                  const eCount = 4 + stageNum * 3 + Math.floor(Math.random() * (4 + stageNum * 2));
+                  items.push({ type:"enemy", z: cur, x: (Math.random() < 0.5 ? -0.46 : 0.46), count: eCount, max: eCount, used:false });
+                } else if (kind === "saw") {
+                  items.push({ type:"saw", z: cur, phase: Math.random() * Math.PI * 2, speed: 1.9 + stageNum * 0.16, hit:false });
+                } else {
+                  items.push({ type:"barrier", z: cur, x: (Math.random() < 0.5 ? -0.52 : 0.52), hit:false });
+                }
+              } else {
+                // Mix: gate pair + small coin line
+                if (Math.random() < 0.55) {
+                  items.push(makeGatePair(cur, stageNum));
+                } else {
+                  const eCount = 6 + stageNum * 4 + Math.floor(Math.random() * (6 + stageNum * 2));
+                  items.push({ type:"enemy", z: cur, x: 0, count: eCount, max: eCount, used:false });
+                }
+              }
+              cur += 310 + Math.floor(Math.random() * 65);
+              rowIdx++;
+            }
+            setHeader("Ordu Koşusu • Count Control", `Seviye ${stageNum}/10 • ${biome.name}`, badge);
+            refreshUpgUI();
+          };
+
+          const addFloat = (txt, x, y, col = "#fde047") => {
+            floats.push({ txt, x, y, vy: -1.8, life: 1.0, col });
+          };
+          const burst = (x, y, col, n = 14) => {
+            for (let i = 0; i < n; i++) {
+              const a = Math.random() * Math.PI * 2;
+              const sp = 2 + Math.random() * 6;
+              fx.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2, r: 3 + Math.random()*5, life: 1.0, col });
+            }
+          };
+
+          // Perspective projection (camera behind player looking down track)
+          const horizonY = 145;
+          const roadBottomW = 680;
+          const roadTopW = 148;
+          const proj = (lat, dz) => {
+            // dz in [0..1450], 0 = player plane near bottom
+            const clamped = Math.max(-80, Math.min(1600, dz));
+            const s = 260 / (260 + clamped * 0.92);
+            const y = horizonY + (H - 58 - horizonY) * s;
+            const halfW = (roadTopW + (roadBottomW - roadTopW) * s) * 0.5;
+            const x = W / 2 + lat * halfW;
+            return { x, y, s, halfW };
+          };
+
+          const drawStickman = (x, y, sc, col, anim = 0, crown = false, big = false) => {
+            const k = sc * (big ? 1.0 : 1.0);
+            const leg = Math.sin(anim) * 6 * k;
+            ctx.save();
+            ctx.translate(x, y);
+            // Shadow
+            ctx.fillStyle = "rgba(15,23,42,0.28)";
+            ctx.beginPath(); ctx.ellipse(0, 2*k, 8*k, 3.2*k, 0, 0, Math.PI*2); ctx.fill();
+            // Legs
+            ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, 4.2 * k); ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-2*k, -12*k); ctx.lineTo((-5*k) + leg, 0);
+            ctx.moveTo(2*k, -12*k);  ctx.lineTo((5*k) - leg, 0);
+            // Body
+            ctx.moveTo(0, -12*k); ctx.lineTo(0, -25*k);
+            // Arms
+            ctx.moveTo(-8*k, -20*k + leg*0.3); ctx.lineTo(0, -23*k); ctx.lineTo(8*k, -20*k - leg*0.3);
+            ctx.stroke();
+            // Head
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(0, -31*k, 6.8*k, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = Math.max(1, 1.4*k); ctx.stroke();
+            if (crown) {
+              ctx.fillStyle = "#facc15";
+              ctx.beginPath();
+              ctx.moveTo(-7*k, -36*k); ctx.lineTo(-5*k, -46*k); ctx.lineTo(0, -40*k);
+              ctx.lineTo(5*k, -46*k); ctx.lineTo(7*k, -36*k); ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.5*k; ctx.stroke();
+            }
+            ctx.restore();
+          };
+
+          const showResultOverlay = (won) => {
+            if (overlayEl) overlayEl.remove();
+            const earned = Math.max(0, Math.round(runCoins * bonusMult * incomeMult()));
+            save.coins += earned;
+            if (won && save.stage < 10 && stageNum === save.stage) save.stage++;
+            persist();
+            refreshUpgUI();
+
+            overlayEl = document.createElement("div");
+            overlayEl.style.cssText = "position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,23,42,0.72);backdrop-filter:blur(5px);gap:12px;z-index:10;padding:18px;text-align:center;";
+            const title = document.createElement("div");
+            title.style.cssText = "font-size:32px;font-weight:900;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,0.5);";
+            title.textContent = won ? `🏆 Seviye ${stageNum} Tamamlandı!` : "💥 Ordun Tükendi!";
+            const sub = document.createElement("div");
+            sub.style.cssText = "font-size:18px;font-weight:800;color:#fde047;";
+            sub.textContent = won
+              ? `Piramit Çarpanı: ×${bonusMult.toFixed(1)} • Kazanılan: +${earned} 💰`
+              : `Teselli Ödülü: +${earned} 💰 • Tekrar dene!`;
+            const row = document.createElement("div");
+            row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;justify-content:center;";
+            if (won) {
+              const bNext = document.createElement("button"); bNext.type="button"; bNext.className="big-btn green";
+              bNext.textContent = stageNum < 10 ? `➡️ Seviye ${stageNum + 1}` : "🎉 Yıldızı Al!";
+              bNext.onclick = () => {
+                sfx.tap();
+                if (stageNum < 10) {
+                  initLevel(stageNum + 1);
+                } else {
+                  markCorrect(bNext, "👑 Tüm 10 Seviyeyi Fethettin!");
+                }
+              };
+              const bStar = document.createElement("button"); bStar.type="button"; bStar.className="big-btn orange";
+              bStar.textContent = "⭐ Yıldızı Al";
+              bStar.onclick = () => { sfx.tap(); markCorrect(bStar, "🏆 Ordu Lideri!"); };
+              row.append(bNext, bStar);
+            } else {
+              const bRetry = document.createElement("button"); bRetry.type="button"; bRetry.className="big-btn orange";
+              bRetry.textContent = "🔄 Tekrar Oyna";
+              bRetry.onclick = () => { sfx.tap(); initLevel(stageNum); };
+              row.appendChild(bRetry);
+            }
+            overlayEl.append(title, sub, row);
+            stageBox.appendChild(overlayEl);
+          };
+
+          // Controls: keyboard + touch/mouse drag
+          const keys = { l:false, r:false };
           const onKD = (e) => {
-            if (state.curGame !== "countcontrol") return;
-            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); keys.l = true; }
-            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); keys.r = true; }
+            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.l = true;
+            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.r = true;
           };
           const onKU = (e) => {
             if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.l = false;
             if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.r = false;
           };
-
-          cv.addEventListener("pointerdown", onPD);
-          window.addEventListener("pointermove", onPM);
-          window.addEventListener("pointerup", onPU);
-          window.addEventListener("pointercancel", onPU);
           window.addEventListener("keydown", onKD);
           window.addEventListener("keyup", onKU);
 
-          const isActive = () => {
-            const sp = $("screen-play");
-            return !ended && state.curGame === "countcontrol" && sp && sp.classList.contains("active") && document.body.contains(cv);
-          };
+          let dragging = false, dragStartX = 0, dragBase = 0;
+          cv.addEventListener("pointerdown", (e) => {
+            dragging = true; dragStartX = e.clientX; dragBase = targetX;
+            try { cv.setPointerCapture(e.pointerId); } catch(_){}
+          });
+          cv.addEventListener("pointermove", (e) => {
+            if (!dragging) return;
+            const rect = cv.getBoundingClientRect();
+            const dx = (e.clientX - dragStartX) / Math.max(120, rect.width * 0.42);
+            targetX = Math.max(-0.82, Math.min(0.82, dragBase + dx));
+          });
+          const endPtr = () => { dragging = false; };
+          cv.addEventListener("pointerup", endPtr);
+          cv.addEventListener("pointercancel", endPtr);
+
+          const isActive = () => state.curGame === "countcontrol" && document.body.contains(cv);
           const cleanup = () => {
-            ended = true;
-            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-            cv.removeEventListener("pointerdown", onPD);
-            window.removeEventListener("pointermove", onPM);
-            window.removeEventListener("pointerup", onPU);
-            window.removeEventListener("pointercancel", onPU);
             window.removeEventListener("keydown", onKD);
             window.removeEventListener("keyup", onKU);
           };
 
-          // 3D perspective projection helper (receding winter track!)
-          const HORIZON = 110;
-          const CAM_H = 190;
-          const project = (lx, wz) => {
-            const dz = wz - playerZ;
-            const depth = dz + 240;
-            if (depth <= 10) return null;
-            const sc = 360 / depth;
-            const halfW = 195 * sc;
-            return {
-              x: W / 2 + lx * halfW,
-              y: HORIZON + CAM_H * sc,
-              sc,
-              halfW
-            };
-          };
-
-          const addBurst = (x, y, col, n = 10) => {
-            for (let i = 0; i < n; i++) {
-              const a = Math.random() * Math.PI * 2;
-              const spd = 50 + Math.random() * 140;
-              particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 40, r: 4 + Math.random() * 4, col, life: 0.45 + Math.random() * 0.25 });
-            }
-          };
-
-          const applyGate = (opt) => {
-            const prev = count;
-            if (opt.op === "+") count += opt.val;
-            else if (opt.op === "x") count = Math.min(240, count * opt.val);
-            else if (opt.op === "-") count = Math.max(0, count - opt.val);
-            else if (opt.op === "/") count = Math.max(1, Math.floor(count / opt.val));
-            if (opt.good) {
-              sfx.ok();
-              pops.push({ x: W / 2 + playerX * 150, y: 315, txt: `${opt.lbl} (${prev}→${count})`, col: "#38bdf8", life: 1.0 });
-              addBurst(W / 2 + playerX * 150, 350, "#60a5fa", 12);
-            } else {
-              sfx.bad();
-              pops.push({ x: W / 2 + playerX * 150, y: 315, txt: `${opt.lbl} (${prev}→${count})`, col: "#fca5a5", life: 1.0 });
-              addBurst(W / 2 + playerX * 150, 350, "#ef4444", 10);
-            }
-          };
-
           const update = (dt) => {
-            if (finished || lost) return;
-            elapsed += dt;
-            if (keys.l) targetX = Math.max(-0.82, targetX - 1.9 * dt);
-            if (keys.r) targetX = Math.min(0.82, targetX + 1.9 * dt);
-            playerX += (targetX - playerX) * 0.2;
-            playerZ += speed * dt;
+            runTime += dt;
+            if (shake > 0) shake = Math.max(0, shake - dt * 18);
 
-            // Snowflakes
-            for (const fl of flakes) {
-              fl.y += fl.spd * dt; fl.x += fl.drift * dt;
-              if (fl.y > H) { fl.y = -4; fl.x = Math.random() * W; }
-              if (fl.x < 0) fl.x = W; if (fl.x > W) fl.x = 0;
+            // Particles & floats
+            for (let i = fx.length - 1; i >= 0; i--) {
+              const p = fx[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.life -= dt * 1.9;
+              if (p.life <= 0) fx.splice(i, 1);
+            }
+            for (let i = floats.length - 1; i >= 0; i--) {
+              const f = floats[i]; f.y += f.vy; f.life -= dt * 1.4;
+              if (f.life <= 0) floats.splice(i, 1);
             }
 
-            // Gate collisions
-            for (const gt of gates) {
-              if (!gt.used && Math.abs(gt.z - playerZ) < 26) {
-                gt.used = true;
-                applyGate(playerX < 0 ? gt.left : gt.right);
+            if (phase === "run") {
+              if (keys.l) targetX -= 2.1 * dt;
+              if (keys.r) targetX += 2.1 * dt;
+              targetX = Math.max(-0.82, Math.min(0.82, targetX));
+              playerX += (targetX - playerX) * Math.min(1, dt * 13);
+              z += speed * dt;
+
+              // Check collisions with items near player plane (dz <= 40)
+              items.forEach(it => {
+                const dz = it.z - z;
+                if (it.type === "gates" && !it.used && dz < 22 && dz > -40) {
+                  it.used = true;
+                  const g = playerX < 0 ? it.a : it.b;
+                  const prev = squad;
+                  if (g.op === "+") squad += g.val;
+                  else if (g.op === "x") squad = Math.min(250, squad * g.val);
+                  else if (g.op === "-") squad = Math.max(0, squad - g.val);
+                  else if (g.op === "/") squad = Math.max(1, Math.floor(squad / g.val));
+                  const p = proj(playerX, 0);
+                  if (squad >= prev) {
+                    burst(p.x, p.y - 30, "#38bdf8", 16);
+                    addFloat(`${g.op}${g.val} (${squad})`, p.x, p.y - 68, "#4ade80");
+                    try { sfx.correct && sfx.correct(); } catch(_){}
+                  } else {
+                    burst(p.x, p.y - 30, "#f87171", 14);
+                    addFloat(`${g.op}${g.val}`, p.x, p.y - 68, "#f87171");
+                    shake = 6;
+                    try { sfx.wrong && sfx.wrong(); } catch(_){}
+                  }
+                } else if (it.type === "enemy" && !it.used && dz < 35 && dz > -35) {
+                  if (Math.abs(playerX - it.x) < 0.48) {
+                    it.used = true;
+                    const p = proj(it.x, 10);
+                    const loss = Math.min(squad, it.count);
+                    squad -= loss;
+                    runCoins += Math.max(5, Math.round(loss * 1.5));
+                    burst(p.x, p.y - 24, "#ef4444", 18);
+                    addFloat(`-${loss} ⚔️`, p.x, p.y - 60, "#fca5a5");
+                    shake = 7;
+                    try { sfx.tap(); } catch(_){}
+                  }
+                } else if (it.type === "saw" && !it.hit && dz < 26 && dz > -26) {
+                  const sx = Math.sin(runTime * it.speed + it.phase) * 0.72;
+                  if (Math.abs(playerX - sx) < 0.34) {
+                    it.hit = true;
+                    const loss = Math.max(2, Math.floor(squad * 0.25));
+                    squad = Math.max(0, squad - loss);
+                    const p = proj(sx, 0);
+                    burst(p.x, p.y - 24, "#fb923c", 16);
+                    addFloat(`-${loss} ⚙️`, p.x, p.y - 62, "#fb923c");
+                    shake = 9;
+                    try { sfx.wrong && sfx.wrong(); } catch(_){}
+                  }
+                } else if (it.type === "barrier" && !it.hit && dz < 26 && dz > -26) {
+                  if (Math.abs(playerX - it.x) < 0.38) {
+                    it.hit = true;
+                    const loss = Math.max(2, Math.floor(squad * 0.22));
+                    squad = Math.max(0, squad - loss);
+                    const p = proj(it.x, 0);
+                    burst(p.x, p.y - 24, "#ef4444", 14);
+                    addFloat(`-${loss} 🚧`, p.x, p.y - 62, "#fca5a5");
+                    shake = 8;
+                    try { sfx.wrong && sfx.wrong(); } catch(_){}
+                  }
+                }
+              });
+
+              if (squad <= 0) {
+                phase = "lose";
+                showResultOverlay(false);
+              } else if (z >= trackLen) {
+                phase = "boss";
+                targetX = 0; playerX = 0;
+                speak("Boss savaşı başladı!", "start_game");
               }
             }
-
-            // Coin pickups
-            for (const cn of coins) {
-              if (!cn.got && Math.abs(cn.z - playerZ) < 42 && Math.abs(cn.lx - playerX) < 0.42) {
-                cn.got = true; runCoins++; totalCoins++; saveCoins(totalCoins); sfx.ok();
-                const pr = project(cn.lx, cn.z);
-                if (pr) pops.push({ x: pr.x, y: pr.y - 20, txt: "+1 🪙", col: "#fde047", life: 0.55 });
+            else if (phase === "boss") {
+              bossTick += dt;
+              if (bossHit > 0) bossHit = Math.max(0, bossHit - dt * 5);
+              if (bossTick >= 0.085) {
+                bossTick = 0;
+                const dmg = Math.max(1, Math.min(squad, Math.ceil(squad * 0.14)));
+                bossHp = Math.max(0, bossHp - dmg);
+                bossHit = 1.0;
+                squad = Math.max(0, squad - Math.max(1, Math.ceil(bossMaxHp / Math.max(12, bossMaxHp * 0.9))));
+                const bp = proj(0, 260);
+                burst(bp.x + (Math.random()-0.5)*50, bp.y - 50, "#fde047", 8);
+                addFloat(`-${dmg} 💥`, bp.x, bp.y - 105, "#fde047");
+                shake = 4;
+                try { sfx.tap(); } catch(_){}
+                if (bossHp <= 0) {
+                  squad = Math.max(3, squad); // Keep triumphant surviving squad for pyramid!
+                  runCoins += 35 + stageNum * 15;
+                  phase = "pyramid";
+                  pyramidStep = 0; pyramidZ = 0; phaseTimer = 0;
+                  burst(W/2, H/2 - 60, "#facc15", 32);
+                  try { sfx.win && sfx.win(); } catch(_){}
+                } else if (squad <= 0) {
+                  phase = "lose";
+                  showResultOverlay(false);
+                }
               }
             }
-
-            // Spiked pillar collisions
-            for (const sp of spikes) {
-              if (!sp.hit && Math.abs(sp.z - playerZ) < 32 && Math.abs(sp.lx - playerX) < 0.34) {
-                sp.hit = true;
-                const dmg = Math.max(3, Math.round(count * 0.22));
-                count = Math.max(0, count - dmg);
-                sfx.bad();
-                const pr = project(sp.lx, sp.z);
-                if (pr) { addBurst(pr.x, pr.y - 22, "#38bdf8", 12); pops.push({ x: pr.x, y: pr.y - 44, txt: `-${dmg}`, col: "#ef4444", life: 0.85 }); }
-              }
-            }
-
-            // Red enemy squad clash
-            for (const en of enemies) {
-              if (!en.alive) continue;
-              if (Math.abs(en.z - playerZ) < 46) {
-                en.alive = false;
-                const pr = project(0, en.z);
-                if (count >= en.count) {
-                  count -= en.count;
-                  if (en.boss && count === 0) count = 1;
-                  sfx.ok();
-                  if (pr) { addBurst(pr.x, pr.y - 20, "#ef4444", 16); addBurst(pr.x, pr.y - 20, "#3b82f6", 12); pops.push({ x: pr.x, y: pr.y - 50, txt: en.boss ? "🏆 PATRON YENİLDİ!" : `⚔️ KAZANDIN!`, col: "#4ade80", life: 1.15 }); }
+            else if (phase === "pyramid") {
+              phaseTimer += dt;
+              const maxReach = Math.min(STAIRS.length - 1, Math.floor(squad / 9));
+              if (phaseTimer > 0.35) {
+                phaseTimer = 0;
+                if (pyramidStep < maxReach) {
+                  pyramidStep++;
+                  bonusMult = STAIRS[pyramidStep].mult;
+                  burst(W/2, H/2 - pyramidStep * 28, STAIRS[pyramidStep].col, 18);
+                  addFloat(`×${bonusMult.toFixed(1)}!`, W/2, H/2 - 60 - pyramidStep * 22, "#fde047");
+                  try { sfx.correct && sfx.correct(); } catch(_){}
                 } else {
-                  count = 0;
-                  sfx.bad();
-                  if (pr) addBurst(pr.x, pr.y - 20, "#3b82f6", 18);
+                  bonusMult = STAIRS[pyramidStep].mult;
+                  phase = "win";
+                  showResultOverlay(true);
                 }
               }
             }
 
-            if (count <= 0) {
-              lost = true;
-              fb("💥 Ordun tükendi! Tekrar denemek için ekrana dokun.");
-              speak("Olsun, bir daha deneyelim.", "retry");
-              return;
-            }
-
-            // Finish line!
-            if (playerZ >= trackLen) {
-              finished = true;
-              cleanup();
-              const bonus = count * 2;
-              totalCoins += bonus;
-              saveCoins(totalCoins);
-              confetti(40);
-              const sum = `Kalan Ordu: ${count} • +${bonus} 🪙 Altın kazandın!`;
-              fb(`🏆 Bitişe ulaştın! ${sum}`);
-              speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
-              completeArcadeLevel("countcontrol", t, sum);
-            }
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-              const p = particles[i];
-              p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; p.life -= dt;
-              if (p.life <= 0) particles.splice(i, 1);
-            }
-            for (let i = pops.length - 1; i >= 0; i--) {
-              pops[i].y -= 36 * dt; pops[i].life -= dt;
-              if (pops[i].life <= 0) pops.splice(i, 1);
-            }
-          };
-
-          const drawStickman = (x, y, sc, col, bob) => {
-            ctx.fillStyle = "rgba(15,23,42,0.22)";
-            ctx.beginPath(); ctx.ellipse(x, y + 2 * sc, 5 * sc, 2.5 * sc, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.ellipse(x, y - 10 * sc + bob, 4.5 * sc, 7 * sc, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(x, y - 20 * sc + bob, 4 * sc, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "rgba(255,255,255,0.35)";
-            ctx.beginPath(); ctx.arc(x - 1.2 * sc, y - 21 * sc + bob, 1.4 * sc, 0, Math.PI * 2); ctx.fill();
+            // Update HUD chips
+            stChip.textContent = `🏁 Sv ${stageNum}/10`;
+            sqChip.textContent = `👥 Ordu: ${squad}`;
+            prChip.textContent = phase === "run"
+              ? `📍 %${Math.min(100, Math.round((z / trackLen) * 100))}`
+              : (phase === "boss" ? `👑 Boss: ${bossHp}` : `🌈 ×${bonusMult.toFixed(1)}`);
           };
 
           const draw = () => {
-            // 1. Soft snowy winter sky
-            const sky = ctx.createLinearGradient(0, 0, 0, H);
-            sky.addColorStop(0, "#c7d2fe");
-            sky.addColorStop(0.45, "#e0f2fe");
-            sky.addColorStop(1, "#f8fafc");
+            ctx.save();
+            if (shake > 0) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+
+            // Sky
+            const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 10);
+            sky.addColorStop(0, biome.sky[0]); sky.addColorStop(1, biome.sky[1]);
             ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
 
-            // Fluffy snow hills on both sides
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath(); ctx.ellipse(110, H - 10, 240, 175, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(W - 90, H - 20, 230, 155, 0, 0, Math.PI * 2); ctx.fill();
+            // Side ground
+            ctx.fillStyle = biome.ground;
+            ctx.fillRect(0, horizonY, W, H - horizonY);
 
-            // Cute Snowman + Candy Cane + Gift Box on left (matches screenshot!)
-            ctx.fillStyle = "#f1f5f9";
-            ctx.beginPath(); ctx.arc(135, 340, 56, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(135, 268, 42, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(135, 206, 30, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#0f172a"; // eyes & buttons
-            ctx.beginPath(); ctx.arc(124, 198, 3.5, 0, Math.PI * 2); ctx.arc(146, 198, 3.5, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(135, 256, 4.5, 0, Math.PI * 2); ctx.arc(135, 278, 4.5, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#f97316"; // carrot nose
-            ctx.beginPath(); ctx.moveTo(135, 206); ctx.lineTo(156, 212); ctx.lineTo(135, 216); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = "#94a3b8"; // top hat
-            ctx.fillRect(102, 178, 66, 7); ctx.fillRect(112, 142, 46, 38);
-            ctx.font = "44px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText("🎁", 215, 340); ctx.fillText("🍬", 84, 240); ctx.fillText("🎁", W - 135, 290);
-
-            // 2. White/Grey striped receding perspective track bridge
-            const pNear = project(0, playerZ - 120) || { y: H, halfW: 360 };
-            const pFar = project(0, playerZ + 1800) || { y: HORIZON + 20, halfW: 38 };
-            ctx.fillStyle = "#cbd5e1";
-            ctx.beginPath();
-            ctx.moveTo(W / 2 - pFar.halfW - 8, pFar.y);
-            ctx.lineTo(W / 2 + pFar.halfW + 8, pFar.y);
-            ctx.lineTo(W / 2 + pNear.halfW + 22, pNear.y + 40);
-            ctx.lineTo(W / 2 - pNear.halfW - 22, pNear.y + 40);
-            ctx.closePath(); ctx.fill();
-
-            ctx.fillStyle = "#e2e8f0";
-            ctx.beginPath();
-            ctx.moveTo(W / 2 - pFar.halfW, pFar.y);
-            ctx.lineTo(W / 2 + pFar.halfW, pFar.y);
-            ctx.lineTo(W / 2 + pNear.halfW, pNear.y + 40);
-            ctx.lineTo(W / 2 - pNear.halfW, pNear.y + 40);
-            ctx.closePath(); ctx.fill();
-
-            // Moving crisp white stripes on bridge
-            for (let sz = Math.floor(playerZ / 80) * 80; sz < playerZ + 1650; sz += 80) {
-              const a = project(0, sz), b = project(0, sz + 36);
-              if (!a || !b) continue;
-              ctx.fillStyle = "rgba(255,255,255,0.82)";
-              ctx.beginPath();
-              ctx.moveTo(W / 2 - b.halfW, b.y);
-              ctx.lineTo(W / 2 + b.halfW, b.y);
-              ctx.lineTo(W / 2 + a.halfW, a.y);
-              ctx.lineTo(W / 2 - a.halfW, a.y);
-              ctx.closePath(); ctx.fill();
+            // Clouds
+            ctx.fillStyle = "rgba(255,255,255,0.65)";
+            for (let i = 0; i < 4; i++) {
+              const cx = ((i * 290 + runTime * 16) % (W + 180)) - 90;
+              const cy = 44 + (i % 2) * 30;
+              ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2); ctx.arc(cx+26, cy-8, 30, 0, Math.PI*2); ctx.arc(cx+54, cy, 22, 0, Math.PI*2); ctx.fill();
             }
 
-            // Checkered Finish line
-            const finP = project(0, trackLen);
-            if (finP && finP.y > HORIZON) {
-              const sq = Math.max(4, finP.halfW / 6);
-              for (let i = 0; i < 12; i++) {
-                ctx.fillStyle = i % 2 === 0 ? "#0f172a" : "#ffffff";
-                ctx.fillRect(W / 2 - finP.halfW + i * sq, finP.y - 6, sq, 12);
+            // 3D Road trapezoid
+            ctx.fillStyle = biome.road;
+            ctx.beginPath();
+            ctx.moveTo(W/2 - roadTopW/2, horizonY);
+            ctx.lineTo(W/2 + roadTopW/2, horizonY);
+            ctx.lineTo(W/2 + roadBottomW/2, H);
+            ctx.lineTo(W/2 - roadBottomW/2, H);
+            ctx.closePath();
+            ctx.fill();
+
+            // Side curbs
+            const stripeOff = Math.floor(z / 90);
+            for (let i = 0; i < 16; i++) {
+              const d0 = i * 95 - (z % 95);
+              const d1 = d0 + 95;
+              const p0 = proj(-1, d0), p1 = proj(-1, d1);
+              const q0 = proj(1, d0),  q1 = proj(1, d1);
+              ctx.fillStyle = (i + stripeOff) % 2 === 0 ? biome.curb : "#ffffff";
+              ctx.beginPath(); ctx.moveTo(p0.x-14*p0.s, p0.y); ctx.lineTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p1.x-14*p1.s, p1.y); ctx.closePath(); ctx.fill();
+              ctx.beginPath(); ctx.moveTo(q0.x, q0.y); ctx.lineTo(q0.x+14*q0.s, q0.y); ctx.lineTo(q1.x+14*q1.s, q1.y); ctx.lineTo(q1.x, q1.y); ctx.closePath(); ctx.fill();
+            }
+
+            // Center dashed divider
+            ctx.strokeStyle = biome.lane; ctx.lineWidth = 4;
+            for (let i = 0; i < 12; i++) {
+              const d0 = i * 120 - (z % 120);
+              const d1 = d0 + 55;
+              const a = proj(0, d0), b = proj(0, d1);
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+
+            // Draw finish line checkered strip
+            const fdz = trackLen - z;
+            if (fdz > -60 && fdz < 1450) {
+              const fl = proj(-1, fdz), fr = proj(1, fdz);
+              const sqs = 10;
+              const sw = (fr.x - fl.x) / sqs;
+              for (let c = 0; c < sqs; c++) {
+                ctx.fillStyle = c % 2 === 0 ? "#0f172a" : "#ffffff";
+                ctx.fillRect(fl.x + c*sw, fl.y - 8*fl.s, sw, 16*fl.s);
               }
             }
 
-            // 3. Collect & draw objects back-to-front
-            const draws = [];
-            for (const gt of gates) {
-              if (gt.used || gt.z < playerZ - 30 || gt.z > playerZ + 1400) continue;
-              draws.push({ z: gt.z, fn: () => {
-                const pr = project(0, gt.z); if (!pr) return;
-                const gw = pr.halfW * 0.96, gh = 68 * pr.sc;
-                [[ -gw, gt.left ], [ 0, gt.right ]].forEach(([ox, opt]) => {
-                  ctx.fillStyle = opt.good ? "rgba(59,130,246,0.68)" : "rgba(239,68,68,0.68)";
-                  ctx.strokeStyle = opt.good ? "#93c5fd" : "#fca5a5";
-                  ctx.lineWidth = Math.max(1.5, 3 * pr.sc);
-                  ccRRect(W / 2 + ox + 2, pr.y - gh, gw - 4, gh, 8 * pr.sc);
-                  ctx.fill(); ctx.stroke();
-                  ctx.fillStyle = "#ffffff";
-                  ctx.font = `900 ${Math.max(10, Math.round(28 * pr.sc))}px sans-serif`;
+            // Draw track items back-to-front
+            const vis = items.filter(it => {
+              const dz = it.z - z;
+              return dz > -40 && dz < 1400 && !it.used;
+            }).sort((a, b) => b.z - a.z);
+
+            vis.forEach(it => {
+              const dz = it.z - z;
+              if (it.type === "gates") {
+                const drawGate = (g) => {
+                  const cx = g.side * 0.5;
+                  const p = proj(cx, dz);
+                  const gw = p.halfW * 0.92;
+                  const gh = 92 * p.s;
+                  const grad = ctx.createLinearGradient(p.x - gw/2, p.y - gh, p.x - gw/2, p.y);
+                  if (g.good) { grad.addColorStop(0, "rgba(14,165,233,0.88)"); grad.addColorStop(1, "rgba(37,99,235,0.62)"); }
+                  else { grad.addColorStop(0, "rgba(244,63,94,0.88)"); grad.addColorStop(1, "rgba(185,28,28,0.62)"); }
+                  ctx.fillStyle = grad;
+                  ctx.fillRect(p.x - gw/2, p.y - gh, gw, gh);
+                  ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, 4 * p.s);
+                  ctx.strokeRect(p.x - gw/2, p.y - gh, gw, gh);
+                  ctx.fillStyle = "#fff";
+                  ctx.font = `900 ${Math.max(14, Math.round(40 * p.s))}px system-ui, sans-serif`;
                   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-                  ctx.fillText(opt.lbl, W / 2 + ox + gw / 2, pr.y - gh / 2);
-                });
-              }});
-            }
-            for (const cn of coins) {
-              if (cn.got || cn.z < playerZ - 20 || cn.z > playerZ + 1400) continue;
-              draws.push({ z: cn.z, fn: () => {
-                const pr = project(cn.lx, cn.z); if (!pr) return;
-                const r = Math.max(3, 12 * pr.sc);
-                ctx.fillStyle = "rgba(250,204,21,0.35)";
-                ctx.beginPath(); ctx.arc(pr.x, pr.y - r, r * 1.45, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#d97706"; ctx.lineWidth = Math.max(1, 2 * pr.sc);
-                ctx.beginPath(); ctx.arc(pr.x, pr.y - r, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-              }});
-            }
-            for (const sp of spikes) {
-              if (sp.z < playerZ - 20 || sp.z > playerZ + 1400) continue;
-              draws.push({ z: sp.z, fn: () => {
-                const pr = project(sp.lx, sp.z); if (!pr) return;
-                const cw = Math.max(8, 34 * pr.sc), ch = Math.max(14, 72 * pr.sc);
-                ctx.fillStyle = "#c4b5fd"; ctx.strokeStyle = "#4c1d95"; ctx.lineWidth = Math.max(1, 2 * pr.sc);
-                ccRRect(pr.x - cw / 2, pr.y - ch, cw, ch, 8 * pr.sc); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = "#38bdf8";
-                for (let k = 0; k < 3; k++) {
-                  const sy = pr.y - ch * (0.25 + k * 0.25);
-                  ctx.beginPath(); ctx.moveTo(pr.x - cw / 2, sy - 5 * pr.sc); ctx.lineTo(pr.x - cw / 2 - 9 * pr.sc, sy); ctx.lineTo(pr.x - cw / 2, sy + 5 * pr.sc); ctx.fill();
-                  ctx.beginPath(); ctx.moveTo(pr.x + cw / 2, sy - 5 * pr.sc); ctx.lineTo(pr.x + cw / 2 + 9 * pr.sc, sy); ctx.lineTo(pr.x + cw / 2, sy + 5 * pr.sc); ctx.fill();
+                  ctx.fillText(`${g.op}${g.val}`, p.x, p.y - gh * 0.52);
+                };
+                drawGate(it.a); drawGate(it.b);
+              } else if (it.type === "enemy") {
+                const p = proj(it.x, dz);
+                const show = Math.min(9, Math.max(2, Math.ceil(it.count / 4)));
+                for (let i = 0; i < show; i++) {
+                  const row = Math.floor(i / 3), col = (i % 3) - 1;
+                  drawStickman(p.x + col * 19 * p.s, p.y + row * 12 * p.s, p.s * 0.92, "#ef4444", runTime * 9 + i);
                 }
-                ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.ellipse(pr.x, pr.y - ch, cw / 2, 7 * pr.sc, 0, 0, Math.PI * 2); ctx.fill();
-              }});
-            }
-            for (const en of enemies) {
-              if (!en.alive || en.z < playerZ - 20 || en.z > playerZ + 1400) continue;
-              draws.push({ z: en.z, fn: () => {
-                const pr = project(0, en.z); if (!pr) return;
-                const vis = Math.min(20, en.count);
-                for (let i = 0; i < vis; i++) {
-                  const a = i * 2.399;
-                  const rr = Math.sqrt(i / Math.max(1, vis)) * (en.boss ? 42 : 28) * pr.sc;
-                  drawStickman(pr.x + Math.cos(a) * rr, pr.y + Math.sin(a) * rr * 0.45, Math.max(0.35, pr.sc * 0.9), en.boss ? "#b91c1c" : "#ef4444", Math.sin(elapsed * 11 + i) * 2 * pr.sc);
+                ctx.fillStyle = "#991b1b";
+                ctx.beginPath(); ctx.roundRect(p.x - 24*p.s, p.y - 68*p.s, 48*p.s, 24*p.s, 12*p.s); ctx.fill();
+                ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(11, Math.round(16*p.s))}px system-ui`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText(String(it.count), p.x, p.y - 56*p.s);
+              } else if (it.type === "saw") {
+                const sx = Math.sin(runTime * it.speed + it.phase) * 0.72;
+                const p = proj(sx, dz);
+                ctx.save();
+                ctx.translate(p.x, p.y - 22 * p.s);
+                ctx.rotate(runTime * 11);
+                ctx.fillStyle = "#64748b";
+                ctx.beginPath();
+                const r = 34 * p.s;
+                for (let k = 0; k < 16; k++) {
+                  const a = (k / 16) * Math.PI * 2;
+                  const rad = k % 2 === 0 ? r : r * 0.72;
+                  if (k === 0) ctx.moveTo(Math.cos(a)*rad, Math.sin(a)*rad);
+                  else ctx.lineTo(Math.cos(a)*rad, Math.sin(a)*rad);
                 }
-                ctx.fillStyle = "#ef4444";
-                ccRRect(pr.x - 24 * pr.sc, pr.y - 54 * pr.sc, 48 * pr.sc, 20 * pr.sc, 6 * pr.sc); ctx.fill();
-                ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(10, Math.round(14 * pr.sc))}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-                ctx.fillText(String(en.count), pr.x, pr.y - 44 * pr.sc);
-              }});
-            }
-            draws.sort((a, b) => b.z - a.z);
-            draws.forEach(d => d.fn());
-
-            // 4. Player's lively Blue Stickman Crowd + Count Badge!
-            const pPr = project(playerX, playerZ + 30);
-            if (pPr) {
-              const vis = Math.min(48, Math.max(1, count));
-              for (let i = vis - 1; i >= 0; i--) {
-                const a = i * 2.399;
-                const rad = Math.sqrt(i / Math.max(1, vis)) * Math.min(72, 20 + count * 0.52);
-                const bob = Math.sin(elapsed * 14 + i * 0.9) * 3;
-                drawStickman(pPr.x + Math.cos(a) * rad, pPr.y + Math.sin(a) * rad * 0.44, 1.05, i % 3 === 0 ? "#2563eb" : "#3b82f6", bob);
+                ctx.closePath(); ctx.fill();
+                ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(0, 0, r*0.32, 0, Math.PI*2); ctx.fill();
+                ctx.restore();
+              } else if (it.type === "barrier") {
+                const p = proj(it.x, dz);
+                const bw = 96 * p.s, bh = 42 * p.s;
+                ctx.fillStyle = "#dc2626";
+                ctx.fillRect(p.x - bw/2, p.y - bh, bw, bh);
+                ctx.strokeStyle = "#fde047"; ctx.lineWidth = Math.max(2, 4*p.s);
+                ctx.strokeRect(p.x - bw/2, p.y - bh, bw, bh);
+                ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(12, Math.round(20*p.s))}px system-ui`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText("⛔", p.x, p.y - bh/2);
               }
-              // Bold count badge hovering over the blue swarm
-              ctx.fillStyle = "#2563eb";
-              ccRRect(pPr.x - 28, pPr.y - 78, 56, 28, 9); ctx.fill();
-              ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
-              ctx.fillStyle = "#ffffff"; ctx.font = "900 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-              ctx.fillText(String(count), pPr.x, pPr.y - 64);
+            });
+
+            // Boss Arena
+            if (phase === "boss" || (trackLen - z < 550 && phase === "run")) {
+              const bp = proj(0, phase === "boss" ? 260 : (trackLen - z + 260));
+              const bCol = bossHit > 0.2 ? "#fde047" : "#b91c1c";
+              drawStickman(bp.x, bp.y, bp.s * 3.1, bCol, runTime * 5, true, true);
+              // Boss HP bar
+              const bw = 200, bh = 18;
+              ctx.fillStyle = "rgba(15,23,42,0.82)"; ctx.fillRect(bp.x - bw/2, bp.y - 165*bp.s, bw, bh);
+              ctx.fillStyle = "#ef4444"; ctx.fillRect(bp.x - bw/2 + 2, bp.y - 165*bp.s + 2, (bw - 4) * Math.max(0, bossHp / bossMaxHp), bh - 4);
+              ctx.fillStyle = "#fff"; ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
+              ctx.fillText(`BOSS • ${bossHp}/${bossMaxHp}`, bp.x, bp.y - 165*bp.s - 6);
             }
 
-            // 5. Particles, falling snow & popups
-            for (const pt of particles) {
-              ctx.globalAlpha = Math.max(0, pt.life * 1.6);
-              ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+            // Rainbow Multiplier Stairs + Human Pyramid!
+            if (phase === "pyramid" || phase === "win") {
+              STAIRS.forEach((st, idx) => {
+                const sy = H - 70 - idx * 46;
+                const sw = 560 - idx * 44;
+                ctx.fillStyle = st.col;
+                ctx.beginPath(); ctx.roundRect(W/2 - sw/2, sy, sw, 40, 12); ctx.fill();
+                ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
+                ctx.fillStyle = "#fff"; ctx.font = "900 22px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText(`×${st.mult.toFixed(1)}`, W/2 + sw/2 - 48, sy + 20);
+              });
+              // Draw human pyramid at active step
+              const baseY = H - 74 - pyramidStep * 46;
+              const rows = Math.min(5, Math.max(2, Math.ceil(Math.sqrt(squad))));
+              let drawn = 0;
+              for (let r = 0; r < rows; r++) {
+                const cnt = rows - r;
+                for (let c = 0; c < cnt; c++) {
+                  if (drawn >= Math.min(18, squad)) break;
+                  const px = W/2 + (c - (cnt - 1)/2) * 26;
+                  const py = baseY - r * 30;
+                  drawStickman(px, py, 0.92, "#0284c7", runTime * 4 + r + c);
+                  drawn++;
+                }
+              }
+            } else {
+              // Player blue stickman army
+              const pp = proj(playerX, 0);
+              const show = Math.min(28, Math.max(1, squad));
+              for (let i = 0; i < show; i++) {
+                const ring = Math.floor(i / 6);
+                const ang = (i % 6) * (Math.PI * 2 / 6) + ring * 0.5;
+                const ox = i === 0 ? 0 : Math.cos(ang) * (16 + ring * 14);
+                const oy = i === 0 ? 0 : Math.sin(ang) * (8 + ring * 7);
+                drawStickman(pp.x + ox, pp.y + oy, 1.0, "#0284c7", runTime * 12 + i);
+              }
+              // Squad count badge above army
+              ctx.fillStyle = "#0369a1";
+              ctx.beginPath(); ctx.roundRect(pp.x - 32, pp.y - 72, 64, 28, 14); ctx.fill();
+              ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+              ctx.fillStyle = "#fff"; ctx.font = "900 17px system-ui";
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText(String(squad), pp.x, pp.y - 58);
             }
-            ctx.globalAlpha = 0.72; ctx.fillStyle = "#ffffff";
-            for (const fl of flakes) { ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2); ctx.fill(); }
-            ctx.globalAlpha = 1;
-            for (const p of pops) {
-              ctx.globalAlpha = Math.max(0, p.life);
-              ctx.font = "900 20px sans-serif"; ctx.textAlign = "center";
-              ctx.strokeStyle = "rgba(15,23,42,0.72)"; ctx.lineWidth = 4;
-              ctx.strokeText(p.txt, p.x, p.y);
-              ctx.fillStyle = p.col; ctx.fillText(p.txt, p.x, p.y);
-            }
-            ctx.globalAlpha = 1;
 
-            // 6. Top Progress Bar + Checkered Flag + Top-Right Coin Pill (exact screenshot match!)
-            const prog = Math.max(0, Math.min(1, playerZ / trackLen));
-            const bW = 280, bX = W / 2 - bW / 2, bY = 18;
-            ctx.fillStyle = "#ffffff"; ccRRect(bX - 4, bY - 4, bW + 8, 22, 11); ctx.fill();
-            ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2.5; ctx.stroke();
-            ctx.fillStyle = "#38bdf8"; ccRRect(bX, bY, Math.max(12, bW * prog), 14, 7); ctx.fill();
-            ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillText("🏁", bX + bW + 4, bY + 7);
+            // Particles & floating texts
+            fx.forEach(p => {
+              ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+              ctx.restore();
+            });
+            floats.forEach(f => {
+              ctx.save(); ctx.globalAlpha = Math.max(0, f.life);
+              ctx.fillStyle = f.col; ctx.font = "900 24px system-ui"; ctx.textAlign = "center";
+              ctx.strokeStyle = "rgba(15,23,42,0.75)"; ctx.lineWidth = 4;
+              ctx.strokeText(f.txt, f.x, f.y); ctx.fillText(f.txt, f.x, f.y);
+              ctx.restore();
+            });
 
-            // Top-right dark gold coin pill
-            ctx.fillStyle = "rgba(51,65,85,0.88)"; ccRRect(W - 118, 16, 102, 34, 10); ctx.fill();
-            ctx.fillStyle = "#f8fafc"; ctx.font = "900 17px sans-serif"; ctx.textAlign = "right";
-            ctx.fillText(`${totalCoins} 🪙`, W - 26, 34);
-
-            if (lost) {
-              ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fillRect(0, 0, W, H);
-              ctx.fillStyle = "#fde047"; ctx.font = "900 32px sans-serif"; ctx.textAlign = "center";
-              ctx.fillText("💥 ORDUN TÜKENDİ!", W / 2, H / 2 - 14);
-              ctx.fillStyle = "#fff"; ctx.font = "800 18px sans-serif";
-              ctx.fillText("Tekrar koşmak için ekrana dokun", W / 2, H / 2 + 24);
-            }
-
-            squadChip.textContent = `👥 Ordu: ${count}`;
-            coinChip.textContent = `🪙 Altın: ${totalCoins}`;
-            progChip.textContent = `🏁 %${Math.round(prog * 100)}`;
+            ctx.restore();
           };
 
-          const loop = () => {
+          initLevel(save.stage);
+
+          let rafId = 0;
+          let lastTs = performance.now();
+          const loop = (ts) => {
             if (!isActive()) { cleanup(); return; }
-            update(0.016);
-            if (!isActive()) return;
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+            update(dt);
+            draw();
+            rafId = requestAnimationFrame(loop);
+          };
+          rafId = requestAnimationFrame(loop);
+        }
+        else if (g === "countwar") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
+
+          const CW_STORE = "zeka_countwar_v2_save";
+          const loadSave = () => {
+            try {
+              const d = JSON.parse(localStorage.getItem(CW_STORE) || "{}");
+              return {
+                coins: Math.max(0, Number(d.coins) || 0),
+                stage: Math.max(1, Math.min(10, Number(d.stage) || 1)),
+                armyLv: Math.max(1, Number(d.armyLv) || 1),
+                fireLv: Math.max(1, Number(d.fireLv) || 1),
+                soundOn: d.soundOn !== false
+              };
+            } catch {
+              return { coins: 0, stage: 1, armyLv: 1, fireLv: 1, soundOn: true };
+            }
+          };
+          const save = loadSave();
+          const persist = () => { try { localStorage.setItem(CW_STORE, JSON.stringify(save)); } catch {} };
+
+          // === Procedural Web Audio SFX Engine (100% offline, punchy arcade audio!) ===
+          let cwAC = null;
+          const getAC = () => {
+            if (!state.soundOn || !save.soundOn) return null;
+            try {
+              if (!cwAC) cwAC = new (window.AudioContext || window.webkitAudioContext)();
+              if (cwAC.state === "suspended") cwAC.resume().catch(()=>{});
+              return cwAC;
+            } catch { return null; }
+          };
+          const playNoise = (dur, vol, freq = 800, type = "bandpass") => {
+            const ac = getAC(); if (!ac) return;
+            const bufLen = Math.max(1, Math.floor(ac.sampleRate * dur));
+            const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+            const src = ac.createBufferSource(); src.buffer = buf;
+            const flt = ac.createBiquadFilter(); flt.type = type; flt.frequency.value = freq;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(vol, ac.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+            src.connect(flt); flt.connect(g); g.connect(ac.destination);
+            src.start();
+          };
+          let lastShotSfx = 0, lastHitSfx = 0;
+          const cwSfx = {
+            shoot(wlv) {
+              const now = performance.now();
+              if (now - lastShotSfx < 65) return;
+              lastShotSfx = now;
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              const osc = ac.createOscillator();
+              const g = ac.createGain();
+              if (wlv === 1) {
+                osc.type = "triangle"; osc.frequency.setValueAtTime(420, t0); osc.frequency.exponentialRampToValueAtTime(110, t0 + 0.055);
+                g.gain.setValueAtTime(0.06, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+              } else if (wlv === 2) {
+                osc.type = "square"; osc.frequency.setValueAtTime(520, t0); osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.05);
+                g.gain.setValueAtTime(0.05, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.055);
+              } else if (wlv === 3) {
+                osc.type = "sawtooth"; osc.frequency.setValueAtTime(1180, t0); osc.frequency.exponentialRampToValueAtTime(280, t0 + 0.065);
+                g.gain.setValueAtTime(0.045, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.07);
+              } else if (wlv === 4) {
+                playNoise(0.11, 0.11, 520, "lowpass"); return;
+              } else {
+                playNoise(0.14, 0.09, 340, "bandpass");
+                osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, t0); osc.frequency.exponentialRampToValueAtTime(75, t0 + 0.14);
+                g.gain.setValueAtTime(0.07, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+              }
+              osc.connect(g); g.connect(ac.destination); osc.start(t0); osc.stop(t0 + 0.15);
+            },
+            gateHit(val) {
+              const now = performance.now();
+              if (now - lastHitSfx < 55) return;
+              lastHitSfx = now;
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              const osc = ac.createOscillator(), g = ac.createGain();
+              osc.type = "sine";
+              const baseF = val >= 0 ? Math.min(980, 440 + val * 14) : 240;
+              osc.frequency.setValueAtTime(baseF, t0); osc.frequency.exponentialRampToValueAtTime(baseF * 1.18, t0 + 0.05);
+              g.gain.setValueAtTime(0.055, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+              osc.connect(g); g.connect(ac.destination); osc.start(t0); osc.stop(t0 + 0.07);
+            },
+            gatePass(good) {
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              const notes = good ? [523, 659, 784] : [260, 195];
+              notes.forEach((f, i) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = good ? "triangle" : "sawtooth";
+                o.frequency.setValueAtTime(f, t0 + i * 0.055);
+                g.gain.setValueAtTime(0.09, t0 + i * 0.055);
+                g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.055 + 0.16);
+                o.connect(g); g.connect(ac.destination); o.start(t0 + i * 0.055); o.stop(t0 + i * 0.055 + 0.17);
+              });
+            },
+            crateBreak() {
+              playNoise(0.14, 0.14, 900, "bandpass");
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              [587, 784, 1046].forEach((f, i) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = "triangle"; o.frequency.setValueAtTime(f, t0 + i * 0.06);
+                g.gain.setValueAtTime(0.11, t0 + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.06 + 0.22);
+                o.connect(g); g.connect(ac.destination); o.start(t0 + i * 0.06); o.stop(t0 + i * 0.06 + 0.24);
+              });
+            },
+            explosion() {
+              playNoise(0.26, 0.18, 280, "lowpass");
+            },
+            bossRoar() {
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = "sawtooth"; o.frequency.setValueAtTime(145, t0); o.frequency.exponentialRampToValueAtTime(52, t0 + 0.55);
+              g.gain.setValueAtTime(0.16, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.6);
+              o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 0.62);
+            },
+            zombieDie() {
+              const now = performance.now();
+              if (now - lastHitSfx < 48) return;
+              lastHitSfx = now;
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = "sine"; o.frequency.setValueAtTime(290, t0); o.frequency.exponentialRampToValueAtTime(95, t0 + 0.09);
+              g.gain.setValueAtTime(0.07, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.1);
+              o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 0.11);
+            },
+            win() {
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              [523, 659, 784, 1046].forEach((f, i) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = "triangle"; o.frequency.setValueAtTime(f, t0 + i * 0.09);
+                g.gain.setValueAtTime(0.12, t0 + i * 0.09); g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.09 + 0.34);
+                o.connect(g); g.connect(ac.destination); o.start(t0 + i * 0.09); o.stop(t0 + i * 0.09 + 0.36);
+              });
+            },
+            lose() {
+              const ac = getAC(); if (!ac) return;
+              const t0 = ac.currentTime;
+              [340, 270, 195].forEach((f, i) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = "sawtooth"; o.frequency.setValueAtTime(f, t0 + i * 0.14);
+                g.gain.setValueAtTime(0.09, t0 + i * 0.14); g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.14 + 0.25);
+                o.connect(g); g.connect(ac.destination); o.start(t0 + i * 0.14); o.stop(t0 + i * 0.14 + 0.27);
+              });
+            }
+          };
+
+          const WEAPONS = [
+            { lv:1, name:"Tabanca",    col:"#38bdf8", dmg:1, shots:1, spread:0,    rate:0.26, spd:1.45, splash:0,    ico:"🔫" },
+            { lv:2, name:"Çift Tüfek", col:"#22c55e", dmg:1, shots:2, spread:0.12, rate:0.22, spd:1.55, splash:0,    ico:"🔥" },
+            { lv:3, name:"Lazer",      col:"#22d3ee", dmg:2, shots:2, spread:0.06, rate:0.14, spd:1.90, splash:0,    ico:"⚡" },
+            { lv:4, name:"Pompalı",    col:"#f59e0b", dmg:2, shots:5, spread:0.24, rate:0.30, spd:1.42, splash:0,    ico:"💥" },
+            { lv:5, name:"Roketatar",  col:"#f43f5e", dmg:5, shots:2, spread:0.14, rate:0.34, spd:1.22, splash:0.36, ico:"🚀" }
+          ];
+
+          const BIOMES = [
+            { name:"Köprü Savunması", sky:["#38bdf8","#e0f2fe"], sea:"#0284c7", deck:"#cbd5e1", lane:"#f8fafc", rail:"#64748b", post:"#334155" },
+            { name:"Gün Batımı Üs",   sky:["#f97316","#fef08a"], sea:"#b45309", deck:"#fde68a", lane:"#fffbeb", rail:"#d97706", post:"#78350f" },
+            { name:"Toksik Köprü",    sky:["#16a34a","#bbf7d0"], sea:"#14532d", deck:"#d1fae5", lane:"#ecfdf5", rail:"#15803d", post:"#052e16" },
+            { name:"Karanlık Şehir",  sky:["#1e1b4b","#6366f1"], sea:"#0f172a", deck:"#334155", lane:"#94a3b8", rail:"#4f46e5", post:"#1e1b4b" },
+            { name:"Buzul Geçidi",    sky:["#0ea5e9","#f0f9ff"], sea:"#0369a1", deck:"#e0f2fe", lane:"#ffffff", rail:"#38bdf8", post:"#0c4a6e" },
+            { name:"Lav Vadisi",      sky:["#7f1d1d","#fb923c"], sea:"#b91c1c", deck:"#57534e", lane:"#fdba74", rail:"#dc2626", post:"#292524" },
+            { name:"Neon Arena",      sky:["#090d16","#3b0764"], sea:"#020617", deck:"#1e293b", lane:"#22d3ee", rail:"#ec4899", post:"#4c1d95" },
+            { name:"Mercan Limanı",   sky:["#0d9488","#ccfbf1"], sea:"#0f766e", deck:"#f1f5f9", lane:"#ffffff", rail:"#14b8a6", post:"#115e59" },
+            { name:"Uzay Köprüsü",    sky:["#020617","#1d4ed8"], sea:"#090d16", deck:"#334155", lane:"#60a5fa", rail:"#38bdf8", post:"#0f172a" },
+            { name:"Son Kale",        sky:["#4c1d95","#f59e0b"], sea:"#3b0764", deck:"#fef3c7", lane:"#ffffff", rail:"#eab308", post:"#581c87" }
+          ];
+
+          setHeader("Sayı Savaşı • Count War", `Seviye ${save.stage}/10 • 3D köprüde ateş et, kapıları büyüt, zombileri durdur!`, badge);
+          if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
+
+          const wrap = document.createElement("div"); wrap.className = "cc-wrap";
+          const hud = document.createElement("div"); hud.className = "moto-hud";
+          const stChip = document.createElement("span"); stChip.className = "hud-chip";
+          const sqChip = document.createElement("span"); sqChip.className = "hud-chip active";
+          const wpChip = document.createElement("span"); wpChip.className = "hud-chip";
+          const cnChip = document.createElement("span"); cnChip.className = "hud-chip";
+          hud.append(stChip, sqChip, wpChip, cnChip);
+
+          const upgBar = document.createElement("div");
+          upgBar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:960px;margin:2px auto;";
+          const bStageSel = document.createElement("select");
+          bStageSel.style.cssText = "border:2.5px solid #0284c7;border-radius:14px;padding:6px 10px;font-weight:900;font-family:inherit;background:#f0f9ff;color:#0c4a6e;cursor:pointer;";
+          for (let i = 1; i <= 10; i++) {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = `Seviye ${i}: ${BIOMES[i-1].name}`;
+            if (i === save.stage) opt.selected = true;
+            bStageSel.appendChild(opt);
+          }
+          const bArmy = document.createElement("button"); bArmy.type="button"; bArmy.className="big-btn small blue";
+          const bFire = document.createElement("button"); bFire.type="button"; bFire.className="big-btn small orange";
+          const bSfx = document.createElement("button"); bSfx.type="button"; bSfx.className="big-btn small";
+          bSfx.style.cssText = "background:#e2e8f0;color:#0f172a;padding:6px 12px;";
+          upgBar.append(bStageSel, bArmy, bFire, bSfx);
+
+          const stageBox = document.createElement("div"); stageBox.className = "cc-stage";
+          const cv = document.createElement("canvas");
+          cv.width = 960; cv.height = 540;
+          cv.className = "cc-canvas";
+          cv.style.touchAction = "none";
+          const ctx = cv.getContext("2d");
+          stageBox.appendChild(cv);
+
+          const tipEl = document.createElement("div"); tipEl.className = "cc-tip";
+          tipEl.textContent = "A/D, ←/→ veya parmağınla sağa-sola kay! Kapılara ateş ederek sayılarını büyüt, varilleri kırıp silahını yükselt!";
+          wrap.append(hud, upgBar, stageBox, tipEl);
+          body.appendChild(wrap);
+
+          const W = cv.width, H = cv.height;
+          const horizonY = 128;
+          const roadBottomW = 720, roadTopW = 164;
+
+          // 3D Perspective projection: lat in [-1..1], z in [0..1] (0 = player, 1 = horizon)
+          const proj = (lat, z) => {
+            const zc = Math.max(-0.08, Math.min(1.08, z));
+            const s = 1 / (1 + zc * 3.35);
+            const y = horizonY + (H - 54 - horizonY) * s;
+            const halfW = (roadTopW + (roadBottomW - roadTopW) * s) * 0.5;
+            const x = W / 2 + lat * halfW;
+            return { x, y, s, halfW };
+          };
+
+          const armyCost = () => 35 + (save.armyLv - 1) * 45;
+          const fireCost = () => 40 + (save.fireLv - 1) * 50;
+          const refreshUI = () => {
+            bArmy.textContent = `➕ Ordu +1 (Sv ${save.armyLv}) • ${armyCost()} 💰`;
+            bFire.textContent = `⚡ Ateş Hızı (Sv ${save.fireLv}) • ${fireCost()} 💰`;
+            bSfx.textContent = save.soundOn ? "🔊 Ses Açık" : "🔇 Sessiz";
+            bArmy.disabled = save.coins < armyCost();
+            bFire.disabled = save.coins < fireCost();
+            cnChip.textContent = `💰 ${save.coins}`;
+            bStageSel.value = String(save.stage);
+          };
+          bSfx.onclick = () => { save.soundOn = !save.soundOn; persist(); refreshUI(); };
+          bArmy.onclick = () => {
+            const c = armyCost();
+            if (save.coins >= c) {
+              save.coins -= c; save.armyLv++; persist();
+              cwSfx.gatePass(true);
+              if (phase === "play") squad = Math.max(squad, save.armyLv);
+              refreshUI();
+            }
+          };
+          bFire.onclick = () => {
+            const c = fireCost();
+            if (save.coins >= c) {
+              save.coins -= c; save.fireLv++; persist();
+              cwSfx.gatePass(true);
+              refreshUI();
+            }
+          };
+          bStageSel.onchange = () => {
+            save.stage = Number(bStageSel.value) || 1;
+            persist(); initStage(save.stage);
+          };
+
+          // World state (normalized lateral x in [-0.82..0.82], depth z in [0..1])
+          let stageNum = save.stage;
+          let biome = BIOMES[stageNum - 1];
+          let squad = 1, weaponLv = 1;
+          let playerLat = 0, targetLat = 0;
+          let fireTimer = 0, muzzleFlash = 0, recoil = 0;
+          let bullets = [], gates = [], crates = [], zombies = [], fx = [], floats = [];
+          let scrollT = 0, waveTimer = 0, wavesLeft = 8, bossSpawned = false;
+          let phase = "play", runCoins = 0, shake = 0, runTime = 0, overlayEl = null;
+
+          const spawnWave = (idx) => {
+            const baseZ = 10 + stageNum * 7 + idx * 5;
+            if (idx % 2 === 0) {
+              const multGate = stageNum >= 2 && Math.random() < 0.32;
+              gates.push({ lat: -0.49, z: 1.02, w: 0.44, op: multGate ? "x" : "+", val: multGate ? 2 : (1 + Math.floor(Math.random() * 3)), used:false, pulse:0 });
+              gates.push({ lat:  0.49, z: 1.02, w: 0.44, op: "+", val: -(2 + Math.floor(Math.random() * 5)), used:false, pulse:0 });
+            }
+            if (idx % 3 === 1) {
+              const nextW = Math.min(5, weaponLv + 1);
+              const hp = 6 + nextW * 7 + stageNum * 3;
+              crates.push({ lat: (Math.random() - 0.5) * 1.1, z: 1.04, hp, maxHp: hp, weaponLv: nextW, used:false });
+            }
+            const cnt = Math.min(18, 4 + Math.floor(stageNum * 0.85) + Math.floor(idx * 0.7));
+            for (let i = 0; i < cnt; i++) {
+              const isBrute = i === 0 && stageNum >= 2;
+              const hp = Math.max(2, Math.round(isBrute ? baseZ * 0.85 : baseZ * 0.25));
+              zombies.push({
+                lat: (Math.random() - 0.5) * 1.48,
+                z: 0.94 + Math.random() * 0.14,
+                hp, maxHp: hp,
+                spd: (isBrute ? 0.085 : 0.118) + stageNum * 0.005 + Math.random() * 0.015,
+                brute: isBrute, boss: false, hitFlash: 0, phase: Math.random() * 6.28
+              });
+            }
+          };
+
+          const spawnBoss = () => {
+            bossSpawned = true;
+            const bhp = 130 + stageNum * 120 + stageNum * stageNum * 24;
+            zombies.push({
+              lat: 0, z: 1.02, hp: bhp, maxHp: bhp,
+              spd: 0.062 + stageNum * 0.003,
+              brute: true, boss: true, hitFlash: 0, phase: 0
+            });
+            cwSfx.bossRoar();
+            addFloat("👑 DEV ZOMBİ BOSS!", W / 2, 118, "#fde047");
+          };
+
+          const initStage = (st) => {
+            if (overlayEl) { overlayEl.remove(); overlayEl = null; }
+            stageNum = Math.max(1, Math.min(10, st));
+            biome = BIOMES[stageNum - 1];
+            squad = Math.max(1, save.armyLv);
+            weaponLv = 1;
+            playerLat = 0; targetLat = 0;
+            fireTimer = 0; muzzleFlash = 0; recoil = 0;
+            bullets = []; gates = []; crates = []; zombies = []; fx = []; floats = [];
+            scrollT = 0; waveTimer = 0.55;
+            wavesLeft = 5 + Math.floor(stageNum * 0.7);
+            bossSpawned = false; phase = "play"; runCoins = 0; shake = 0;
+            setHeader("Sayı Savaşı • Count War", `Seviye ${stageNum}/10 • ${biome.name}`, badge);
+            refreshUI();
+            spawnWave(0);
+          };
+
+          const addFloat = (txt, x, y, col = "#fde047") => floats.push({ txt, x, y, vy: -1.6, life: 1.0, col });
+          const burst = (x, y, col, n = 10) => {
+            for (let i = 0; i < n; i++) {
+              const a = Math.random() * Math.PI * 2;
+              const sp = 1.8 + Math.random() * 5.2;
+              fx.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 1.2, r: 2.5 + Math.random()*4.5, life: 1.0, col });
+            }
+          };
+
+          const showResult = (won) => {
+            if (overlayEl) overlayEl.remove();
+            save.coins += runCoins;
+            if (won && save.stage < 10 && stageNum === save.stage) save.stage++;
+            persist(); refreshUI();
+            if (won) cwSfx.win(); else cwSfx.lose();
+            overlayEl = document.createElement("div");
+            overlayEl.style.cssText = "position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,23,42,0.72);backdrop-filter:blur(5px);gap:12px;z-index:10;padding:18px;text-align:center;";
+            const tt = document.createElement("div");
+            tt.style.cssText = "font-size:32px;font-weight:900;color:#fff;";
+            tt.textContent = won ? `🏆 Seviye ${stageNum} Fethedildi!` : "🧟 Zombiler Köprüyü Geçti!";
+            const sb = document.createElement("div");
+            sb.style.cssText = "font-size:18px;font-weight:800;color:#fde047;";
+            sb.textContent = won ? `Altın: +${runCoins} 💰 • Kalan Ordu: ${squad}` : `Toplanan: +${runCoins} 💰 • Yükseltip tekrar dene!`;
+            const row = document.createElement("div");
+            row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;justify-content:center;";
+            if (won) {
+              const bN = document.createElement("button"); bN.type="button"; bN.className="big-btn green";
+              bN.textContent = stageNum < 10 ? `➡️ Seviye ${stageNum + 1}` : "🎉 Yıldızı Al!";
+              bN.onclick = () => { if (stageNum < 10) initStage(stageNum + 1); else markCorrect(bN, "👑 Savaş Komutanı!"); };
+              const bS = document.createElement("button"); bS.type="button"; bS.className="big-btn orange";
+              bS.textContent = "⭐ Yıldızı Al";
+              bS.onclick = () => markCorrect(bS, "🏆 Harika Zafer!");
+              row.append(bN, bS);
+            } else {
+              const bR = document.createElement("button"); bR.type="button"; bR.className="big-btn orange";
+              bR.textContent = "🔄 Tekrar Dene";
+              bR.onclick = () => initStage(stageNum);
+              row.appendChild(bR);
+            }
+            overlayEl.append(tt, sb, row);
+            stageBox.appendChild(overlayEl);
+          };
+
+          // Controls
+          const keys = { l:false, r:false };
+          const onKD = (e) => {
+            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.l = true;
+            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.r = true;
+          };
+          const onKU = (e) => {
+            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.l = false;
+            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.r = false;
+          };
+          window.addEventListener("keydown", onKD);
+          window.addEventListener("keyup", onKU);
+
+          let dragging = false, dragStartX = 0, dragBase = 0;
+          cv.addEventListener("pointerdown", (e) => {
+            dragging = true; dragStartX = e.clientX; dragBase = targetLat;
+            getAC();
+            try { cv.setPointerCapture(e.pointerId); } catch(_){}
+          });
+          cv.addEventListener("pointermove", (e) => {
+            if (!dragging) return;
+            const rect = cv.getBoundingClientRect();
+            const dx = (e.clientX - dragStartX) / Math.max(120, rect.width * 0.42);
+            targetLat = Math.max(-0.78, Math.min(0.78, dragBase + dx));
+          });
+          const endPtr = () => { dragging = false; };
+          cv.addEventListener("pointerup", endPtr);
+          cv.addEventListener("pointercancel", endPtr);
+
+          const isActive = () => state.curGame === "countwar" && document.body.contains(cv);
+          const cleanup = () => {
+            window.removeEventListener("keydown", onKD);
+            window.removeEventListener("keyup", onKU);
+            if (cwAC) { try { cwAC.close(); } catch(_){} cwAC = null; }
+          };
+
+          const update = (dt) => {
+            runTime += dt;
+            if (shake > 0) shake = Math.max(0, shake - dt * 22);
+            if (muzzleFlash > 0) muzzleFlash = Math.max(0, muzzleFlash - dt * 9);
+            if (recoil > 0) recoil = Math.max(0, recoil - dt * 10);
+
+            for (let i = fx.length - 1; i >= 0; i--) {
+              const p = fx[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= dt * 2.1;
+              if (p.life <= 0) fx.splice(i, 1);
+            }
+            for (let i = floats.length - 1; i >= 0; i--) {
+              const f = floats[i]; f.y += f.vy; f.life -= dt * 1.35;
+              if (f.life <= 0) floats.splice(i, 1);
+            }
+            if (phase !== "play") return;
+
+            scrollT = (scrollT + dt * 0.65) % 1;
+            if (keys.l) targetLat -= 2.0 * dt;
+            if (keys.r) targetLat += 2.0 * dt;
+            targetLat = Math.max(-0.78, Math.min(0.78, targetLat));
+            playerLat += (targetLat - playerLat) * Math.min(1, dt * 15);
+
+            // Auto-fire along the 3D bridge!
+            const w = WEAPONS[weaponLv - 1];
+            const rateMult = 1 + (save.fireLv - 1) * 0.14;
+            fireTimer -= dt;
+            if (fireTimer <= 0) {
+              fireTimer = Math.max(0.06, w.rate / rateMult);
+              muzzleFlash = 1.0; recoil = 1.0;
+              cwSfx.shoot(weaponLv);
+              const volBonus = Math.min(3, Math.floor(squad / 14));
+              const totalShots = w.shots + volBonus;
+              for (let s = 0; s < totalShots; s++) {
+                const spread = (s - (totalShots - 1) / 2) * w.spread;
+                bullets.push({
+                  lat: playerLat + spread * 0.35,
+                  vlat: spread * 0.55,
+                  z: 0.03,
+                  vz: w.spd * 0.85,
+                  dmg: w.dmg + Math.floor(squad / 22),
+                  col: w.col, splash: w.splash
+                });
+              }
+            }
+
+            // Waves
+            waveTimer -= dt;
+            if (waveTimer <= 0) {
+              if (wavesLeft > 0) {
+                spawnWave(10 - wavesLeft);
+                wavesLeft--;
+                waveTimer = 4.3 - Math.min(1.1, stageNum * 0.08);
+              } else if (!bossSpawned) {
+                spawnBoss();
+              }
+            }
+
+            // Update 3D bullets
+            for (let i = bullets.length - 1; i >= 0; i--) {
+              const b = bullets[i];
+              b.z += b.vz * dt; b.lat += b.vlat * dt;
+              if (b.z > 1.08 || Math.abs(b.lat) > 1.2) { bullets.splice(i, 1); continue; }
+              let hit = false;
+
+              for (let gi = 0; gi < gates.length; gi++) {
+                const gt = gates[gi];
+                if (gt.used) continue;
+                if (Math.abs(b.z - gt.z) < 0.055 && Math.abs(b.lat - gt.lat) < gt.w) {
+                  hit = true; gt.pulse = 1.0;
+                  if (gt.op === "+") gt.val = Math.min(50, gt.val + 1);
+                  else if (Math.random() < 0.09) gt.val = Math.min(4, gt.val + 1);
+                  const gp = proj(b.lat, gt.z);
+                  burst(gp.x, gp.y - 26*gp.s, gt.val >= 0 ? "#38bdf8" : "#fb7185", 4);
+                  cwSfx.gateHit(gt.val);
+                  break;
+                }
+              }
+              if (hit) { bullets.splice(i, 1); continue; }
+
+              for (let ci = 0; ci < crates.length; ci++) {
+                const cr = crates[ci];
+                if (cr.used) continue;
+                if (Math.abs(b.z - cr.z) < 0.065 && Math.abs(b.lat - cr.lat) < 0.16) {
+                  hit = true; cr.hp -= b.dmg;
+                  const cp = proj(cr.lat, cr.z);
+                  burst(cp.x, cp.y - 18*cp.s, "#fde047", 4);
+                  if (cr.hp <= 0) {
+                    cr.used = true;
+                    weaponLv = Math.max(weaponLv, cr.weaponLv);
+                    runCoins += 22;
+                    const nw = WEAPONS[weaponLv - 1];
+                    burst(cp.x, cp.y - 20*cp.s, nw.col, 24);
+                    addFloat(`${nw.ico} ${nw.name}!`, cp.x, cp.y - 46*cp.s, nw.col);
+                    cwSfx.crateBreak();
+                  }
+                  break;
+                }
+              }
+              if (hit) { bullets.splice(i, 1); continue; }
+
+              for (let zi = zombies.length - 1; zi >= 0; zi--) {
+                const zm = zombies[zi];
+                const radLat = zm.boss ? 0.28 : (zm.brute ? 0.15 : 0.11);
+                if (Math.abs(b.z - zm.z) < 0.065 && Math.abs(b.lat - zm.lat) < radLat) {
+                  hit = true;
+                  const zp = proj(zm.lat, zm.z);
+                  if (b.splash > 0) {
+                    cwSfx.explosion();
+                    burst(zp.x, zp.y - 22*zp.s, "#fb923c", 16);
+                    zombies.forEach(oz => {
+                      if (Math.abs(b.z - oz.z) < b.splash * 0.6 && Math.abs(b.lat - oz.lat) < b.splash) {
+                        oz.hp -= b.dmg; oz.hitFlash = 0.14;
+                      }
+                    });
+                  } else {
+                    zm.hp -= b.dmg; zm.hitFlash = 0.14;
+                    burst(zp.x, zp.y - 20*zp.s, "#84cc16", 3);
+                  }
+                  break;
+                }
+              }
+              if (hit) bullets.splice(i, 1);
+            }
+
+            // Update zombies
+            for (let zi = zombies.length - 1; zi >= 0; zi--) {
+              const zm = zombies[zi];
+              if (zm.hitFlash > 0) zm.hitFlash = Math.max(0, zm.hitFlash - dt);
+              if (zm.hp <= 0) {
+                const zp = proj(zm.lat, zm.z);
+                runCoins += zm.boss ? (75 + stageNum * 22) : (zm.brute ? 9 : 3);
+                burst(zp.x, zp.y - 20*zp.s, zm.boss ? "#fde047" : "#4ade80", zm.boss ? 42 : 10);
+                if (zm.boss) {
+                  cwSfx.explosion(); shake = 14;
+                  addFloat("👑 BOSS YENİLDİ!", zp.x, zp.y - 60, "#fde047");
+                  zombies.splice(zi, 1); phase = "win"; showResult(true); return;
+                }
+                cwSfx.zombieDie();
+                zombies.splice(zi, 1); continue;
+              }
+              zm.z -= zm.spd * dt;
+              zm.lat += Math.sign(playerLat - zm.lat) * Math.min(0.14 * dt, Math.abs(playerLat - zm.lat));
+              if (zm.z <= 0.025) {
+                const loss = zm.boss ? Math.max(6, Math.ceil(squad * 0.65)) : (zm.brute ? 3 : 1);
+                squad = Math.max(0, squad - loss);
+                const zp = proj(zm.lat, 0.02);
+                burst(zp.x, zp.y - 22, "#ef4444", 14);
+                addFloat(`-${loss} 💔`, zp.x, zp.y - 46, "#fca5a5");
+                shake = 8; cwSfx.gatePass(false);
+                zombies.splice(zi, 1);
+                if (squad <= 0) { phase = "lose"; showResult(false); return; }
+              }
+            }
+
+            // Move gates & apply on pass
+            for (let i = gates.length - 1; i >= 0; i--) {
+              const gt = gates[i];
+              if (gt.pulse > 0) gt.pulse = Math.max(0, gt.pulse - dt * 5);
+              gt.z -= 0.145 * dt;
+              if (!gt.used && gt.z <= 0.045 && gt.z >= -0.04 && Math.abs(playerLat - gt.lat) < gt.w + 0.08) {
+                gt.used = true;
+                const prev = squad;
+                if (gt.op === "x") squad = Math.min(180, squad * Math.max(1, gt.val));
+                else squad = Math.max(1, Math.min(180, squad + gt.val));
+                const pp = proj(playerLat, 0);
+                if (squad >= prev) {
+                  burst(pp.x, pp.y - 34, "#38bdf8", 18);
+                  addFloat(`${gt.op === "x" ? "×" : (gt.val >= 0 ? "+" : "")}${gt.val} → ${squad}`, pp.x, pp.y - 72, "#4ade80");
+                  cwSfx.gatePass(true);
+                } else {
+                  burst(pp.x, pp.y - 34, "#f43f5e", 14);
+                  addFloat(`${gt.val} → ${squad}`, pp.x, pp.y - 72, "#f87171");
+                  cwSfx.gatePass(false);
+                }
+              }
+              if (gt.used || gt.z < -0.08) gates.splice(i, 1);
+            }
+
+            // Move crates
+            for (let i = crates.length - 1; i >= 0; i--) {
+              crates[i].z -= 0.132 * dt;
+              if (crates[i].used || crates[i].z < -0.08) crates.splice(i, 1);
+            }
+
+            if (bossSpawned && zombies.length === 0 && wavesLeft <= 0 && phase === "play") {
+              phase = "win"; showResult(true);
+            }
+
+            stChip.textContent = `🏁 Sv ${stageNum}/10`;
+            sqChip.textContent = `👥 Ordu: ${squad}`;
+            wpChip.textContent = `${w.ico} ${w.name}`;
+            cnChip.textContent = `💰 ${save.coins + runCoins}`;
+          };
+
+          const drawStick3D = (x, y, sc, col, anim = 0, crown = false, gunCol = null, eyes = false) => {
+            ctx.save(); ctx.translate(x, y);
+            ctx.fillStyle = "rgba(0,0,0,0.28)";
+            ctx.beginPath(); ctx.ellipse(0, 3*sc, 10*sc, 4*sc, 0, 0, Math.PI*2); ctx.fill();
+            const leg = Math.sin(anim) * 5 * sc;
+            ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, 4.6*sc); ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-2*sc, -12*sc); ctx.lineTo(-5*sc + leg, 0);
+            ctx.moveTo(2*sc, -12*sc);  ctx.lineTo(5*sc - leg, 0);
+            ctx.moveTo(0, -12*sc); ctx.lineTo(0, -27*sc);
+            ctx.moveTo(-9*sc, -21*sc); ctx.lineTo(0, -24*sc); ctx.lineTo(9*sc, -21*sc);
+            ctx.stroke();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(0, -34*sc, 7.6*sc, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = Math.max(1, 1.5*sc); ctx.stroke();
+            if (eyes) {
+              ctx.fillStyle = "#fde047";
+              ctx.beginPath(); ctx.arc(-2.8*sc, -35*sc, 1.8*sc, 0, Math.PI*2); ctx.arc(2.8*sc, -35*sc, 1.8*sc, 0, Math.PI*2); ctx.fill();
+            }
+            if (gunCol) {
+              ctx.fillStyle = gunCol;
+              ctx.fillRect(4*sc, -24*sc + recoil*2, 11*sc, 4.6*sc);
+              if (muzzleFlash > 0.35) {
+                ctx.fillStyle = "#fef08a";
+                ctx.beginPath(); ctx.arc(16*sc, -21.7*sc, 4.2*sc*muzzleFlash, 0, Math.PI*2); ctx.fill();
+              }
+            }
+            if (crown) {
+              ctx.fillStyle = "#facc15";
+              ctx.beginPath();
+              ctx.moveTo(-8*sc, -40*sc); ctx.lineTo(-5*sc, -52*sc); ctx.lineTo(0, -45*sc);
+              ctx.lineTo(5*sc, -52*sc); ctx.lineTo(8*sc, -40*sc); ctx.closePath(); ctx.fill();
+            }
+            ctx.restore();
+          };
+
+          const draw = () => {
+            ctx.save();
+            if (shake > 0) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+
+            // Sky + Horizon sea/valley
+            const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+            sky.addColorStop(0, biome.sky[0]); sky.addColorStop(1, biome.sky[1]);
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizonY + 4);
+            ctx.fillStyle = biome.sea; ctx.fillRect(0, horizonY, W, H - horizonY);
+
+            // Drifting clouds
+            ctx.fillStyle = "rgba(255,255,255,0.62)";
+            for (let i = 0; i < 4; i++) {
+              const cx = ((i * 290 + runTime * 15) % (W + 160)) - 80;
+              const cy = 38 + (i % 2) * 28;
+              ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.arc(cx+24, cy-8, 28, 0, Math.PI*2); ctx.arc(cx+50, cy, 20, 0, Math.PI*2); ctx.fill();
+            }
+
+            // 3D Bridge deck
+            ctx.fillStyle = biome.deck;
+            ctx.beginPath();
+            ctx.moveTo(W/2 - roadTopW/2, horizonY);
+            ctx.lineTo(W/2 + roadTopW/2, horizonY);
+            ctx.lineTo(W/2 + roadBottomW/2, H);
+            ctx.lineTo(W/2 - roadBottomW/2, H);
+            ctx.closePath(); ctx.fill();
+
+            // Bridge side railings & rushing posts
+            for (let i = 0; i < 12; i++) {
+              const z0 = ((i / 12) + (1 - scrollT) * 0.083) % 1;
+              const z1 = Math.min(1, z0 + 0.06);
+              const l0 = proj(-1, z0), r0 = proj(1, z0);
+              ctx.fillStyle = biome.post;
+              ctx.fillRect(l0.x - 10*l0.s, l0.y - 34*l0.s, 10*l0.s, 36*l0.s);
+              ctx.fillRect(r0.x, r0.y - 34*r0.s, 10*r0.s, 36*r0.s);
+              const l1 = proj(-1, z1), r1 = proj(1, z1);
+              ctx.strokeStyle = biome.rail; ctx.lineWidth = Math.max(2, 6*l0.s);
+              ctx.beginPath(); ctx.moveTo(l0.x - 5*l0.s, l0.y - 32*l0.s); ctx.lineTo(l1.x - 5*l1.s, l1.y - 32*l1.s); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(r0.x + 5*r0.s, r0.y - 32*r0.s); ctx.lineTo(r1.x + 5*r1.s, r1.y - 32*r1.s); ctx.stroke();
+              // Center lane dashes
+              if (i % 2 === 0) {
+                const c0 = proj(0, z0), c1 = proj(0, z1);
+                ctx.strokeStyle = biome.lane; ctx.lineWidth = Math.max(1.5, 5*c0.s);
+                ctx.beginPath(); ctx.moveTo(c0.x, c0.y); ctx.lineTo(c1.x, c1.y); ctx.stroke();
+              }
+            }
+
+            // Collect & depth-sort all 3D entities (far -> near)
+            const drawList = [];
+            gates.forEach(gt => { if (!gt.used) drawList.push({ z: gt.z, type:"gate", o: gt }); });
+            crates.forEach(cr => { if (!cr.used) drawList.push({ z: cr.z, type:"crate", o: cr }); });
+            zombies.forEach(zm => drawList.push({ z: zm.z, type:"zombie", o: zm }));
+            bullets.forEach(b => drawList.push({ z: b.z, type:"bullet", o: b }));
+            drawList.sort((a, b) => b.z - a.z);
+
+            drawList.forEach(item => {
+              if (item.type === "gate") {
+                const gt = item.o;
+                const p = proj(gt.lat, gt.z);
+                const gw = p.halfW * gt.w * 2 * (1 + gt.pulse * 0.06);
+                const gh = 86 * p.s * (1 + gt.pulse * 0.06);
+                const good = gt.op === "x" || gt.val >= 0;
+                const grad = ctx.createLinearGradient(p.x - gw/2, p.y - gh, p.x - gw/2, p.y);
+                if (good) { grad.addColorStop(0, "rgba(14,165,233,0.92)"); grad.addColorStop(1, "rgba(37,99,235,0.68)"); }
+                else { grad.addColorStop(0, "rgba(244,63,94,0.92)"); grad.addColorStop(1, "rgba(190,18,60,0.68)"); }
+                ctx.fillStyle = grad;
+                ctx.beginPath(); ctx.roundRect(p.x - gw/2, p.y - gh, gw, gh, Math.max(4, 12*p.s)); ctx.fill();
+                ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, 4*p.s); ctx.stroke();
+                ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(12, Math.round(36*p.s))}px system-ui`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText(gt.op === "x" ? `×${gt.val}` : (gt.val >= 0 ? `+${gt.val}` : `${gt.val}`), p.x, p.y - gh*0.5);
+              } else if (item.type === "crate") {
+                const cr = item.o, nw = WEAPONS[cr.weaponLv - 1];
+                const p = proj(cr.lat, cr.z), sz = 58 * p.s;
+                ctx.fillStyle = "#78350f";
+                ctx.beginPath(); ctx.roundRect(p.x - sz/2, p.y - sz, sz, sz, Math.max(4, 10*p.s)); ctx.fill();
+                ctx.strokeStyle = nw.col; ctx.lineWidth = Math.max(1.5, 4*p.s); ctx.stroke();
+                ctx.font = `${Math.max(12, Math.round(28*p.s))}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText(nw.ico, p.x, p.y - sz*0.62);
+                ctx.fillStyle = "#fde047"; ctx.font = `900 ${Math.max(10, Math.round(16*p.s))}px system-ui`;
+                ctx.fillText(String(cr.hp), p.x, p.y - sz*0.22);
+              } else if (item.type === "zombie") {
+                const zm = item.o, p = proj(zm.lat, zm.z);
+                const col = zm.hitFlash > 0 ? "#fde047" : (zm.boss ? "#7e22ce" : (zm.brute ? "#15803d" : "#65a30d"));
+                const sc = p.s * (zm.boss ? 2.65 : (zm.brute ? 1.38 : 1.0));
+                drawStick3D(p.x, p.y, sc, col, runTime * 8 + zm.phase, zm.boss, null, true);
+                if (zm.boss || zm.brute) {
+                  const bw = (zm.boss ? 130 : 48) * p.s;
+                  const by = p.y - (zm.boss ? 155 : 70) * p.s;
+                  ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(p.x - bw/2, by, bw, Math.max(4, 9*p.s));
+                  ctx.fillStyle = "#ef4444"; ctx.fillRect(p.x - bw/2 + 1, by + 1, (bw-2)*Math.max(0, zm.hp/zm.maxHp), Math.max(2, 7*p.s));
+                }
+              } else if (item.type === "bullet") {
+                const b = item.o, p = proj(b.lat, b.z);
+                const r = Math.max(2.5, (b.splash > 0 ? 10 : 6) * p.s);
+                ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(p.x, p.y - 22*p.s, r, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y - 22*p.s, r*0.42, 0, Math.PI*2); ctx.fill();
+              }
+            });
+
+            // Draw blue stickman army at front of bridge
+            const w = WEAPONS[weaponLv - 1];
+            const pp = proj(playerLat, 0);
+            const show = Math.min(22, Math.max(1, squad));
+            for (let i = 0; i < show; i++) {
+              const row = Math.floor(i / 5);
+              const col = (i % 5) - 2;
+              const ox = i === 0 ? 0 : col * 20;
+              const oy = row * 12;
+              drawStick3D(pp.x + ox, pp.y + oy, 1.08, "#0284c7", runTime * 11 + i, false, w.col, false);
+            }
+            ctx.fillStyle = "#0369a1";
+            ctx.beginPath(); ctx.roundRect(pp.x - 32, pp.y - 74, 64, 28, 14); ctx.fill();
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.font = "900 17px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(String(squad), pp.x, pp.y - 60);
+
+            // Particles & floats
+            fx.forEach(p => {
+              ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+              ctx.restore();
+            });
+            floats.forEach(f => {
+              ctx.save(); ctx.globalAlpha = Math.max(0, f.life);
+              ctx.fillStyle = f.col; ctx.font = "900 24px system-ui"; ctx.textAlign = "center";
+              ctx.strokeStyle = "rgba(0,0,0,0.75)"; ctx.lineWidth = 4;
+              ctx.strokeText(f.txt, f.x, f.y); ctx.fillText(f.txt, f.x, f.y);
+              ctx.restore();
+            });
+
+            ctx.restore();
+          };
+
+          initStage(save.stage);
+
+          let rafId = 0, lastTs = performance.now();
+          const loop = (ts) => {
+            if (!isActive()) { cleanup(); return; }
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+            update(dt);
             draw();
             rafId = requestAnimationFrame(loop);
           };
@@ -15461,15 +16447,6 @@ to { transform: translateY(6px) rotate(6deg); } }
             rafId = requestAnimationFrame(tick);
           };
           rafId = requestAnimationFrame(tick);
-        }
-        else if (g === "arena") {
-          const picks = ["pattern","math","odd","opp","time","habitat","traffic","emotion","matrix"];
-          const sub = pick(picks);
-          state.curGame = sub;
-          renderCurrentGame();
-          state.curGame = "arena";
-          $("play-title").textContent = "Büyük Şampiyon: " + $("play-title").textContent;
-          return;
         }
 
       }
