@@ -2118,10 +2118,13 @@ to { transform: translateY(6px) rotate(6deg); } }
     .map-node .node-sub { font-size: 12.5px !important; line-height: 1.3 !important; margin-top: 3px !important; opacity: 0.92 !important; }
     .d3d-wrap { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .d3d-canvas { width: 100%; max-width: 920px; border-radius: 24px; border: 4px solid #38bdf8; box-shadow: 0 10px 26px rgba(15,23,42,0.18); background: #0f172a; touch-action: none; }
-    .d3d-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; max-width: 920px; }
-    .d3d-steer-btn { min-width: 112px; min-height: 56px; font-size: 20px; font-weight: 900; border-radius: 18px; border: 3px solid #0284c7; background: #e0f2fe; color: #0c4a6e; box-shadow: 0 5px 0 #0284c7; cursor: pointer; user-select: none; touch-action: none; }
+    .d3d-controls { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; max-width: 920px; }
+    .d3d-ctrl-top { display: flex; gap: 8px; justify-content: space-between; align-items: center; width: 100%; max-width: 560px; flex-wrap: nowrap; }
+    .d3d-ctrl-bot { display: flex; justify-content: center; width: 100%; }
+    .d3d-steer-btn { flex: 0 0 auto; min-width: 88px; min-height: 54px; padding: 8px 14px; font-size: 18px; font-weight: 900; border-radius: 18px; border: 3px solid #0284c7; background: #e0f2fe; color: #0c4a6e; box-shadow: 0 5px 0 #0284c7; cursor: pointer; user-select: none; touch-action: none; }
     .d3d-steer-btn:active, .d3d-steer-btn.held { transform: translateY(3px); box-shadow: 0 2px 0 #0284c7; background: #bae6fd; }
-    .d3d-boost-btn { min-width: 118px; min-height: 56px; font-size: 18px; font-weight: 900; border-radius: 18px; border: 3px solid #b45309; background: #fde68a; color: #78350f; box-shadow: 0 5px 0 #b45309; cursor: pointer; user-select: none; touch-action: none; }
+    .d3d-gyro-btn { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 8px !important; font-size: 13px !important; white-space: nowrap; }
+    .d3d-boost-btn { min-width: 150px; min-height: 54px; font-size: 18px; font-weight: 900; border-radius: 18px; border: 3px solid #b45309; background: #fde68a; color: #78350f; box-shadow: 0 5px 0 #b45309; cursor: pointer; user-select: none; touch-action: none; }
     .d3d-boost-btn:active, .d3d-boost-btn.held { transform: translateY(3px); box-shadow: 0 2px 0 #b45309; }
 
   </style>
@@ -2238,7 +2241,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.8</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.3.0</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2261,10 +2264,10 @@ to { transform: translateY(6px) rotate(6deg); } }
         <button type="button" class="vmode-btn" id="vmode-custom">🎙️ Benim Sesim</button>
       </div>
       <div id="voice-tts-panel">
-        <div class="voice-tip" style="margin-bottom:8px;background:#e0f2fe;color:#075985;">🎙️ Doğal Türkçe anlatıcı sesi (<strong>sesler/</strong>) otomatik kullanılır; eksik ifadelerde cihaz sesi devreye girer.</div>
+        <div class="voice-tip" style="margin-bottom:8px;background:#e0f2fe;color:#075985;">🎙️ Tüm seslendirmeler Gemini ile kaydedilmiş <strong>tatlı Türkçe kadın sesi (sesler/)</strong> üzerinden çalınır. Eski robotik otomatik seslendirme kapatıldı.</div>
         <div class="cfg-row">
-          <label for="voice-select">Okuyucu Sesi (Doğal sesler üstte)</label>
-          <select id="voice-select"></select>
+          <label for="voice-select" style="display:none;">Okuyucu Sesi</label>
+          <select id="voice-select" style="display:none;"></select>
         </div>
         <div class="cfg-row">
           <label for="voice-rate">Konuşma Hızı: <span id="voice-rate-val">0.92</span></label>
@@ -2385,7 +2388,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.8</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.3.0</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2859,7 +2862,21 @@ to { transform: translateY(6px) rotate(6deg); } }
         const t = String(txt || "");
         if (key === "mario_win" || /Kraliçeyi kurtardın/i.test(t)) return "ui_mario_win";
         if (key === "mario_grow" || /Süper! Büyüdün/i.test(t)) return "ui_mario_grow";
+        if (key === "mario_shrink" || /Küçüldün/i.test(t)) return "ui_mario_shrink";
+        if (key === "mario_over" || /Üç hakkın bitti/i.test(t)) return "ui_mario_over";
+        if (key === "snake_hit" || /Kendine değdin/i.test(t)) return "ui_snake_hit";
+        if (key === "puzzle_photo" || /kendi fotoğrafınla yapboz/i.test(t)) return "ui_puzzle_photo";
+        if (key === "music_notes" || /notalarını çıkardım/i.test(t)) return "ui_music_notes";
         if (key === "music_ok" || /Harika çaldın|kulaklarına sağlık/i.test(t)) return "ui_music_ok";
+        if (key === "photo_ok" || /Harika bir fotoğraf oldu/i.test(t)) return "ui_photo_ok";
+        if (key === "name_req" || /önce adını yazar mısın/i.test(t)) return "ui_name_req";
+        if (key === "cheat" || /Sınırsız mod açıldı/i.test(t)) return "ui_cheat";
+        if (key === "moto" || /Motosiklete atla/i.test(t)) return "ui_moto";
+        if (key === "draw" || /Resim tahtası açıldı/i.test(t)) return "ui_draw";
+        if (key === "magic3d" || /3D sihirli çizim açıldı/i.test(t)) return "ui_magic3d";
+        if (key === "cube3d" || /3D küp atölyesi açıldı/i.test(t)) return "ui_cube3d";
+        if (key === "drive3d" || /3D yarış başladı/i.test(t)) return "ui_drive3d";
+        if (key === "piano" || /Stüdyo piyano açıldı/i.test(t)) return "ui_piano";
         if (key === "timer_warn" || /Mola zamanı|süre azal/i.test(t)) return "ui_timer_warn";
         if (key === "streak" || /Üst üste doğru|Vay canına/i.test(t)) return "ui_streak";
         if (key === "badge" || /Yeni yıldızlar kazandın/i.test(t)) return "ui_badge";
@@ -2878,44 +2895,10 @@ to { transform: translateY(6px) rotate(6deg); } }
         const k = key || (text.includes("Aferin")||text.includes("Doğru")||text.includes("Süpersin")?"correct":text.includes("tekrar")||text.includes("bir daha")?"retry":null);
         if (state.voiceMode === "custom" && k && state.customClips[k] && playClip(state.customClips[k])) return;
         const mappedUi = uiMp3Map(text, k);
-        if (mappedUi && state.curGame !== "stories") {
-          playUiMp3(mappedUi, () => {
-            if (!("speechSynthesis" in window)) return;
-            try {
-              const u = new SpeechSynthesisUtterance(text);
-              u.lang = "tr-TR"; u.rate = Number(state.voiceRate) || 0.92;
-              window.speechSynthesis.speak(u);
-            } catch (_) {}
-          });
-          return;
+        if (mappedUi) {
+          playUiMp3(mappedUi);
         }
-        if (!("speechSynthesis" in window)) return;
-        clearTimeout(speakTimer);
-        speakTimer = setTimeout(() => {
-          try {
-            window.speechSynthesis.cancel();
-            const wantMale = state.voiceGender === "male";
-            const activeGender = selectedVoice ? classifyGender(selectedVoice) : "unknown";
-            const baseRate = Number(state.voiceRate) || 0.92;
-            const chunks = text.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
-            chunks.forEach((chunk, idx) => {
-              const u = new SpeechSynthesisUtterance(chunk);
-              u.lang = "tr-TR";
-              if (selectedVoice) u.voice = selectedVoice;
-              const isExcl = chunk.endsWith("!");
-              const isQ = chunk.endsWith("?");
-              let pitch = 1.0;
-              if (wantMale) {
-                pitch = (activeGender === "male") ? (isExcl ? 0.98 : isQ ? 1.0 : 0.94) : (isExcl ? 0.70 : 0.66);
-              } else {
-                pitch = (activeGender === "female") ? (isExcl ? 1.06 : isQ ? 1.08 : 1.02) : (isExcl ? 1.12 : 1.08);
-              }
-              u.pitch = pitch;
-              u.rate = Math.max(0.75, Math.min(1.12, baseRate + (isExcl ? 0.02 : 0) + (idx > 0 ? -0.01 : 0)));
-              window.speechSynthesis.speak(u);
-            });
-          } catch (_) {}
-        }, 120);
+        // Robotic browser speechSynthesis intentionally disabled — natural MP3 narration only.
       }
 
       function speakEn(text) {
@@ -8981,26 +8964,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           };
 
           const speakStoryText = (txt, onDone) => {
-            if (!state.soundOn || !("speechSynthesis" in window)) {
-              if (onDone) autoTimer = setTimeout(onDone, 2200);
-              return;
-            }
-            try {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(txt);
-              u.lang = "tr-TR";
-              u.rate = speechRate;
-              if (state.voiceName) {
-                const v = (window.speechSynthesis.getVoices() || []).find(x => x.name === state.voiceName);
-                if (v) u.voice = v;
-              }
-              if (onDone) {
-                u.onend = () => { if (autoReadAll && state.curGame === "stories") autoTimer = setTimeout(onDone, 650); };
-              }
-              window.speechSynthesis.speak(u);
-            } catch (_) {
-              if (onDone) autoTimer = setTimeout(onDone, 2000);
-            }
+            if (onDone) autoTimer = setTimeout(onDone, 900);
           };
 
           const renderPage = (autoSpeak) => {
@@ -9046,7 +9010,7 @@ to { transform: translateY(6px) rotate(6deg); } }
                   const noteEl = card.querySelector(".story-audio-note");
                   if (noteEl) {
                     noteEl.style.display = "block";
-                    noteEl.textContent = `ℹ️ sesler/${st.id}.mp3 bu ortamda bulunamadı; otomatik sesle okunuyor. Doğal insan sesi için GitHub'a sesler/ klasörünü de yükleyin.`;
+                    noteEl.textContent = `ℹ️ sesler/${st.id}.mp3 bu ortamda bulunamadı. Doğal kadın sesini dinlemek için GitHub'a sesler/ klasörünü yükleyin.`;
                   }
                   autoReadAll = true;
                   const advance = () => {
@@ -9155,10 +9119,14 @@ to { transform: translateY(6px) rotate(6deg); } }
 
           const ctrlBar = document.createElement("div"); ctrlBar.className = "d3d-controls";
           const bLeft = document.createElement("button"); bLeft.type = "button"; bLeft.className = "d3d-steer-btn"; bLeft.textContent = "⬅️ SOL";
-          const bGyro = document.createElement("button"); bGyro.type = "button"; bGyro.className = "tool-chip"; bGyro.textContent = "📱 Eğimle Direksiyon";
+          const bGyro = document.createElement("button"); bGyro.type = "button"; bGyro.className = "tool-chip d3d-gyro-btn"; bGyro.textContent = "📱 Eğimle Direksiyon";
           const bBoost = document.createElement("button"); bBoost.type = "button"; bBoost.className = "d3d-boost-btn"; bBoost.textContent = "🚀 TURBO";
           const bRight = document.createElement("button"); bRight.type = "button"; bRight.className = "d3d-steer-btn"; bRight.textContent = "SAĞ ➡️";
-          ctrlBar.append(bLeft, bGyro, bBoost, bRight);
+          const ctrlTop = document.createElement("div"); ctrlTop.className = "d3d-ctrl-top";
+          ctrlTop.append(bLeft, bGyro, bRight);
+          const ctrlBot = document.createElement("div"); ctrlBot.className = "d3d-ctrl-bot";
+          ctrlBot.append(bBoost);
+          ctrlBar.append(ctrlTop, ctrlBot);
 
           const tiltInfo = document.createElement("div");
           tiltInfo.style.cssText = "font-size:13px;font-weight:800;color:#0369a1;min-height:18px;text-align:center;";
@@ -9180,7 +9148,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           let entities = []; // { z: 0..1 (1=horizon, 0=player), x: -1..1, kind: 'car'|'star'|'boost', col }
           let roadScroll = 0;
           let finished = false;
-          let rafId = null;
+          let rafId = null, retryTimer = null;
 
           const carCols = ["#ef4444", "#22c55e", "#a855f7", "#f59e0b", "#0ea5e9", "#ec4899"];
           const onOrient = (e) => {
@@ -9251,8 +9219,14 @@ to { transform: translateY(6px) rotate(6deg); } }
           window.addEventListener("keydown", onKeyDown);
           window.addEventListener("keyup", onKeyUp);
 
+          const isDriveActive = () => {
+            const sp = $("screen-play");
+            return !finished && state.curGame === "drive3d" && sp && sp.classList.contains("active") && document.body.contains(cv);
+          };
           const cleanup = () => {
-            if (rafId) cancelAnimationFrame(rafId);
+            finished = true;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
             window.removeEventListener("deviceorientation", onOrient);
             window.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("keyup", onKeyUp);
@@ -9432,7 +9406,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           };
 
           const tick = () => {
-            if (state.curGame !== "drive3d" || finished) { cleanup(); return; }
+            if (!isDriveActive()) { cleanup(); return; }
             const dt = 0.016;
             const targetSpd = keyBoost ? maxSpd * 1.28 : maxSpd * 0.85;
             speed += (targetSpd - speed) * 0.08;
@@ -9473,10 +9447,10 @@ to { transform: translateY(6px) rotate(6deg); } }
                     lives--; invuln = 1.6; speed = maxSpd * 0.45; sfx.bad();
                     entities.splice(i, 1);
                     if (lives <= 0) {
-                      finished = true; cleanup();
+                      cleanup();
                       fb("💥 Kaza yaptın! Hadi tekrar deneyelim!");
                       speak("Olsun, bir daha deneyelim.", "retry");
-                      setTimeout(() => { if (state.curGame === "drive3d") startGame("drive3d", t, state.endless); }, 1100);
+                      retryTimer = setTimeout(() => { retryTimer = null; const sp = $("screen-play"); if (state.curGame === "drive3d" && sp && sp.classList.contains("active") && document.body.contains(cv)) startGame("drive3d", t, state.endless); }, 1100);
                       return;
                     }
                     continue;
@@ -9494,7 +9468,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             drawScene();
 
             if (dist >= targetDist) {
-              finished = true; cleanup();
+              cleanup();
               sfx.ok(); confetti(24);
               fb(`🏆 Yarışı tamamladın! ${stars} yıldız topladın!`);
               speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
