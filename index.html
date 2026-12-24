@@ -1997,6 +1997,84 @@ to { transform: translateY(6px) rotate(6deg); } }
       background: #16a34a; color: #fff; border-color: #14532d;
     }
 
+    /* 44. 3D Magic Draw */
+    .m3d-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px;
+      width: 100%; max-width: 960px; margin: 0 auto 10px; align-items: stretch;
+    }
+    @media (max-width: 720px) { .m3d-layout { grid-template-columns: 1fr; } }
+    .m3d-panel {
+      background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 22px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      box-shadow: 0 6px 0 rgba(15,23,42,0.08);
+    }
+    .m3d-panel.view {
+      background: radial-gradient(circle at 50% 35%, #e0f2fe 0%, #bae6fd 52%, #93c5fd 100%);
+      border-color: #38bdf8;
+    }
+    .m3d-title { font-size: 13px; font-weight: 900; color: #0369a1; letter-spacing: 0.2px; }
+    .m3d-pad {
+      width: 100%; max-width: 310px; aspect-ratio: 1 / 1; background: #ffffff;
+      border-radius: 16px; border: 3px solid #94a3b8; touch-action: none; cursor: crosshair; display: block;
+    }
+    .m3d-stage {
+      width: 100%; max-width: 440px; aspect-ratio: 1 / 1;
+      border-radius: 16px; border: 3px solid #0284c7; background: rgba(255,255,255,0.22);
+      touch-action: none; cursor: grab; display: block;
+    }
+    .m3d-stage:active { cursor: grabbing; }
+    .m3d-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; width: 100%; }
+    .m3d-chip {
+      padding: 6px 11px; border-radius: 999px; border: 2px solid #cbd5e1; background: #ffffff;
+      color: #0f172a; font-weight: 800; font-size: 12.5px; cursor: pointer; touch-action: manipulation;
+    }
+    .m3d-chip.active { background: #0284c7; color: #ffffff; border-color: #075985; }
+    .m3d-chip.go3d { background: linear-gradient(180deg, #f59e0b 0%, #ea580c 100%); color: #fff; border-color: #c2410c; font-size: 14px; padding: 8px 16px; }
+    .m3d-slider-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #0c4a6e; }
+    .m3d-slider-wrap input[type="range"] { width: 105px; accent-color: #0284c7; }
+    .m3d-swatch {
+      width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #cbd5e1; cursor: pointer; padding: 0;
+    }
+    .m3d-swatch.active { border-color: #0f172a; transform: scale(1.16); box-shadow: 0 0 0 2px #fff inset; }
+    /* 45-46. 3D Cube Builder & 3D Shape Explorer */
+    .c3d-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      width: 100%; max-width: 980px; margin: 0 auto 12px;
+    }
+    .c3d-canvas {
+      width: 100%; max-width: 920px; aspect-ratio: 4 / 3;
+      border-radius: 22px; border: 4px solid #fb923c;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 58%, #dcfce7 100%);
+      box-shadow: 0 8px 0 rgba(234,88,12,0.18);
+      touch-action: none; cursor: grab; display: block;
+    }
+    .c3d-canvas.shape-bg {
+      border-color: #a855f7;
+      background: radial-gradient(circle at 50% 42%, #f5f3ff 0%, #ddd6fe 55%, #c4b5fd 100%);
+      box-shadow: 0 8px 0 rgba(126,34,206,0.18);
+      max-width: 440px; aspect-ratio: 1 / 1;
+    }
+    .c3d-canvas:active { cursor: grabbing; }
+    /* 47. Story Garden */
+    .story-picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; width: 100%; max-width: 920px; margin: 0 auto 14px; position: relative; z-index: 2; }
+    .story-pick-btn {
+      display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      border: 3px solid #f59e0b; background: #fffbeb; color: #92400e; font-weight: 800; font-size: 13.5px;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .story-pick-btn.active { background: #f59e0b; color: #ffffff; border-color: #b45309; }
+    .story-card {
+      width: 100%; max-width: 680px; margin: 0 auto 12px; padding: 18px 20px;
+      border-radius: 26px; border: 4px solid #fbbf24;
+      background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
+      box-shadow: 0 8px 0 rgba(217,119,6,0.18); text-align: center;
+    }
+    .story-art { font-size: 64px; line-height: 1.25; margin-bottom: 10px; letter-spacing: 6px; }
+    .story-text { font-size: 20px; line-height: 1.55; font-weight: 800; color: #1e293b; margin: 0 auto 12px; max-width: 580px; }
+    .story-page-info { font-size: 13px; font-weight: 900; color: #b45309; margin-bottom: 8px; }
+    .story-moral { font-size: 15px; font-weight: 900; color: #15803d; background: #dcfce7; border: 2px solid #86efac; border-radius: 14px; padding: 8px 12px; margin-top: 8px; }
+    .story-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+    @media (max-width: 540px) { .story-art { font-size: 48px; } .story-text { font-size: 17px; } }
   </style>
 </head>
 <body>
@@ -2014,7 +2092,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <button class="icon-btn" id="btn-map" aria-label="Harita" title="Harita">🗺️</button>
       <button class="icon-btn" id="btn-stickers" aria-label="Rozetler" title="Rozetler">🏅</button>
     </div>
-    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 660</span></div>
+    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 720</span></div>
     <div class="timer-wrap">
       <button type="button" class="math-timer-pill" id="math-timer-pill" title="Süreyi değiştirmek için dokun (Matematik sorusu sorulur)">⏱️ 45:00</button>
       <span class="timer-hint">Süreyi Değiştir</span>
@@ -2063,7 +2141,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
         </div>
-        <p class="subtitle">44 Farklı Oyun • 5 Zorluk Seviyesi • 660 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
+        <p class="subtitle">48 Farklı Oyun • 5 Zorluk Seviyesi • 720 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
 
         <div class="home-btns">
           <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
@@ -2075,7 +2153,7 @@ to { transform: translateY(6px) rotate(6deg); } }
     <!-- Map (16 Games x 5 Levels = 80 Stages / 240 Stars!) -->
     <section class="screen" id="screen-map">
       <div class="panel">
-        <h2 class="stage-title">Macera Haritası (44 Oyun)</h2>
+        <h2 class="stage-title">Macera Haritası (48 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-grid" id="map-grid"></div>
       </div>
@@ -2111,7 +2189,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.1.2</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.1</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2252,7 +2330,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.1.2</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.2.1</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2370,7 +2448,11 @@ to { transform: translateY(6px) rotate(6deg); } }
         { id:"rhythm",    name:"41. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
         { id:"ear",       name:"42. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
         { id:"elifba_mem",name:"43. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
-        { id:"mario",     name:"44. Süpper Maryo",      sub:"FİNAL • 65 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"magic3d",   name:"44. 3D Sihirli Çizim",  sub:"Çizdiğin şekli 3D'ye çevir & döndür!",icon:"🧊", cls:"tile-sky",    sticker:"🧊", sName:"3D Sihirbazı" },
+        { id:"cube3d",    name:"45. 3D Küp Atölyesi",   sub:"Küp koy, kır, 360° döndür & inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar" },
+        { id:"shape3d",   name:"46. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı" },
+        { id:"stories",   name:"47. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi" },
+        { id:"mario",     name:"48. Süpper Maryo",      sub:"FİNAL • 71 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2542,7 +2624,10 @@ to { transform: translateY(6px) rotate(6deg); } }
           if (!p || typeof p !== "object") return {};
           if (!Array.isArray(p.stars) || !p.stars[0] || p.stars[0].length !== 5) return {};
           if (p.stars.length === 43) p.stars.splice(13, 0, [0,0,0,0,0]);
-          if (p.stars.length !== 44) return {};
+          if (p.stars.length === 44) p.stars.splice(43, 0, [0,0,0,0,0]);
+          if (p.stars.length === 45) p.stars.splice(44, 0, [0,0,0,0,0], [0,0,0,0,0]);
+          if (p.stars.length === 47) p.stars.splice(46, 0, [0,0,0,0,0]);
+          if (p.stars.length !== 48) return {};
           p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
           if (typeof p.kidName === "string") p.kidName = p.kidName.slice(0, 24);
           else p.kidName = "";
@@ -2861,7 +2946,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         const rem = Math.max(0, req - cur);
         const f = $("mario-lock-fill"), st = $("mario-lock-stats"), ds = $("mario-lock-desc");
         if (f) f.style.width = `${pct}%`;
-        if (ds) ds.textContent = `Süpper Maryo Final Oyununu açmak için 43 oyundaki en yüksek yıldızlarının %50'sini (${req} / ${maxU}) toplamalısın!`;
+        if (ds) ds.textContent = `Süpper Maryo Final Oyununu açmak için 47 oyundaki en yüksek yıldızlarının %50'sini (${req} / ${maxU}) toplamalısın!`;
         if (st) st.textContent = `⭐ ${cur} / ${req} yıldız (%${pct}) • Kalan: ${rem} yıldız`;
         if ($("mario-lock-modal")) $("mario-lock-modal").classList.add("open");
         sfx.bad();
@@ -2974,7 +3059,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
-        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
+        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
       }
 
@@ -8067,6 +8152,1155 @@ to { transform: translateY(6px) rotate(6deg); } }
           }, 3000);
         }
 
+        // 44. 3D MAGIC DRAW (DRAW -> EXTRUDE TO INTERACTIVE 3D!)
+        else if (g === "magic3d") {
+          const gridRes = [20, 24, 26, 28, 32][t];
+          const allPalette = [
+            "#ef4444","#f97316","#facc15","#22c55e","#0ea5e9","#a855f7",
+            "#ec4899","#14b8a6","#2563eb","#92400e","#64748b","#0f172a"
+          ];
+          const palCols = allPalette.slice(0, [6, 8, 10, 12, 12][t]);
+          const allShapes = [
+            { id:"star",  lbl:"⭐ Yıldız" },
+            { id:"heart", lbl:"❤️ Kalp" },
+            { id:"house", lbl:"🏠 Ev" },
+            { id:"crown", lbl:"👑 Taç" },
+            { id:"bolt",  lbl:"⚡ Şimşek" },
+            { id:"dino",  lbl:"🦖 Dino" },
+            { id:"car",   lbl:"🚗 Araba" }
+          ];
+          const shapes = allShapes.slice(0, [3, 5, 7, 7, 7][t]);
+          const hints = [
+            "Şekle dokun veya çiz, sonra 3D Yap butonuna bas!",
+            "Çizimini 3 boyutlu yap, kalınlığını değiştir!",
+            "Gökkuşağı efekti açıldı! Parmağınla 360° çevir!",
+            "Kristal parıltısı ve yakınlaştırma açık!",
+            "Tam 3D Stüdyo! Çiz, çevir ve PNG olarak kaydet!"
+          ];
+          setHeader("3D Sihirli Çizim", hints[t] || hints[0], badge);
+          if (state.round === 0) speak(`3D sihirli çizim açıldı${kidTag()}! Şeklini çiz ve üç boyuta çevir!`);
+
+          const layout = document.createElement("div"); layout.className = "m3d-layout";
+
+          // LEFT PANEL: 2D Sketch Pad
+          const left = document.createElement("div"); left.className = "m3d-panel";
+          const lTitle = document.createElement("div"); lTitle.className = "m3d-title";
+          lTitle.textContent = "✏️ 1. Şekil Çiz veya Seç";
+          const pad = document.createElement("canvas"); pad.width = 280; pad.height = 280; pad.className = "m3d-pad";
+          const pctx = pad.getContext("2d");
+          pctx.fillStyle = "#ffffff"; pctx.fillRect(0, 0, pad.width, pad.height);
+
+          let brushCol = palCols[0];
+          let padDown = false;
+          let padHist = [];
+          const pushPad = () => {
+            try { padHist.push(pctx.getImageData(0, 0, pad.width, pad.height)); if (padHist.length > 10) padHist.shift(); } catch (_) {}
+          };
+          const getPadPos = (ev) => {
+            const r = pad.getBoundingClientRect();
+            return { x: (ev.clientX - r.left) * (pad.width / r.width), y: (ev.clientY - r.top) * (pad.height / r.height) };
+          };
+          pad.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault(); pad.setPointerCapture(ev.pointerId); pushPad();
+            padDown = true;
+            const p = getPadPos(ev);
+            pctx.beginPath(); pctx.moveTo(p.x, p.y);
+            pctx.lineCap = "round"; pctx.lineJoin = "round";
+            pctx.strokeStyle = brushCol; pctx.lineWidth = 22;
+            pctx.lineTo(p.x + 0.1, p.y + 0.1); pctx.stroke();
+          });
+          pad.addEventListener("pointermove", (ev) => {
+            if (!padDown) return; ev.preventDefault();
+            const p = getPadPos(ev); pctx.lineTo(p.x, p.y); pctx.stroke();
+          });
+          const endPad = () => { padDown = false; };
+          pad.addEventListener("pointerup", endPad);
+          pad.addEventListener("pointercancel", endPad);
+
+          const shapeRow = document.createElement("div"); shapeRow.className = "m3d-row";
+          const drawPresetShape = (id) => {
+            pushPad();
+            pctx.fillStyle = "#ffffff"; pctx.fillRect(0, 0, 280, 280);
+            pctx.fillStyle = brushCol; pctx.strokeStyle = brushCol; pctx.lineWidth = 6;
+            pctx.beginPath();
+            if (id === "star") {
+              for (let i = 0; i < 10; i++) {
+                const a = -Math.PI / 2 + i * Math.PI / 5;
+                const rad = i % 2 === 0 ? 112 : 48;
+                const x = 140 + Math.cos(a) * rad, y = 144 + Math.sin(a) * rad;
+                if (i === 0) pctx.moveTo(x, y); else pctx.lineTo(x, y);
+              }
+              pctx.closePath(); pctx.fill();
+            } else if (id === "heart") {
+              pctx.moveTo(140, 232);
+              pctx.bezierCurveTo(36, 174, 24, 68, 92, 56);
+              pctx.bezierCurveTo(122, 50, 140, 82, 140, 82);
+              pctx.bezierCurveTo(140, 82, 158, 50, 188, 56);
+              pctx.bezierCurveTo(256, 68, 244, 174, 140, 232);
+              pctx.closePath(); pctx.fill();
+            } else if (id === "house") {
+              pctx.moveTo(140, 42); pctx.lineTo(240, 128); pctx.lineTo(208, 128);
+              pctx.lineTo(208, 232); pctx.lineTo(72, 232); pctx.lineTo(72, 128); pctx.lineTo(40, 128);
+              pctx.closePath(); pctx.fill();
+              pctx.fillStyle = "#ffffff"; pctx.fillRect(118, 170, 44, 62);
+            } else if (id === "crown") {
+              pctx.moveTo(42, 212); pctx.lineTo(42, 92); pctx.lineTo(94, 148);
+              pctx.lineTo(140, 62); pctx.lineTo(186, 148); pctx.lineTo(238, 92);
+              pctx.lineTo(238, 212); pctx.closePath(); pctx.fill();
+            } else if (id === "bolt") {
+              pctx.moveTo(156, 26); pctx.lineTo(72, 154); pctx.lineTo(136, 154);
+              pctx.lineTo(116, 254); pctx.lineTo(212, 120); pctx.lineTo(148, 120);
+              pctx.closePath(); pctx.fill();
+            } else if (id === "dino") {
+              pctx.moveTo(36, 204); pctx.lineTo(92, 168); pctx.lineTo(124, 120);
+              pctx.lineTo(136, 56); pctx.lineTo(222, 56); pctx.lineTo(222, 102);
+              pctx.lineTo(174, 108); pctx.lineTo(174, 232); pctx.lineTo(136, 232);
+              pctx.lineTo(136, 196); pctx.lineTo(110, 196); pctx.lineTo(110, 232);
+              pctx.lineTo(72, 232); pctx.lineTo(72, 204); pctx.closePath(); pctx.fill();
+            } else if (id === "car") {
+              pctx.rect(34, 142, 212, 56); pctx.fill();
+              pctx.beginPath(); pctx.moveTo(74, 142); pctx.lineTo(106, 86); pctx.lineTo(176, 86); pctx.lineTo(208, 142); pctx.closePath(); pctx.fill();
+              pctx.beginPath(); pctx.arc(86, 202, 28, 0, Math.PI * 2); pctx.arc(194, 202, 28, 0, Math.PI * 2); pctx.fill();
+            }
+            rebuildVoxels();
+            tone(540, 0.06);
+          };
+          shapes.forEach(s => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "m3d-chip";
+            b.textContent = s.lbl; b.onclick = () => { sfx.tap(); drawPresetShape(s.id); };
+            shapeRow.appendChild(b);
+          });
+
+          const colRow = document.createElement("div"); colRow.className = "m3d-row";
+          palCols.forEach(c => {
+            const sw = document.createElement("button"); sw.type = "button";
+            sw.className = "m3d-swatch" + (c === brushCol ? " active" : "");
+            sw.style.background = c;
+            sw.onclick = () => {
+              brushCol = c;
+              colRow.querySelectorAll(".m3d-swatch").forEach(x => x.classList.toggle("active", x === sw));
+            };
+            colRow.appendChild(sw);
+          });
+
+          const padActRow = document.createElement("div"); padActRow.className = "m3d-row";
+          const bMake3D = document.createElement("button"); bMake3D.type = "button"; bMake3D.className = "m3d-chip go3d";
+          bMake3D.textContent = "🧊 3D Yap!";
+          const bUndoP = document.createElement("button"); bUndoP.type = "button"; bUndoP.className = "m3d-chip";
+          bUndoP.textContent = "↩️ Geri";
+          bUndoP.onclick = () => { if (padHist.length) { pctx.putImageData(padHist.pop(), 0, 0); rebuildVoxels(); } };
+          const bClrP = document.createElement("button"); bClrP.type = "button"; bClrP.className = "m3d-chip";
+          bClrP.textContent = "🗑️ Temizle";
+          bClrP.onclick = () => { pushPad(); pctx.fillStyle = "#ffffff"; pctx.fillRect(0, 0, 280, 280); voxels = []; draw3D(); };
+          padActRow.append(bMake3D, bUndoP, bClrP);
+
+          left.append(lTitle, pad, shapeRow, colRow, padActRow);
+
+          // RIGHT PANEL: Interactive Pure-Canvas 3D Renderer
+          const right = document.createElement("div"); right.className = "m3d-panel view";
+          const rTitle = document.createElement("div"); rTitle.className = "m3d-title";
+          rTitle.textContent = "🧊 2. 3D Model (Parmağınla 360° Çevir!)";
+          const stage = document.createElement("canvas"); stage.width = 440; stage.height = 440; stage.className = "m3d-stage";
+          const sctx = stage.getContext("2d");
+
+          let rotY = 0.52, rotX = -0.32, autoSpin = true, depthVal = 3, zoomVal = 1.0, styleMode = "solid";
+          let dragging = false, lastX = 0, lastY = 0;
+          let voxels = []; // {x, y, r, g, b}
+          let voxelSet = new Set();
+
+          const rebuildVoxels = () => {
+            const tmp = document.createElement("canvas");
+            tmp.width = gridRes; tmp.height = gridRes;
+            const tctx = tmp.getContext("2d");
+            tctx.fillStyle = "#ffffff"; tctx.fillRect(0, 0, gridRes, gridRes);
+            tctx.drawImage(pad, 0, 0, gridRes, gridRes);
+            const data = tctx.getImageData(0, 0, gridRes, gridRes).data;
+            voxels = []; voxelSet = new Set();
+            for (let y = 0; y < gridRes; y++) {
+              for (let x = 0; x < gridRes; x++) {
+                const i = (y * gridRes + x) * 4;
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                // Solid pixel if clearly non-white
+                if (r < 238 || g < 238 || b < 238) {
+                  voxels.push({ x, y, r, g, b });
+                  voxelSet.add(x + "," + y);
+                }
+              }
+            }
+          };
+
+          bMake3D.onclick = () => {
+            sfx.ok(); rebuildVoxels();
+            if (!voxels.length) drawPresetShape("star");
+            autoSpin = true;
+            bSpin.textContent = "⏸️ Durdur";
+            fb("🧊 Çizimin 3 boyutlu modele dönüştü! Parmağınla döndür!");
+          };
+
+          // Orbit drag
+          stage.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault(); stage.setPointerCapture(ev.pointerId);
+            dragging = true; autoSpin = false; bSpin.textContent = "🔄 Döndür";
+            lastX = ev.clientX; lastY = ev.clientY;
+          });
+          stage.addEventListener("pointermove", (ev) => {
+            if (!dragging) return; ev.preventDefault();
+            const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+            lastX = ev.clientX; lastY = ev.clientY;
+            rotY += dx * 0.013;
+            rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.013));
+          });
+          const endDrag = () => { dragging = false; };
+          stage.addEventListener("pointerup", endDrag);
+          stage.addEventListener("pointercancel", endDrag);
+
+          // Pure Canvas 3D Projection + Face Culling + Painter's Sort + Directional Lighting
+          const draw3D = () => {
+            const W = stage.width, H = stage.height;
+            sctx.clearRect(0, 0, W, H);
+            if (!voxels.length) {
+              sctx.fillStyle = "#0369a1"; sctx.font = "bold 18px system-ui, sans-serif"; sctx.textAlign = "center";
+              sctx.fillText("Soldan bir şekil çiz veya seç!", W / 2, H / 2);
+              return;
+            }
+            const cy = Math.cos(rotY), sy = Math.sin(rotY);
+            const cx = Math.cos(rotX), sx = Math.sin(rotX);
+            const half = gridRes / 2;
+            const hz = depthVal * 0.55;
+            const fov = 560 * zoomVal;
+            const dist = gridRes * 1.95;
+
+            const proj = (px, py, pz) => {
+              // rotate Y then X
+              const x1 = px * cy + pz * sy;
+              const z1 = -px * sy + pz * cy;
+              const y2 = py * cx - z1 * sx;
+              const z2 = py * sx + z1 * cx;
+              const sc = fov / (dist + z2);
+              return { x: W / 2 + x1 * sc, y: H / 2 + y2 * sc, z: z2 };
+            };
+
+            const faces = [];
+            const pushFace = (pts, baseR, baseG, baseB, shade, alpha) => {
+              const p0 = proj(pts[0][0], pts[0][1], pts[0][2]);
+              const p1 = proj(pts[1][0], pts[1][1], pts[1][2]);
+              const p2 = proj(pts[2][0], pts[2][1], pts[2][2]);
+              const p3 = proj(pts[3][0], pts[3][1], pts[3][2]);
+              // Backface culling in screen space
+              const cross = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+              if (cross <= 0) return;
+              const zAvg = (p0.z + p1.z + p2.z + p3.z) * 0.25;
+              const cr = Math.min(255, Math.max(0, Math.round(baseR * shade)));
+              const cg = Math.min(255, Math.max(0, Math.round(baseG * shade)));
+              const cb = Math.min(255, Math.max(0, Math.round(baseB * shade)));
+              faces.push({ p0, p1, p2, p3, z: zAvg, fill: `rgba(${cr},${cg},${cb},${alpha})` });
+            };
+
+            const hslToRgb = (h) => {
+              const s = 0.88, l = 0.54;
+              const c = (1 - Math.abs(2 * l - 1)) * s;
+              const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+              const m = l - c / 2;
+              let r = 0, g = 0, b = 0;
+              if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+              else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+              else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+              return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+            };
+
+            const isCrystal = styleMode === "crystal";
+            const isRainbow = styleMode === "rainbow";
+            const alpha = isCrystal ? 0.72 : 1.0;
+
+            for (let i = 0; i < voxels.length; i++) {
+              const v = voxels[i];
+              const vx = v.x - half, vy = v.y - half;
+              const x0 = vx, x1 = vx + 1, y0 = vy, y1 = vy + 1;
+              let rr = v.r, gg = v.g, bb = v.b;
+              if (isRainbow) {
+                const hue = (((v.x + v.y) / (gridRes * 2)) * 360 + (rotY * 55)) % 360;
+                [rr, gg, bb] = hslToRgb((hue + 360) % 360);
+              } else if (isCrystal) {
+                rr = Math.min(255, Math.round(rr * 0.55 + 115));
+                gg = Math.min(255, Math.round(gg * 0.55 + 150));
+                bb = Math.min(255, Math.round(bb * 0.65 + 175));
+              }
+
+              // Front (+hz) & Back (-hz)
+              pushFace([[x0,y0,hz],[x1,y0,hz],[x1,y1,hz],[x0,y1,hz]], rr, gg, bb, 1.08, alpha);
+              pushFace([[x1,y0,-hz],[x0,y0,-hz],[x0,y1,-hz],[x1,y1,-hz]], rr, gg, bb, 0.76, alpha);
+
+              // Culled Side Extrusion Walls (only where neighbor is empty!)
+              if (!voxelSet.has((v.x - 1) + "," + v.y)) {
+                pushFace([[x0,y0,-hz],[x0,y0,hz],[x0,y1,hz],[x0,y1,-hz]], rr, gg, bb, 0.68, alpha);
+              }
+              if (!voxelSet.has((v.x + 1) + "," + v.y)) {
+                pushFace([[x1,y0,hz],[x1,y0,-hz],[x1,y1,-hz],[x1,y1,hz]], rr, gg, bb, 0.86, alpha);
+              }
+              if (!voxelSet.has(v.x + "," + (v.y - 1))) {
+                pushFace([[x0,y0,-hz],[x1,y0,-hz],[x1,y0,hz],[x0,y0,hz]], rr, gg, bb, 1.22, alpha);
+              }
+              if (!voxelSet.has(v.x + "," + (v.y + 1))) {
+                pushFace([[x0,y1,hz],[x1,y1,hz],[x1,y1,-hz],[x0,y1,-hz]], rr, gg, bb, 0.56, alpha);
+              }
+            }
+
+            faces.sort((a, b) => b.z - a.z);
+            for (let i = 0; i < faces.length; i++) {
+              const f = faces[i];
+              sctx.fillStyle = f.fill;
+              sctx.beginPath();
+              sctx.moveTo(f.p0.x, f.p0.y);
+              sctx.lineTo(f.p1.x, f.p1.y);
+              sctx.lineTo(f.p2.x, f.p2.y);
+              sctx.lineTo(f.p3.x, f.p3.y);
+              sctx.closePath();
+              sctx.fill();
+              if (isCrystal) {
+                sctx.strokeStyle = "rgba(255,255,255,0.45)";
+                sctx.lineWidth = 0.8;
+                sctx.stroke();
+              }
+            }
+          };
+
+          // Controls row (tier-scaled!)
+          const ctrlRow = document.createElement("div"); ctrlRow.className = "m3d-row";
+          const bSpin = document.createElement("button"); bSpin.type = "button"; bSpin.className = "m3d-chip active";
+          bSpin.textContent = "⏸️ Durdur";
+          bSpin.onclick = () => { autoSpin = !autoSpin; bSpin.textContent = autoSpin ? "⏸️ Durdur" : "🔄 Döndür"; bSpin.classList.toggle("active", autoSpin); };
+          ctrlRow.appendChild(bSpin);
+
+          const styleBtns = [];
+          const addStyleBtn = (id, lbl) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "m3d-chip" + (id === styleMode ? " active" : "");
+            b.textContent = lbl;
+            b.onclick = () => { styleMode = id; styleBtns.forEach(x => x.classList.toggle("active", x === b)); };
+            styleBtns.push(b); ctrlRow.appendChild(b);
+          };
+          addStyleBtn("solid", "🎨 Düz");
+          if (t >= 2) addStyleBtn("rainbow", "🌈 Gökkuşağı");
+          if (t >= 3) addStyleBtn("crystal", "💎 Kristal");
+
+          if (t >= 4) {
+            const bSnap = document.createElement("button"); bSnap.type = "button"; bSnap.className = "m3d-chip";
+            bSnap.textContent = "💾 PNG";
+            bSnap.onclick = () => {
+              try {
+                const a = document.createElement("a");
+                a.download = "3d_sihirli_cizim.png";
+                a.href = stage.toDataURL("image/png");
+                a.click();
+                fb("💾 3D resim kaydedildi!");
+              } catch (_) {}
+            };
+            ctrlRow.appendChild(bSnap);
+          }
+
+          const slidersRow = document.createElement("div"); slidersRow.className = "m3d-row";
+          if (t >= 1) {
+            const dw = document.createElement("label"); dw.className = "m3d-slider-wrap";
+            dw.innerHTML = `<span>Kalınlık:</span><input type="range" min="1" max="8" step="0.5" value="3">`;
+            dw.querySelector("input").oninput = (ev) => { depthVal = Number(ev.target.value) || 3; };
+            slidersRow.appendChild(dw);
+          }
+          if (t >= 3) {
+            const zw = document.createElement("label"); zw.className = "m3d-slider-wrap";
+            zw.innerHTML = `<span>Zoom:</span><input type="range" min="0.7" max="1.45" step="0.05" value="1">`;
+            zw.querySelector("input").oninput = (ev) => { zoomVal = Number(ev.target.value) || 1; };
+            slidersRow.appendChild(zw);
+          }
+
+          right.append(rTitle, stage, ctrlRow, slidersRow);
+          layout.append(left, right);
+
+          const finishBtn = document.createElement("button");
+          finishBtn.type = "button"; finishBtn.className = "big-btn small";
+          finishBtn.textContent = "Bitir ve Yıldız Al ⭐";
+          finishBtn.style.marginTop = "6px";
+          finishBtn.onclick = () => { if (!state.locked) markCorrect(null, `🧊 Harika bir 3D tasarım yaptın${kidTag()}!`); };
+
+          body.append(layout, finishBtn);
+
+          // Start with a lively 3D star ready right away!
+          drawPresetShape("star");
+
+          let m3dRaf = null;
+          const tick3D = () => {
+            if (state.curGame !== "magic3d" || !stage.isConnected) { m3dRaf = null; return; }
+            if (autoSpin && !dragging) rotY += 0.015;
+            draw3D();
+            m3dRaf = requestAnimationFrame(tick3D);
+          };
+          m3dRaf = requestAnimationFrame(tick3D);
+        }
+
+        // 45. 3D CUBE WORKSHOP PRO (SKY-ISLAND VOXEL BUILDER STUDIO)
+        else if (g === "cube3d") {
+          const N = [5, 6, 7, 8, 9][t];
+          const maxH = [4, 5, 6, 7, 9][t];
+          const allCols = [
+            "#ef4444","#f97316","#facc15","#22c55e","#0ea5e9","#a855f7",
+            "#ec4899","#14b8a6","#92400e","#64748b","#f8fafc","#1e293b"
+          ];
+          const pal = allCols.slice(0, [6, 8, 10, 12, 12][t]);
+          let curCol = pal[0];
+          let tool = "add"; // add | del | paint
+          let rotY = 0.72, rotX = -0.46, zoom = 1.0, autoSpin = false;
+          let dragging = false, moved = false, sx = 0, sy = 0, lastX = 0, lastY = 0;
+
+          const blocks = new Map(); // "x,y,z" -> hex
+          const hist = [];
+          const pushHist = () => {
+            hist.push(new Map(blocks));
+            if (hist.length > 25) hist.shift();
+          };
+          const bKey = (x, y, z) => `${x},${y},${z}`;
+          const setBlk = (x, y, z, col) => {
+            if (x < 0 || x >= N || z < 0 || z >= N || y < 0 || y >= maxH) return;
+            blocks.set(bKey(x, y, z), col);
+          };
+
+          setHeader("3D Küp Atölyesi", "Küp koy, kır, boya! Sürükleyip 360° çevir!", badge);
+          if (state.round === 0) speak(`3D küp atölyesi açıldı${kidTag()}! Hayalindeki 3 boyutlu yapıyı inşa et!`);
+
+          const wrap = document.createElement("div"); wrap.className = "c3d-wrap";
+          const hud = document.createElement("div"); hud.className = "moto-hud";
+          const cntChip = document.createElement("span"); cntChip.className = "hud-chip active";
+          const szChip = document.createElement("span"); szChip.className = "hud-chip";
+          szChip.textContent = `Alan: ${N}×${N}×${maxH}`;
+          hud.append(cntChip, szChip);
+          const syncHud = () => { cntChip.textContent = `🧱 Küp: ${blocks.size}`; };
+
+          const cv = document.createElement("canvas"); cv.width = 960; cv.height = 680; cv.className = "c3d-canvas";
+          const ctx = cv.getContext("2d");
+
+          const loadPreset = (kind) => {
+            pushHist();
+            blocks.clear();
+            const mid = Math.floor(N / 2);
+            if (kind === "castle") {
+              for (let x = mid - 2; x <= mid + 2; x++) {
+                if (x < 0 || x >= N) continue;
+                setBlk(x, 0, mid - 2 >= 0 ? mid - 2 : 0, "#94a3b8");
+                setBlk(x, 0, mid + 2 < N ? mid + 2 : N - 1, "#94a3b8");
+              }
+              const corners = [[mid-2,mid-2],[mid+2,mid-2],[mid-2,mid+2],[mid+2,mid+2]];
+              corners.forEach(([cx, cz]) => {
+                if (cx < 0 || cx >= N || cz < 0 || cz >= N) return;
+                for (let y = 0; y < Math.min(maxH, 3); y++) setBlk(cx, y, cz, y === 2 ? "#ef4444" : "#cbd5e1");
+                if (maxH >= 4) setBlk(cx, 3, cz, "#facc15");
+              });
+              setBlk(mid, 0, mid, "#f97316"); setBlk(mid, 1, mid, "#facc15");
+              if (maxH >= 3) setBlk(mid, 2, mid, "#0ea5e9");
+            } else if (kind === "house") {
+              for (let x = mid - 1; x <= mid + 1; x++) for (let z = mid - 1; z <= mid + 1; z++) {
+                setBlk(x, 0, z, "#f97316"); setBlk(x, 1, z, "#facc15");
+              }
+              for (let x = mid - 1; x <= mid + 1; x++) setBlk(x, 2, mid, "#ef4444");
+              setBlk(mid, 0, mid + 1, "#92400e");
+              setBlk(mid - 1, 1, mid + 1, "#0ea5e9"); setBlk(mid + 1, 1, mid + 1, "#0ea5e9");
+            } else if (kind === "tree") {
+              setBlk(mid, 0, mid, "#92400e"); setBlk(mid, 1, mid, "#92400e");
+              for (let x = mid - 1; x <= mid + 1; x++) for (let z = mid - 1; z <= mid + 1; z++) setBlk(x, 2, z, "#22c55e");
+              setBlk(mid, 3, mid, "#16a34a");
+              setBlk(mid - 1, 2, mid + 1, "#ef4444"); setBlk(mid + 1, 2, mid, "#ef4444");
+            } else if (kind === "dino") {
+              setBlk(mid - 1, 0, mid, "#22c55e"); setBlk(mid + 1, 0, mid, "#22c55e");
+              setBlk(mid - 1, 1, mid, "#22c55e"); setBlk(mid, 1, mid, "#22c55e"); setBlk(mid + 1, 1, mid, "#22c55e");
+              setBlk(mid + 1, 2, mid, "#16a34a"); setBlk(mid + 2, 2, mid, "#22c55e");
+              setBlk(mid + 1, 3, mid, "#facc15");
+              setBlk(mid - 2, 1, mid, "#16a34a");
+            } else if (kind === "car") {
+              setBlk(mid - 1, 0, mid - 1, "#1e293b"); setBlk(mid + 1, 0, mid - 1, "#1e293b");
+              setBlk(mid - 1, 0, mid + 1, "#1e293b"); setBlk(mid + 1, 0, mid + 1, "#1e293b");
+              for (let x = mid - 2; x <= mid + 2; x++) for (let z = mid - 1; z <= mid + 1; z++) setBlk(x, 1, z, "#ef4444");
+              for (let x = mid - 1; x <= mid + 1; x++) setBlk(x, 2, mid, "#0ea5e9");
+            } else if (kind === "bridge") {
+              for (let x = Math.max(0, mid - 2); x <= Math.min(N - 1, mid + 2); x++) {
+                setBlk(x, 0, mid, "#92400e");
+                setBlk(x, 1, mid, x === mid ? "#facc15" : (Math.abs(x - mid) === 1 ? "#f97316" : "#ef4444"));
+              }
+              setBlk(mid, 0, mid - 1, "#0ea5e9"); setBlk(mid, 0, mid + 1, "#0ea5e9");
+            } else if (kind === "rocket") {
+              setBlk(mid - 1, 0, mid, "#f97316"); setBlk(mid + 1, 0, mid, "#f97316");
+              setBlk(mid, 0, mid - 1, "#f97316"); setBlk(mid, 0, mid + 1, "#f97316");
+              setBlk(mid, 0, mid, "#facc15");
+              for (let y = 1; y < Math.min(maxH - 1, 5); y++) setBlk(mid, y, mid, y === 2 ? "#0ea5e9" : "#f8fafc");
+              setBlk(mid, Math.min(maxH - 1, 5), mid, "#ef4444");
+            } else if (kind === "robot") {
+              setBlk(mid - 1, 0, mid, "#64748b"); setBlk(mid + 1, 0, mid, "#64748b");
+              setBlk(mid - 1, 1, mid, "#64748b"); setBlk(mid + 1, 1, mid, "#64748b");
+              for (let x = mid - 1; x <= mid + 1; x++) setBlk(x, 2, mid, "#0ea5e9");
+              setBlk(mid - 2, 2, mid, "#facc15"); setBlk(mid + 2, 2, mid, "#facc15");
+              setBlk(mid, 3, mid, "#0ea5e9");
+              setBlk(mid, 4, mid, "#f8fafc");
+              setBlk(mid, 5, mid, "#ef4444");
+            }
+            syncHud();
+          };
+
+          const hexRgb = (h) => {
+            const s = h.replace("#", "");
+            return [parseInt(s.slice(0,2),16)||0, parseInt(s.slice(2,4),16)||0, parseInt(s.slice(4,6),16)||0];
+          };
+
+          let hitQuads = [];
+
+          const drawScene = () => {
+            const W = cv.width, H = cv.height;
+            ctx.clearRect(0, 0, W, H);
+            const cy = Math.cos(rotY), sy = Math.sin(rotY);
+            const cx = Math.cos(rotX), sx = Math.sin(rotX);
+            const half = N / 2;
+            const unit = (Math.min(W, H) * 0.56 / N) * zoom;
+            const fov = 780;
+            const dist = 560;
+
+            const proj = (px, py, pz) => {
+              const x0 = (px - half) * unit;
+              const y0 = -(py - 1.25) * unit;
+              const z0 = (pz - half) * unit;
+              const x1 = x0 * cy + z0 * sy;
+              const z1 = -x0 * sy + z0 * cy;
+              const y2 = y0 * cx - z1 * sx;
+              const z2 = y0 * sx + z1 * cx;
+              const sc = fov / (dist + z2);
+              return { x: W / 2 + x1 * sc, y: H / 2 + y2 * sc, z: z2 };
+            };
+
+            const quads = [];
+            const pushQuad = (pts3, col, shade, meta, strokeCol) => {
+              const ps = pts3.map(p => proj(p[0], p[1], p[2]));
+              const cross = (ps[1].x - ps[0].x) * (ps[2].y - ps[0].y) - (ps[1].y - ps[0].y) * (ps[2].x - ps[0].x);
+              if (cross <= 0) return;
+              const zAvg = (ps[0].z + ps[1].z + ps[2].z + ps[3].z) * 0.25;
+              const [r, g, b] = hexRgb(col);
+              const fill = `rgb(${Math.min(255,Math.round(r*shade))},${Math.min(255,Math.round(g*shade))},${Math.min(255,Math.round(b*shade))})`;
+              quads.push({ ps, z: zAvg, fill, stroke: strokeCol || "rgba(15,23,42,0.2)", meta });
+            };
+
+            // Thick floating earthy island skirt + solid bottom face (looks great upside down at 360°!)
+            const sk = -0.48;
+            pushQuad([[0,sk,N],[N,sk,N],[N,0,N],[0,0,N]], "#92400e", 0.92, null, "rgba(69,26,3,0.35)");
+            pushQuad([[N,sk,0],[0,sk,0],[0,0,0],[N,0,0]], "#92400e", 0.72, null, "rgba(69,26,3,0.35)");
+            pushQuad([[N,sk,N],[N,sk,0],[N,0,0],[N,0,N]], "#92400e", 0.84, null, "rgba(69,26,3,0.35)");
+            pushQuad([[0,sk,0],[0,sk,N],[0,0,N],[0,0,0]], "#92400e", 0.65, null, "rgba(69,26,3,0.35)");
+            pushQuad([[0,sk,0],[N,sk,0],[N,sk,N],[0,sk,N]], "#78350f", 0.68, null, "rgba(69,26,3,0.4)");
+
+            // Ground tiles (y = 0)
+            for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
+              const gcol = (x + z) % 2 === 0 ? "#86efac" : "#4ade80";
+              pushQuad([[x,0,z],[x,0,z+1],[x+1,0,z+1],[x+1,0,z]], gcol, 1.0, { kind:"ground", x, y:0, z, nx:0, ny:1, nz:0 }, "rgba(22,163,74,0.25)");
+            }
+
+            // Voxel cubes with subtle highlight & crisp shading
+            blocks.forEach((col, k) => {
+              const [x, y, z] = k.split(",").map(Number);
+              if (!blocks.has(bKey(x, y + 1, z)))
+                pushQuad([[x,y+1,z],[x,y+1,z+1],[x+1,y+1,z+1],[x+1,y+1,z]], col, 1.16, { kind:"cube", x, y, z, nx:0, ny:1, nz:0 });
+              if (!blocks.has(bKey(x, y - 1, z)))
+                pushQuad([[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]], col, 0.54, { kind:"cube", x, y, z, nx:0, ny:-1, nz:0 });
+              if (!blocks.has(bKey(x, y, z + 1)))
+                pushQuad([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]], col, 0.94, { kind:"cube", x, y, z, nx:0, ny:0, nz:1 });
+              if (!blocks.has(bKey(x, y, z - 1)))
+                pushQuad([[x+1,y,z],[x,y,z],[x,y+1,z],[x+1,y+1,z]], col, 0.72, { kind:"cube", x, y, z, nx:0, ny:0, nz:-1 });
+              if (!blocks.has(bKey(x + 1, y, z)))
+                pushQuad([[x+1,y,z+1],[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1]], col, 0.85, { kind:"cube", x, y, z, nx:1, ny:0, nz:0 });
+              if (!blocks.has(bKey(x - 1, y, z)))
+                pushQuad([[x,y,z],[x,y,z+1],[x,y+1,z+1],[x,y+1,z]], col, 0.64, { kind:"cube", x, y, z, nx:-1, ny:0, nz:0 });
+            });
+
+            quads.sort((a, b) => b.z - a.z);
+            hitQuads = quads;
+            for (let i = 0; i < quads.length; i++) {
+              const q = quads[i];
+              ctx.fillStyle = q.fill;
+              ctx.strokeStyle = q.stroke;
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(q.ps[0].x, q.ps[0].y);
+              ctx.lineTo(q.ps[1].x, q.ps[1].y);
+              ctx.lineTo(q.ps[2].x, q.ps[2].y);
+              ctx.lineTo(q.ps[3].x, q.ps[3].y);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            }
+          };
+
+          const ptInQuad = (px, py, ps) => {
+            let inside = false;
+            for (let i = 0, j = 3; i < 4; j = i++) {
+              const xi = ps[i].x, yi = ps[i].y, xj = ps[j].x, yj = ps[j].y;
+              const inter = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-6) + xi);
+              if (inter) inside = !inside;
+            }
+            return inside;
+          };
+
+          cv.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
+            dragging = true; moved = false; sx = lastX = ev.clientX; sy = lastY = ev.clientY;
+          });
+          cv.addEventListener("pointermove", (ev) => {
+            if (!dragging) return; ev.preventDefault();
+            const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+            if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 7) { moved = true; autoSpin = false; if (bSpin) bSpin.classList.remove("active"); }
+            lastX = ev.clientX; lastY = ev.clientY;
+            rotY += dx * 0.012;
+            rotX = rotX - dy * 0.012; // Full unrestricted 360° orbit (above & underneath!)
+          });
+          cv.addEventListener("pointerup", (ev) => {
+            if (!dragging) return;
+            dragging = false;
+            if (!moved) {
+              const r = cv.getBoundingClientRect();
+              const px = (ev.clientX - r.left) * (cv.width / r.width);
+              const py = (ev.clientY - r.top) * (cv.height / r.height);
+              for (let i = hitQuads.length - 1; i >= 0; i--) {
+                const q = hitQuads[i];
+                if (!q.meta) continue;
+                if (ptInQuad(px, py, q.ps)) {
+                  const m = q.meta;
+                  pushHist();
+                  if (tool === "del") {
+                    if (m.kind === "cube") { blocks.delete(bKey(m.x, m.y, m.z)); tone(260, 0.05); }
+                  } else if (tool === "paint") {
+                    if (m.kind === "cube") { blocks.set(bKey(m.x, m.y, m.z), curCol); tone(620, 0.05); }
+                  } else {
+                    if (m.kind === "ground") setBlk(m.x, 0, m.z, curCol);
+                    else setBlk(m.x + m.nx, m.y + m.ny, m.z + m.nz, curCol);
+                    tone(520, 0.05);
+                  }
+                  syncHud();
+                  break;
+                }
+              }
+            }
+          });
+          cv.addEventListener("pointercancel", () => { dragging = false; });
+
+          const toolRow = document.createElement("div"); toolRow.className = "m3d-row";
+          const toolBtns = [];
+          const setTool = (id) => {
+            tool = id;
+            toolBtns.forEach(o => o.el.classList.toggle("active", o.id === id));
+          };
+          const mkTBtn = (id, lbl) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "m3d-chip" + (id === tool ? " active" : "");
+            b.textContent = lbl; b.onclick = () => { sfx.tap(); setTool(id); };
+            toolBtns.push({ id, el: b }); toolRow.appendChild(b);
+          };
+          mkTBtn("add", "🧱 Koy");
+          mkTBtn("del", "💥 Kır");
+          if (t >= 2) mkTBtn("paint", "🎨 Boya");
+
+          const bUndo = document.createElement("button"); bUndo.type="button"; bUndo.className="m3d-chip"; bUndo.textContent="↩️ Geri";
+          bUndo.onclick = () => {
+            if (!hist.length) return;
+            const prev = hist.pop(); blocks.clear(); prev.forEach((v, k) => blocks.set(k, v)); syncHud(); tone(320, 0.05);
+          };
+          const bSpin = document.createElement("button"); bSpin.type="button"; bSpin.className="m3d-chip"; bSpin.textContent="🔄 Oto-Dön";
+          bSpin.onclick = () => { autoSpin = !autoSpin; bSpin.classList.toggle("active", autoSpin); };
+          const bClrC = document.createElement("button"); bClrC.type="button"; bClrC.className="m3d-chip"; bClrC.textContent="🧹 Temizle";
+          bClrC.onclick = () => { pushHist(); blocks.clear(); syncHud(); tone(240, 0.05); };
+          toolRow.append(bUndo, bSpin, bClrC);
+
+          if (t >= 4) {
+            const bPng = document.createElement("button"); bPng.type="button"; bPng.className="m3d-chip"; bPng.textContent="💾 PNG";
+            bPng.onclick = () => { try { const a=document.createElement("a"); a.download="3d_kup_atolyesi.png"; a.href=cv.toDataURL("image/png"); a.click(); fb("💾 Yapın kaydedildi!"); } catch(_){} };
+            toolRow.appendChild(bPng);
+          }
+
+          const presetRow = document.createElement("div"); presetRow.className = "m3d-row";
+          const presets = [
+            { id:"house", lbl:"🏠 Ev" },
+            { id:"castle", lbl:"🏰 Kale" },
+            ...(t >= 1 ? [{ id:"tree", lbl:"🌳 Ağaç" }, { id:"car", lbl:"🚗 Araba" }] : []),
+            ...(t >= 2 ? [{ id:"dino", lbl:"🦖 Dino" }, { id:"bridge", lbl:"🌈 Köprü" }] : []),
+            ...(t >= 3 ? [{ id:"rocket", lbl:"🚀 Roket" }] : []),
+            ...(t >= 4 ? [{ id:"robot", lbl:"🤖 Robot" }] : [])
+          ];
+          presets.forEach(pr => {
+            const b = document.createElement("button"); b.type="button"; b.className="m3d-chip"; b.textContent=pr.lbl;
+            b.onclick = () => { sfx.tap(); loadPreset(pr.id); };
+            presetRow.appendChild(b);
+          });
+          if (t >= 3) {
+            [["İzo",0.72,-0.46],["Ön",0.0,-0.22],["Üst",0.0,-1.18]].forEach(([lbl, ry, rx]) => {
+              const b = document.createElement("button"); b.type="button"; b.className="m3d-chip";
+              b.style.cssText = "border-color:#0284c7;color:#0369a1;";
+              b.textContent = "📷 " + lbl;
+              b.onclick = () => { autoSpin=false; bSpin.classList.remove("active"); rotY=ry; rotX=rx; };
+              presetRow.appendChild(b);
+            });
+          }
+
+          const colRow = document.createElement("div"); colRow.className = "m3d-row";
+          pal.forEach(c => {
+            const sw = document.createElement("button"); sw.type="button";
+            sw.className = "m3d-swatch" + (c === curCol ? " active" : "");
+            sw.style.background = c;
+            sw.onclick = () => {
+              curCol = c;
+              if (tool === "del") setTool("add");
+              colRow.querySelectorAll(".m3d-swatch").forEach(x => x.classList.toggle("active", x === sw));
+            };
+            colRow.appendChild(sw);
+          });
+          if (t >= 3) {
+            const zw = document.createElement("label"); zw.className = "m3d-slider-wrap";
+            zw.innerHTML = `<span>Zoom:</span><input type="range" min="0.72" max="1.45" step="0.05" value="1">`;
+            zw.querySelector("input").oninput = (ev) => { zoom = Number(ev.target.value) || 1; };
+            colRow.appendChild(zw);
+          }
+
+          const finishBtn = document.createElement("button");
+          finishBtn.type="button"; finishBtn.className="big-btn small";
+          finishBtn.textContent="Bitir ve Yıldız Al ⭐";
+          finishBtn.onclick = () => { if (!state.locked) markCorrect(null, `🧱 Müthiş bir 3D yapı yaptın${kidTag()}!`); };
+
+          wrap.append(hud, cv, toolRow, presetRow, colRow, finishBtn);
+          body.append(wrap);
+
+          loadPreset(t >= 1 ? "castle" : "house");
+          const tick = () => {
+            if (state.curGame !== "cube3d" || !cv.isConnected) return;
+            if (autoSpin && !dragging) rotY += 0.011;
+            drawScene();
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+
+        // 46. 3D SHAPE EXPLORER (ROTATING GEOMETRIC SOLIDS QUIZ)
+        else if (g === "shape3d") {
+          const SHAPES = [
+            { id:"cube", name:"Küp", ico:"🎲", faces:6, corners:8, edges:12, color:"#38bdf8",
+              verts:[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+              quads:[[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[3,7,6,2],[0,1,5,4]] },
+            { id:"pyramid", name:"Piramit", ico:"🔺", faces:5, corners:5, edges:8, color:"#f59e0b",
+              verts:[[-1,-0.8,-1],[1,-0.8,-1],[1,-0.8,1],[-1,-0.8,1],[0,1.25,0]],
+              quads:[[0,1,2,3],[3,2,4],[2,1,4],[1,0,4],[0,3,4]] },
+            { id:"box", name:"Dikdörtgen Prizma", ico:"📦", faces:6, corners:8, edges:12, color:"#22c55e",
+              verts:[[-1.45,-0.75,-0.85],[1.45,-0.75,-0.85],[1.45,0.75,-0.85],[-1.45,0.75,-0.85],[-1.45,-0.75,0.85],[1.45,-0.75,0.85],[1.45,0.75,0.85],[-1.45,0.75,0.85]],
+              quads:[[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[3,7,6,2],[0,1,5,4]] },
+            { id:"octa", name:"Elmas (Oktahedron)", ico:"💎", faces:8, corners:6, edges:12, color:"#a855f7",
+              verts:[[0,1.4,0],[1.1,0,0],[0,0,1.1],[-1.1,0,0],[0,0,-1.1],[0,-1.4,0]],
+              quads:[[0,2,1],[0,1,4],[0,4,3],[0,3,2],[5,1,2],[5,4,1],[5,3,4],[5,2,3]] },
+            { id:"triprism", name:"Üçgen Prizma", ico:"⛺", faces:5, corners:6, edges:9, color:"#ec4899",
+              verts:[[-1.1,-0.8,1.1],[1.1,-0.8,1.1],[0,1.0,1.1],[-1.1,-0.8,-1.1],[1.1,-0.8,-1.1],[0,1.0,-1.1]],
+              quads:[[0,1,2],[4,3,5],[0,3,4,1],[1,4,5,2],[2,5,3,0]] },
+            { id:"hexpyr", name:"Altıgen Piramit", ico:"🏰", faces:7, corners:7, edges:12, color:"#14b8a6",
+              verts:[[1.15,-0.8,0],[0.57,-0.8,1.0],[-0.57,-0.8,1.0],[-1.15,-0.8,0],[-0.57,-0.8,-1.0],[0.57,-0.8,-1.0],[0,1.3,0]],
+              quads:[[0,1,2,3,4,5],[0,1,6],[1,2,6],[2,3,6],[3,4,6],[4,5,6],[5,0,6]] }
+          ];
+
+          const pool = SHAPES.slice(0, [2, 3, 4, 6, 6][t]);
+          const target = pick(pool);
+          let qMode = "name";
+          if (t >= 2 && Math.random() < 0.45) qMode = "faces";
+          if (t >= 3 && Math.random() < 0.4) qMode = "corners";
+          if (t >= 4 && Math.random() < 0.4) qMode = "edges";
+
+          const qText = qMode === "name" ? "Dönen bu 3D şeklin adı nedir?"
+            : (qMode === "faces" ? `Bu ${target.name} şeklinin kaç YÜZÜ var?`
+            : (qMode === "corners" ? `Bu ${target.name} şeklinin kaç KÖŞESİ var?`
+            : `Bu ${target.name} şeklinin kaç KENARI (ayrıtı) var?`));
+
+          setHeader("3D Şekil Kaşifi", `${qText} Parmağınla çevirip say!`, badge);
+          const wrap = document.createElement("div"); wrap.className = "c3d-wrap";
+          const cv = document.createElement("canvas"); cv.width = 420; cv.height = 420; cv.className = "c3d-canvas shape-bg";
+          const ctx = cv.getContext("2d");
+
+          let rotY = 0.6, rotX = -0.35, dragging = false, lastX = 0, lastY = 0, auto = true;
+          cv.addEventListener("pointerdown", (ev) => { ev.preventDefault(); cv.setPointerCapture(ev.pointerId); dragging=true; auto=false; lastX=ev.clientX; lastY=ev.clientY; });
+          cv.addEventListener("pointermove", (ev) => {
+            if (!dragging) return; ev.preventDefault();
+            rotY += (ev.clientX - lastX) * 0.015;
+            rotX = Math.max(-1.3, Math.min(1.3, rotX + (ev.clientY - lastY) * 0.015));
+            lastX = ev.clientX; lastY = ev.clientY;
+          });
+          cv.addEventListener("pointerup", () => { dragging=false; });
+          cv.addEventListener("pointercancel", () => { dragging=false; });
+
+          const hexRgb = (h) => {
+            const s = h.replace("#", "");
+            return [parseInt(s.slice(0,2),16)||0, parseInt(s.slice(2,4),16)||0, parseInt(s.slice(4,6),16)||0];
+          };
+          const [br, bg, bb] = hexRgb(target.color);
+
+          const drawShape = () => {
+            const W = cv.width, H = cv.height;
+            ctx.clearRect(0, 0, W, H);
+            const cy = Math.cos(rotY), sy = Math.sin(rotY);
+            const cx = Math.cos(rotX), sx = Math.sin(rotX);
+            const proj = (v) => {
+              const x1 = v[0] * cy + v[2] * sy;
+              const z1 = -v[0] * sy + v[2] * cy;
+              const y2 = v[1] * cx - z1 * sx;
+              const z2 = v[1] * sx + z1 * cx;
+              const sc = 420 / (4.4 + z2);
+              return { x: W/2 + x1 * sc, y: H/2 - y2 * sc, z: z2 };
+            };
+            const ps = target.verts.map(proj);
+            const drawFaces = target.quads.map(idxList => {
+              const pts = idxList.map(i => ps[i]);
+              const zAvg = pts.reduce((a, p) => a + p.z, 0) / pts.length;
+              return { pts, z: zAvg };
+            });
+            drawFaces.sort((a, b) => b.z - a.z);
+            drawFaces.forEach((f, idx) => {
+              const shade = 0.72 + (idx / Math.max(1, drawFaces.length)) * 0.42;
+              ctx.fillStyle = `rgba(${Math.min(255,Math.round(br*shade))},${Math.min(255,Math.round(bg*shade))},${Math.min(255,Math.round(bb*shade))},0.78)`;
+              ctx.strokeStyle = "#0f172a";
+              ctx.lineWidth = 3;
+              ctx.lineJoin = "round";
+              ctx.beginPath();
+              f.pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            });
+            // Highlight requested geometry feature clearly!
+            if (qMode === "edges") {
+              const drawn = new Set();
+              target.quads.forEach(idxList => {
+                for (let k = 0; k < idxList.length; k++) {
+                  const a = idxList[k], b = idxList[(k + 1) % idxList.length];
+                  const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+                  if (drawn.has(key)) continue;
+                  drawn.add(key);
+                  const pa = ps[a], pb = ps[b];
+                  const avgZ = (pa.z + pb.z) * 0.5;
+                  ctx.save();
+                  ctx.strokeStyle = avgZ > 0.15 ? "#b45309" : "#f59e0b";
+                  ctx.lineWidth = avgZ > 0.15 ? 3 : 5;
+                  if (avgZ > 0.15) ctx.setLineDash([7, 6]);
+                  ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+                  ctx.restore();
+                }
+              });
+            }
+            // Glowing corner dots (big golden pulse when asking corners!)
+            ps.forEach(p => {
+              const isCornerQ = qMode === "corners";
+              ctx.fillStyle = isCornerQ ? "#facc15" : "#ffffff";
+              ctx.strokeStyle = isCornerQ ? "#b45309" : "#0f172a";
+              ctx.lineWidth = isCornerQ ? 3 : 2;
+              ctx.beginPath(); ctx.arc(p.x, p.y, isCornerQ ? 8.5 : 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+          };
+
+          const cg = document.createElement("div"); cg.className = "choices-grid";
+          if (qMode === "name") {
+            const nOpt = [2, 3, 4, 4, 5][t];
+            const opts = shuffle(SHAPES.filter(s => s.id !== target.id)).slice(0, nOpt - 1);
+            opts.push(target);
+            shuffle(opts).forEach(s => {
+              const b = makeVisBtn(s.name, s.ico, "");
+              b.onclick = () => { if (!state.locked) (s.id === target.id ? markCorrect(b, `🔮 Harika! Bu bir ${target.name}!`) : markWrong(b)); };
+              cg.appendChild(b);
+            });
+          } else {
+            const ans = target[qMode];
+            const vals = new Set([ans]);
+            while (vals.size < Math.min(4, [2,3,4,4,4][t] + 1)) {
+              const cand = Math.max(3, ans + (rand(5) - 2));
+              if (cand !== ans) vals.add(cand);
+            }
+            shuffle(Array.from(vals)).forEach(v => {
+              const b = document.createElement("button"); b.type="button"; b.className="toy-card";
+              b.style.fontSize = "32px"; b.textContent = String(v);
+              b.onclick = () => { if (!state.locked) (v === ans ? markCorrect(b, `🔮 Süper! ${target.name}: ${ans}!`) : markWrong(b)); };
+              cg.appendChild(b);
+            });
+          }
+
+          const legend = document.createElement("div");
+          legend.style.cssText = "font-size:12.5px;font-weight:800;color:#4c1d95;background:#f3e8ff;border:2px solid #d8b4fe;border-radius:999px;padding:5px 12px;text-align:center;";
+          legend.textContent = qMode === "corners"
+            ? "🟡 Sarı noktalar = Köşe (sivri uç)"
+            : (qMode === "edges"
+              ? "🟠 Turuncu çizgiler = Kenar / Ayrıt (düz = ön, kesikli = arka)"
+              : (qMode === "faces"
+                ? "🎨 Renkli düz alanlar = Yüz"
+                : "⚪ Nokta = Köşe • ➖ Çizgi = Kenar • 🎨 Alan = Yüz"));
+          wrap.append(cv, legend, cg);
+          body.append(wrap);
+          const tick = () => {
+            if (state.curGame !== "shape3d" || !cv.isConnected) return;
+            if (auto && !dragging) rotY += 0.015;
+            drawShape();
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+
+        // 47. GRAND AUDIO STORYBOOK LIBRARY (18 FULL-LENGTH TURKISH STORIES, 144 PAGES, 54 QUESTIONS!)
+        else if (g === "stories") {
+          const STORIES = [{"id": "dino", "cat": "Macera", "title": "Cesur Dinozor Pıtır", "ico": "🦖", "pages": [{"art": "🦖 🌳 ☀️ 🌿", "text": "Çok eski zamanlarda, güneşin yaprakların arasından altın gibi süzüldüğü yemyeşil bir vadide Pıtır adında küçük, yeşil bir dinozor yaşardı. Pıtır sabahları erkenden uyanır, çiğ damlalarını sayar ve nehir kenarındaki büyük ağaçların gölgesinde oyunlar oynardı. Kalbi sevgi doluydu ama gür sesli rüzgârlardan ve loş mağaralardan biraz çekinirdi."}, {"art": "🦋 🌸 💨", "text": "Bir ilkbahar sabahı gökyüzü masmaviydi. Pıtır, en yakın arkadaşı rengârenk kelebek Pırıl ile çiçek bahçesinde saklambaç oynuyordu. Derken aniden serin bir rüzgâr esti. Rüzgâr o kadar hızlıydı ki, Pırıl'ı havaya kaldırıp vadinin sonundaki eski Yankı Mağarası'nın girişine doğru savurdu."}, {"art": "😢 🕸️ 🍂", "text": "Pıtır hızla koşarak mağaranın önüne ulaştı. İçeriden ince, üzgün bir ses geliyordu: 'Pıtır! Kanadım büyük bir sarmaşık yaprağının altında sıkıştı, çıkamıyorum!' Pıtır mağaranın karanlık ağzına baktı. Kalbi küt küt atıyordu; içeri girmek ona çok zor görünüyordu."}, {"art": "🌬️ 💪 💭", "text": "Bir an durdu, gözlerini kapattı ve annesinin sözünü hatırladı: 'Cesaret hiç korkmamak değildir yavrum. Korktuğun hâlde doğru olanı yapmak ve sevdiğin birine yardım edebilmektir.' Pıtır derin bir nefes aldı, küçük kuyruğunu dik tuttu ve 'Geliyorum Pırıl, hiç merak etme!' diye seslendi."}, {"art": "🦖 🪨 🕳️", "text": "Mağaranın içine adım attığında, içerisinin dışarıdan göründüğü kadar korkunç olmadığını fark etti. Tavandan sarkan parlak damlalar minik kristaller gibi ışıldıyordu. Duvarlarda şirin yosunlar vardı ve uzaktan nehrin sakin şırıltısı duyuluyordu."}, {"art": "🦋 🍃 ✨", "text": "Kısa süre sonra bir kayanın yanında Pırıl'ı gördü. Büyük bir çınar yaprağı onun mavi-turuncu kanadının üzerine düşmüştü. Pıtır çok dikkatli ve nazik bir şekilde burnuyla yaprağı kenara itti. 'İyi misin arkadaşım?' diye sordu."}, {"art": "🦋 💖 🌈", "text": "Pırıl sevinçle kanatlarını çırptı ve Pıtır'ın burnunun ucuna minik bir konuş yaptı. 'Sayende kurtuldum! Senin gibi cesur bir dostum olduğu için çok şanslıyım.' İkisi birlikte mağaradan çıkıp yeniden güneşin sıcaklığına kavuştular."}, {"art": "🎉 🦕 🌺", "text": "O akşam vadideki bütün dinozorlar, kuşlar ve tavşanlar Pıtır'ın cesaretini alkışladılar. Pıtır artık biliyordu ki, ne zaman bir arkadaşına yardım etse içindeki cesaret biraz daha büyüyecek ve korkuları küçülüp kaybolacaktı."}], "moral": "💡 Ders: Gerçek cesaret, korktuğumuzda bile iyilik ve yardım yapabilmektir.", "questions": [{"q": "Pıtır'ın en yakın arkadaşı olan kelebeğin adı neydi?", "ans": "Pırıl", "opts": ["Pırıl", "Maviş", "Zıpzıp", "Boncuk"]}, {"q": "Pırıl'ın kanadı nerede sıkıştı?", "ans": "Yankı Mağarası'nın girişinde", "opts": ["Yankı Mağarası'nın girişinde", "Denizin ortasında", "Çatı katında", "Oyuncak kutusunda"]}, {"q": "Bu masal bize en çok neyi öğretiyor?", "ans": "Korksak bile yardım etmenin cesaret olduğunu", "opts": ["Korksak bile yardım etmenin cesaret olduğunu", "Hep tek başımıza oynamamız gerektiğini", "Hızlı koşmanın en önemli şey olduğunu", "Yağmurda dışarı çıkmamayı"]}]}, {"id": "star", "cat": "Doğa & Uzay", "title": "Kaybolan Küçük Yıldız", "ico": "⭐", "pages": [{"art": "⭐ 🌙 ☁️ 🌌", "text": "Gece gökyüzünün en üst katında, yumuşacık pamuk bulutların hemen yanında Minik Yıldız yaşardı. Her akşam annesi Ay ile birlikte uyuyan çocuklara tatlı ışıklar gönderirdi. Ama Minik Yıldız çok hareketliydi; bir gece bulutların üstünde zıplarken dengesini kaybetti."}, {"art": "🌠 🌲 ⬇️", "text": "Parlak bir iz bırakarak gökyüzünden aşağı doğru süzüldü. Rüzgâr onu yavaşça taşıdı ve sessiz bir ormandaki yaşlı, kokulu bir çam ağacının en yumuşak dalına bıraktı. Minik Yıldız etrafına bakındı; yukarısı çok uzaktaydı."}, {"art": "🦉 🌳 ✨", "text": "Işığı yaprakların arasında altın gibi parlayınca, bilge Baykuş Huhu hemen yanına uçtu. 'Merhaba küçük gökyüzü yolcusu, burada ne arıyorsun?' diye sordu. Minik Yıldız üzgünce 'Yolumu kaybettim, evime nasıl döneceğim?' diye iç çekti."}, {"art": "🦌 🦊 🐇", "text": "Baykuş Huhu ormanda yaşayan dostlarına haber verdi. Kısa sürede nazik Geyik, kurnaz ama iyi kalpli Tilki ve minik Tavşan ağacın altında toplandılar. Hep birlikte 'Hiç üzülme, seni evine ulaştıracağız!' dediler."}, {"art": "🔥 🏮 🌟", "text": "Tilki yerden parlak ateşböceklerini çağırdı, Tavşan yumuşak yosunlardan bir yastık yaptı. Geyik ise güçlü boynuzlarıyla rüzgârın yönünü ölçtü. Hepsi bir ekip olarak çalışmaya başladılar."}, {"art": "🏔️ 🌬️ 🌲", "text": "Birlikte ormanın en yüksek tepesi olan Çamlıtepe'ye yürüdüler. Tepeye vardıklarında gece rüzgârı poyraz esmeye başladı. Bu, gökyüzüne giden en güçlü rüzgârdı. Minik Yıldız tepenin ucundaki çiçeğe konup dostlarına veda etti."}, {"art": "🌬️ ⭐ 🚀", "text": "'Bana yardım ettiğiniz için çok teşekkür ederim!' dedi. 'Söz veriyorum, her gece sizin ormanınıza en parlak ışığımı göndereceğim.' Güçlü rüzgâr onu nazikçe kavradı ve bulutların arasına doğru havalandırdı."}, {"art": "🌌 🦉 🦌 ❤️", "text": "Minik Yıldız evine ve annesi Ay'ın yanına güvenle kavuştu. O geceden sonra ormandaki her canlı ne zaman gökyüzüne baksa, en parlak yıldızın kendilerine göz kırptığını görüp gülümsedi."}], "moral": "💡 Ders: Yardımlaşma ve dayanışma en uzak yolları bile yakın eder.", "questions": [{"q": "Minik Yıldız gökyüzünden düşünce hangi ağaca kondu?", "ans": "Çam ağacına", "opts": ["Çam ağacına", "Elma ağacına", "Palmiyeye", "Çınar ağacına"]}, {"q": "Minik Yıldız'ı ilk gören orman dostu kimdi?", "ans": "Baykuş Huhu", "opts": ["Baykuş Huhu", "Büyük Ayı", "Kurbağa Vırak", "Kırmızı Kedi"]}, {"q": "Ormandaki hayvanlar yıldızı hangi tepeye götürdüler?", "ans": "Çamlıtepe'ye", "opts": ["Çamlıtepe'ye", "Buzul Dağı'na", "Kumsal Tepesi'ne", "Köprü Başı'na"]}]}, {"id": "car", "cat": "Günlük Yaşam", "title": "Mavi Arabanın Yolculuğu", "ico": "🚗", "pages": [{"art": "🚗 🏠 ☀️ 🛣️", "text": "Güneşli bir cumartesi sabahı, sevimli Mavi Araba garajın kapısı açılınca neşeyle korna çaldı: 'Bip bip! Bugün büyük şehir parkına gidiyoruz!' Tekerleklerini kontrol etti, farlarını parlattı ve ailesini alıp yola çıktı."}, {"art": "🚦 🔴 🛑", "text": "Biraz ilerledikten sonra geniş bir kavşağa geldiler. Tam karşıda trafik lambasının kırmızı gözü parlıyordu. Arkasındaki sabırsız yeşil kamyonet hafifçe kornaya bassa da, Mavi Araba hiç acele etmeden dur çizgisinin gerisinde durdu."}, {"art": "🚶‍♀️ 👦 🐕 🟢", "text": "O sırada yaya geçidinden el ele tutuşmuş bir anne, küçük çocuğu ve sevimli köpekleri güvenle karşıya geçtiler. Çocuk Mavi Araba'ya el salladı. Mavi Araba da nazikçe gülümseyerek farlarını kırptı."}, {"art": "🟡 🟢 🚗", "text": "Önce sarı, ardından parlak yeşil ışık yandı. Mavi Araba etrafına sağa ve sola dikkatlice baktıktan sonra yumuşacık bir şekilde hareket etti. 'Kurallara uymak hem beni hem herkesi güvende tutuyor!' diye düşündü."}, {"art": "🌧️ 🌈 🧼", "text": "Yolun ortasında kısa bir yaz yağmuru başladı. Mavi Araba sileceklerini çalıştırdı ve hızını yavaşlattı. Yağışlı yolda hızlı gitmemesi gerektiğini çok iyi biliyordu. Az sonra güneş tekrar açtı ve gökyüzünde dev bir gökkuşağı belirdi."}, {"art": "⛽ 💧 🔧", "text": "Yakıt göstergesi azalınca benzin istasyonunda mola verdi. Depo dolduruldu, camları tertemiz silindi ve lastik havaları kontrol edildi. Mavi Araba kendini şimdi taptaze hissediyordu."}, {"art": "🏞️ 🎈 🌳", "text": "Sonunda büyük parkın girişine ulaştılar. Çocuklar çimenlerde top oynuyor, rengârenk uçurtmalar gökyüzünde süzülüyordu. Mavi Araba düzgün bir park yerine çizgilerin tam arasına park etti."}, {"art": "🏆 🚗 😊", "text": "O gün şehirdeki Trafik Polisi Dede ona altın bir 'Örnek Sürücü Yıldızı' hediye etti. Mavi Araba sabrın ve dikkatin her zaman en güvenli yol olduğunu bir kez daha kanıtlamıştı."}], "moral": "💡 Ders: Sabır ve trafik kuralları hepimizin güvenliği içindir.", "questions": [{"q": "Mavi Araba cumartesi sabahı nereye gidiyordu?", "ans": "Büyük şehir parkına", "opts": ["Büyük şehir parkına", "Havaalanına", "Alışveriş merkezine", "Okul bahçesine"]}, {"q": "Yağmur başladığında Mavi Araba ne yaptı?", "ans": "Sileceklerini açıp hızını yavaşlattı", "opts": ["Sileceklerini açıp hızını yavaşlattı", "Çok hızlı sürdü", "Yolun ortasında uyudu", "Işıklarını tamamen kapattı"]}, {"q": "Trafik Polisi Dede ona ne hediye etti?", "ans": "Örnek Sürücü Yıldızı", "opts": ["Örnek Sürücü Yıldızı", "Kırmızı Şapka", "Büyük Top", "Müzik Kutusu"]}]}, {"id": "ant", "cat": "Değerler", "title": "Çalışkan Karınca ile Bal Arısı", "ico": "🐜", "pages": [{"art": "🐜 🌾 🌞 🏡", "text": "Sıcak bir yaz günü, minik Karınca Toprak kışın rahat etmek için yuvasına yiyecek taşıyordu. Her sabah gün doğarken yola çıkıyor, kendisinden büyük kırıntıları sabırla yuvasına ulaştırıyordu."}, {"art": "🌰 😓 🍂", "text": "O gün tarlanın kenarında kocaman, altın renkli bir fındık buldu. 'Harika! Bu fındık bütün ailemize yeter!' diye sevindi. İtti, çekti, yuvarlamaya çalıştı ama fındık o kadar ağırdı ki yerinden bile kıpırdamadı."}, {"art": "🐝 🌼 ✨", "text": "Tam o sırada havada neşeli bir vızıltı duyuldu. Papatyadan papatyaya konan Bal Arısı Zuzu aşağı indi. 'Merhaba Toprak! Çok yorulmuş görünüyorsun, sana yardım edebilir miyim?' diye sordu."}, {"art": "🤝 🐝 🐜", "text": "Toprak utangaçça gülümsedi: 'Teşekkür ederim ama bu fındık çok ağır.' Zuzu hemen arkadaşlarını çağırdı: 'Arı ekibi, karınca dostumuza destek zamanı!' Üç arı ve iki karınca birlikte plan yaptılar."}, {"art": "🍃 🪢 💪", "text": "Karıncalar alttan güçlü bir yaprak kaydırak yaptılar, arılar ise fındığın yanından itip dengeyi sağladılar. Hep bir ağızdan 'Bir, iki, üç, hep birlikte!' diye saydılar ve fındık kolayca kaymaya başladı."}, {"art": "🏡 🎊 🌰", "text": "Az sonra fındık karınca yuvasının kapısına güvenle ulaştı. Bütün karınca ailesi dışarı çıkıp arılara teşekkür etti. Karınca Kraliçesi 'Birlikte çalışan eller hiçbir zorluktan korkmaz!' dedi."}, {"art": "🌺 🍯 🎁", "text": "Toprak da karşılık olarak Zuzu'ya ormanın gizli yamacındaki en tatlı, güneş gören lavanta ve papatya tarlasını gösterdi. Arılar o çiçeklerden nefis bal yaptılar."}, {"art": "❤️ 🐜 🐝", "text": "Artık Toprak ve Zuzu her yaz birbirine yardım eden en yakın dostlar oldular. Çünkü paylaşarak çalışmak, en ağır yükleri bile tüy gibi hafifletir."}], "moral": "💡 Ders: İş birliği ve yardımlaşma en zor işleri bile kolaylaştırır.", "questions": [{"q": "Karınca Toprak'ın taşımakta zorlandığı şey neydi?", "ans": "Büyük bir fındık", "opts": ["Büyük bir fındık", "Küçük bir çakıl taşı", "Kırmızı bir elma", "Bir parça ekmek"]}, {"q": "Toprak'a yardım eden Bal Arısı'nın adı neydi?", "ans": "Zuzu", "opts": ["Zuzu", "Pıtır", "Bip-Bop", "Maviş"]}, {"q": "Karınca Toprak teşekkür olarak arılara ne gösterdi?", "ans": "Gizli çiçek tarlasını", "opts": ["Gizli çiçek tarlasını", "Derin mağarayı", "Büyük nehri", "Taş köprüyü"]}]}, {"id": "robot", "cat": "Bilim & Uzay", "title": "Meraklı Robot Bip-Bop", "ico": "🤖", "pages": [{"art": "🤖 🔧 💡 🏠", "text": "Küçük icat atölyesinde Bip-Bop adında gümüş renkli, güler yüzlü bir robot yaşardı. Diğer robotlar sadece verilen işleri yaparken, Bip-Bop sürekli 'Neden? Nasıl? Acaba?' diye sorular sormayı çok severdi."}, {"art": "🚀 🌌 🪐", "text": "Bir akşam atölyenin ustası ona parlak bir uzay gözlemi görevi verdi. Bip-Bop güneş enerjili minik roketine bindi, kemerini bağladı ve geri sayım başladı: 'Üç, iki, bir... Kalkış!'"}, {"art": "🌙 ⭐ 🔭", "text": "Önce Ay'ın etrafından geçti. Ay'ın yüzeyindeki kraterleri dikkatle inceledi ve defterine yuvarlak şekiller çizdi. 'Dünya ne kadar mavi ve canlı görünüyor!' diye hayranlıkla fısıldadı."}, {"art": "🪐 ✨ 📸", "text": "Biraz daha ilerleyince dev halkalı gezegen Satürn'ü gördü. Halkalarının buz ve taş parçalarından oluştuğunu keşfetti. Ekranında mutlu kalpler belirdi: 'Bilim ne kadar büyüleyici!'"}, {"art": "☀️ 🔥 🛡️", "text": "Güneş'e çok yaklaşmadan güvenli mesafede durdu ve ısısını ölçtü. Tüm verileri düzenli tablolar hâlinde kaydetti. Her yeni bilgi hafıza kartında altın bir ışık gibi parlıyordu."}, {"art": "🌍 🪂 ☁️", "text": "Görevini tamamlayıp paraşütünü açarak yavaşça Dünya'ya döndü. Bahçede merakla bekleyen çocuklar hemen etrafına toplandılar: 'Bip-Bop, uzayda neler gördün?'"}, {"art": "📚 👧 👦 🎨", "text": "Bip-Bop yıldızların haritasını açtı, gezegenlerin isimlerini tek tek anlattı ve çocuklarla birlikte kartondan küçük roketler yaptılar. Herkes soru sormanın ne kadar eğlenceli olduğunu gördü."}, {"art": "🏆 🤖 🧠", "text": "O günden sonra atölyenin kapısına kocaman bir yazı asıldı: 'Her büyük keşif, küçük bir soruyla başlar!' Bip-Bop meraklı olmaya ve her gün yeni bir şey öğrenmeye devam etti."}], "moral": "💡 Ders: Merak etmek ve soru sormak en büyük öğrenme gücüdür.", "questions": [{"q": "Bip-Bop'un en sevdiği özellik neydi?", "ans": "Meraklı olup soru sormak", "opts": ["Meraklı olup soru sormak", "Sürekli uyumak", "Hiç dışarı çıkmamak", "Oyuncak saklamak"]}, {"q": "Bip-Bop hangi halkalı gezegeni keşfetti?", "ans": "Satürn", "opts": ["Satürn", "Mars", "Merkür", "Venüs"]}, {"q": "Dünya'ya döndüğünde çocuklarla ne yaptı?", "ans": "Kartondan küçük roketler yaptı", "opts": ["Kartondan küçük roketler yaptı", "Televizyon izledi", "Yarış arabası boyadı", "Denize girdi"]}]}, {"id": "tree", "cat": "Doğa & Uzay", "title": "Konuşan Elma Ağacı", "ico": "🌳", "pages": [{"art": "🌳 🍎 🐦 ☀️", "text": "Mahallenin ortasındaki büyük parkta, gövdesi kalın ve dalları geniş yaşlı bir Elma Ağacı yaşardı. Her sabah minik serçelere yuva olur, öğle sıcağında çocuklara serin bir gölge sunardı."}, {"art": "👧 👦 ⚽ 🌿", "text": "Yaz ayları çok sıcak geçiyordu. Bir öğleden sonra top oynayan Ela ve Mert dinlenmek için ağacın altına oturdular. Yaprakların hafifçe sararıp büküldüğünü fark ettiler."}, {"art": "🌳 💧 😔", "text": "Rüzgâr yaprakların arasından fısıldadığında, sanki ağaç konuşuyordu: 'Çok susadım çocuklar, toprak kurudu.' Ela ve Mert birbirine baktı ve hemen yardıma koşmaya karar verdiler."}, {"art": "🪣 🚰 💦", "text": "Park çeşmesinden iki küçük kovayı serin suyla doldurdular. Suyu ağacın yapraklarına değil, doğrudan toprağına ve köklerine yavaşça döktüler. Toprak suyu mutlulukla emdi."}, {"art": "♻️ 🧹 🌱", "text": "Sadece sulamakla kalmadılar; ağacın etrafına atılmış kağıtları ve şişeleri toplayıp geri dönüşüm kutusuna attılar. Toprağın nefes alması için çevresini tertemiz yaptılar."}, {"art": "📅 💧 🌞", "text": "Bütün yaz boyunca her gün gelip ağacı suladılar, kuşlar için küçük bir su kabı koydular. Kısa süre içinde ağacın yaprakları yeniden yemyeşil parlamaya başladı."}, {"art": "🍎 🧺 🎉", "text": "Sonbahar geldiğinde Elma Ağacı en tatlı, en kırmızı elmalarını dallarından aşağı bıraktı. Ela ve Mert elmaları toplayıp mahalledeki komşularıyla ve arkadaşlarıyla paylaştılar."}, {"art": "🌍 ❤️ 🌳", "text": "Her lokmada doğaya iyi bakmanın ne kadar güzel olduğunu hissettiler. Çünkü ağaca verilen bir damla su ve sevgi, dünyayı daha güzel bir yuvaya dönüştürür."}], "moral": "💡 Ders: Doğayı ve ağaçları korumak hepimizin ortak görevidir.", "questions": [{"q": "Ela ve Mert ağacı nasıl iyileştirdiler?", "ans": "Köklerini sulayıp çevresini temizlediler", "opts": ["Köklerini sulayıp çevresini temizlediler", "Dallarını kestiler", "Üzerine boya sürdüler", "Başka parka gittiler"]}, {"q": "Çocuklar suyu ağacın neresine döktüler?", "ans": "Toprağına ve köklerine", "opts": ["Toprağına ve köklerine", "Yalnızca yapraklarına", "Sadece gövdesine", "Parkın bankına"]}, {"q": "Sonbaharda ağaç çocuklara ne hediye etti?", "ans": "Tatlı kırmızı elmalar", "opts": ["Tatlı kırmızı elmalar", "Mavi balonlar", "Sarı limonlar", "Altın paralar"]}]}, {"id": "cat", "cat": "Hayvanlar", "title": "Çizgili Kedi Pamuk'un Sırrı", "ico": "🐱", "pages": [{"art": "🐱 🧶 🏡 ☀️", "text": "Eski taş evin güneş alan penceresinde Pamuk adında beyaz-turuncu çizgili bir kedi yaşardı. Pamuk'un yumuşacık tüyleri, kocaman yeşil gözleri ve her sabah duyulan mutlu bir mırıltısı vardı."}, {"art": "🔍 🧺 ❓", "text": "Bir gün evdeki küçük yün yumakları tek tek kaybolmaya başladı. Mavi yumak, sarı yumak, hatta kırmızı yumak bile sepetten yok olmuştu! Anne 'Acaba bu yumakları kim alıyor?' diye şaşırdı."}, {"art": "🐱 🐾 🌿", "text": "Ertesi sabah küçük Deniz, Pamuk'u sessizce takip etti. Pamuk ağzında pembe yün yumağını taşıyarak bahçedeki eski odunluğun arkasına doğru süzülüyordu. Ayakları o kadar sessizdi ki hiç ses çıkmıyordu."}, {"art": "🐦 🐣 🧣", "text": "Deniz köşeyi dönünce gözlerine inanamadı. Meğer odunluğun köşesinde soğuktan titreyen üç küçük serçe yavrusu ve anneleri varmış! Pamuk bütün yumakları onların yuvasını yumuşak ve sıcak yapmak için taşıyormuş."}, {"art": "❤️ 😊 🏠", "text": "Deniz çok duygulandı. Koşup annesini çağırdı. Birlikte kuru yapraklar, pamuklu küçük bir battaniye parçası ve kuşlar için yem getirdiler. Yuvayı rüzgârdan koruyan güvenli bir kutu yaptılar."}, {"art": "🐱 🐦 🎶", "text": "Kuşlar sıcacık yuvada neşeyle cıvıldadılar. Pamuk ise hemen kapının önünde uzanıp onları koruyormuş gibi sessizce mırıldamaya başladı. Bazen en farklı görünen dostlar bile birbirine iyi bakabilirdi."}, {"art": "☀️ 🐥 🌳", "text": "Bahar gelip yavru kuşlar uçmayı öğrenince ilk önce Pamuk'un penceresinin önüne gelip teşekkür edercesine şarkı söylediler. Pamuk kulaklarını dikip gururla dinledi."}, {"art": "🧶 🐱 🏆", "text": "Anne o gün gülerek 'Demek evin en yardımsever dedektifi Pamuk'muş!' dedi ve ona en güzelinden yeni bir oyun yumağı hediye etti."}], "moral": "💡 Ders: Sessizce yapılan iyilikler en büyük kalplere aittir.", "questions": [{"q": "Pamuk yün yumaklarını nereye götürüyordu?", "ans": "Odunluğun arkasındaki kuş yuvasına", "opts": ["Odunluğun arkasındaki kuş yuvasına", "Çatının üstüne", "Mutfak dolabına", "Okul bahçesine"]}, {"q": "Pamuk yumakları neden taşıyordu?", "ans": "Yavru kuşların yuvasını ısıtmak için", "opts": ["Yavru kuşların yuvasını ısıtmak için", "Sadece saklamak için", "Kendi yatağını yapmak için", "Oyun oynamak için"]}, {"q": "Deniz ve annesi kuşlara ne hazırladılar?", "ans": "Rüzgârdan koruyan sıcak bir yuva ve yem", "opts": ["Rüzgârdan koruyan sıcak bir yuva ve yem", "Büyük bir oyuncak gemi", "Kâğıt şapka", "Soğuk limonata"]}]}, {"id": "turtle", "cat": "Değerler", "title": "Sabırlı Kaplumbağa Tonton", "ico": "🐢", "pages": [{"art": "🐢 🌿 🏞️ ☀️", "text": "Ormanın yeşil çayırında Tonton adında güler yüzlü bir kaplumbağa yaşardı. Tonton hızlı koşamazdı ama her adımını düşünerek, tadını çıkararak ve çevresini dikkatle gözlemleyerek atardı."}, {"art": "🐇 🏃 📣", "text": "Bir gün neşeli Tavşan Hızlı çayırda büyük bir yarış düzenledi: 'Kim gölün kenarındaki büyük çınara ilk ulaşırsa orman pastasını kazanacak!' Bütün hayvanlar heyecanla çizgiye dizildiler."}, {"art": "🏁 🐢 🐇", "text": "Düdük çaldı! Tavşan rüzgâr gibi fırlayıp gözden kayboldu. Tonton ise sakince 'Adım adım, hiç pes etmeden!' diyerek yürümeye başladı. Yolun kenarındaki çiçeklere bakıp gülümsedi."}, {"art": "💧 🦔 🆘", "text": "Yolun ortasında dikenli küçük Kirpi'nin kuru bir dere yatağına yuvarlandığını gördü. Tavşan hızla yanından geçip gitmişti bile. Tonton hiç düşünmeden durdu ve sağlam bir dal uzatıp Kirpi'nin çıkmasına yardım etti."}, {"art": "🌉 🐢 🐜", "text": "Biraz ileride küçük bir su birikintisini geçmeye çalışan karınca grubuna kabuğunun yanından köprü oldu. 'Teşekkürler Tonton, sen çok iyisin!' diye bağırdılar."}, {"art": "😴 🌳 🐇", "text": "Bu sırada Tavşan Hızlı nasıl olsa kazanırım diye düşünüp büyük bir elma ağacının altında uyuyakalmıştı. Güneş tepeye çıktığında hâlâ horul horul uyuyordu."}, {"art": "🏁 🎉 🐢", "text": "Tonton sabırla, hiç durmadan ve herkese yardım ederek çınarın altındaki bitiş çizgisine ulaştı. Bütün orman hayvanları sevinçle onu havaya fırlatıp alkışladılar."}, {"art": "🍰 🐢 🐇 ❤️", "text": "Az sonra uyanıp koşan Tavşan hatasını anladı ve Tonton'u tebrik etti. Tonton ise kazandığı pastayı Tavşan, Kirpi ve tüm dostlarıyla birlikte paylaşarak yedi."}], "moral": "💡 Ders: Sabır, iyilik ve pes etmemek her zaman en güzel sonucu getirir.", "questions": [{"q": "Yarışın bitiş noktası neresiydi?", "ans": "Göl kenarındaki büyük çınar", "opts": ["Göl kenarındaki büyük çınar", "Taş köprü", "Küçük mağara", "Yüksek kule"]}, {"q": "Tonton yolda kime yardım etmek için durdu?", "ans": "Kirpiye ve karıncalara", "opts": ["Kirpiye ve karıncalara", "Sadece tavşana", "Büyük bir balinaya", "Kimseye yardım etmedi"]}, {"q": "Tonton kazandığı pastayı ne yaptı?", "ans": "Bütün dostlarıyla paylaştı", "opts": ["Bütün dostlarıyla paylaştı", "Hepsini tek başına yedi", "Bir kutuya sakladı", "Eve geri götürdü"]}]}, {"id": "whale", "cat": "Hayvanlar", "title": "Şarkı Söyleyen Mavi Balina", "ico": "🐋", "pages": [{"art": "🐋 🌊 🐠 ☀️", "text": "Uçsuz bucaksız masmavi okyanusun en sakin köşesinde Şarkıcı adında dev ama çok yumuşak kalpli bir mavi balina yaşardı. Onun sesi okyanusun derinliklerinde tatlı bir ninni gibi yankılanırdı."}, {"art": "🐠 😰 🌑", "text": "Bir fırtınalı gecede dev dalgalar suları bulandırdı. Küçük rengârenk balık sürüleri karanlıkta yollarını ve ailelerini kaybettiler. Herkes korkuyla mercan kayalarının arkasına saklandı."}, {"art": "🐋 🎶 ✨", "text": "Şarkıcı derin bir nefes aldı ve en sakin, en sevgi dolu şarkısını söylemeye başladı: 'Huu-uu-uu, korkmayın dostlar, buradayım!' Sesi kilometrelerce uzaktan bile tertemiz duyuluyordu."}, {"art": "🐟 🐬 🐙", "text": "Minik palyaço balıkları, neşeli yunuslar ve utangaç ahtapotlar bu güvenli sesi takip ettiler. Yavaş yavaş Şarkıcı'nın geniş ve huzurlu çevresinde bir araya geldiler."}, {"art": "🌬️ 💧 🌈", "text": "Fırtına sabaha karşı dindi. Şarkıcı suların üzerine çıkıp gökyüzüne doğru kocaman bir su fıskiyesi püskürttü. Güneş ışığı su damlalarının içinden geçince denizin üstünde parlayan bir gökkuşağı oluştu."}, {"art": "🐠 🏠 ❤️", "text": "Bütün balıklar kendi ailelerine ve yuvalarına sağ salim kavuştular. Minik bir balık 'Sesin bize fener gibi yol gösterdi!' diyerek Şarkıcı'ya teşekkür etti."}, {"art": "🌊 🐢 🦀", "text": "O günden sonra okyanusun bütün canlıları ne zaman yağmur yağsa veya dalgalar yükselse, Şarkıcı'nın şarkısını duyunca kalplerine huzur dolacağını bildiler."}, {"art": "🎵 🐋 🌟", "text": "Bazen en büyük güç kaslar değil; sevgi dolu bir ses ve dostlara umut verebilmektir."}], "moral": "💡 Ders: Güzel ve sakin bir söz en fırtınalı anları bile yatıştırır.", "questions": [{"q": "Mavi balina Şarkıcı kayıp balıklara nasıl yardım etti?", "ans": "Şarkısıyla onlara yol gösterdi", "opts": ["Şarkısıyla onlara yol gösterdi", "Onları gemiye bindirdi", "Işık lambası yaktı", "Denizi boşalttı"]}, {"q": "Fırtına dinince denizin üstünde ne oluştu?", "ans": "Büyük bir gökkuşağı", "opts": ["Büyük bir gökkuşağı", "Kar fırtınası", "Kum tepesi", "Buz dağı"]}, {"q": "Bu hikâye bize ne anlatıyor?", "ans": "Sakin ve sevgi dolu sözlerin güven verdiğini", "opts": ["Sakin ve sevgi dolu sözlerin güven verdiğini", "Bağırmanın en iyi çözüm olduğunu", "Fırtınada yüzmenin çok iyi olduğunu", "Yalnız yaşamanın kolay olduğunu"]}]}, {"id": "train", "cat": "Macera", "title": "Neşeli Buharlı Tren Çufçuf", "ico": "🚂", "pages": [{"art": "🚂 ⛰️ ☀️ 💨", "text": "Yeşil tepelerin arasından kıvrıla kıvrıla giden eski raylarda Çufçuf adında kırmızı-siyah bir buharlı tren çalışırdı. Her sabah düdüğünü öttürürdü: 'Çuf çuf, çuf çuf! Herkese günaydın!'"}, {"art": "📦 🍎 📚", "text": "O gün vagonlarında çok özel bir yük vardı: Dağ köyündeki çocukların okuluna götürülecek renkli hikâye kitapları, defterler, boya kalemleri ve taze elma kasaları."}, {"art": "⛰️ 😤 💨", "text": "Yolun en zor bölümü Yüksek Yokuş'tu. Raylar dikleşti, tekerlekler ağırlaştı. Vagonlar 'Acaba çıkabilecek miyiz?' diye endişelendiler. Çufçuf derin bir buhar aldı: 'Yapabilirim, adım adım başarabilirim!'"}, {"art": "🎶 💪 🚂", "text": "Tekerlekleri ritimle döndü: 'Çıkabilirim... çıkabilirim... çıkabilirim...' Ne kadar yavaşlarsa yavaşlasın vazgeçmedi. Her metrede köyün ışıkları biraz daha yaklaşıyordu."}, {"art": "🦅 🌈 🌬️", "text": "Gökyüzünde süzülen kartal ona selam verdi, ağaçlar yapraklarıyla tempo tuttu. Sonunda bir nefes daha verdi ve Yüksek Yokuş'un zirvesine ulaştı!"}, {"art": "🏡 👧 👦 🎉", "text": "Köy istasyonuna girdiğinde çocuklar neşeyle zıplayıp alkışladılar. Kitapları, defterleri ve elmaları görünce gözleri yıldız gibi parladı."}, {"art": "📖 🎨 😊", "text": "Öğretmen Çufçuf'un önüne güzel bir çiçek çelengi astı. Çocuklar 'Teşekkürler Çufçuf, sen bize bilgi ve neşe getirdin!' diye seslendiler."}, {"art": "🚂 🌅 ❤️", "text": "Güneş batarken Çufçuf yuvasına mutlu döndü. Zor bir yokuş çıktığında bile pes etmemenin verdiği gururu kalbinde hissediyordu."}], "moral": "💡 Ders: 'Yapabilirim!' diyerek adım adım yürüyen her yokuşu aşar.", "questions": [{"q": "Çufçuf dağ köyüne ne taşıyordu?", "ans": "Kitaplar, kalemler ve elma kasaları", "opts": ["Kitaplar, kalemler ve elma kasaları", "Yalnızca kömür ve taş", "Büyük bir yatak", "Buzdolabı"]}, {"q": "Yüksek Yokuş'u çıkarken Çufçuf kendine ne söyledi?", "ans": "Yapabilirim, çıkabilirim!", "opts": ["Yapabilirim, çıkabilirim!", "Burada duracağım!", "Geri döneceğim!", "Çok zor, bırakalım!"]}, {"q": "Köydeki öğretmen Çufçuf'a teşekkür için ne yaptı?", "ans": "Çiçek çelengi astı", "opts": ["Çiçek çelengi astı", "Yeni tekerlek taktı", "Onu maviye boyadı", "Dünyayı gezdi"]}]}, {"id": "kite", "cat": "Günlük Yaşam", "title": "Rengârenk Uçurtmanın Dansı", "ico": "🪁", "pages": [{"art": "🪁 ✂️ 🎨 🏡", "text": "Rüzgârlı bir pazar öğleden sonrası, Arda ve dedesi bahçede kendi uçurtmalarını yapmaya karar verdiler. İnce çıtaları birleştirdiler, kırmızı, sarı, mavi ve yeşil kâğıtları dikkatle yapıştırdılar."}, {"art": "🎀 🧵 😊", "text": "Kuyruğuna rengârenk minik fiyonklar bağladılar. Arda heyecanla 'Dede, bu dünyanın en güzel uçurtması oldu!' dedi. Dedesi gülümseyip 'Uçurtmayı uçuran sadece rüzgâr değil, senin sabrın ve dengendir' diye cevap verdi."}, {"art": "🏞️ 🌬️ 🏃", "text": "Geniş tepeye çıktılar. Arda ipi tuttu, dedesi uçurtmayı havaya bıraktı. İlk denemede uçurtma biraz sallanıp çimenlere kondu. Arda hiç üzülmedi: 'Bir daha deneyelim!'"}, {"art": "🪁 ☁️ ⬆️", "text": "İkinci denemede hafif bir rüzgâr esti. Arda rüzgâra karşı yürüdü, ipi yavaş yavaş saldı. Uçurtma birden havalandı, kuyruğu dans ederek bulutlara doğru yükseldi!"}, {"art": "🐦 🪁 🌤️", "text": "Gökyüzünde iki beyaz martı uçurtmanın yanında süzüldü. Aşağıdan baktıklarında bütün kasaba rengârenk minik oyuncaklar gibi görünüyordu."}, {"art": "👧 🪁 🤝", "text": "Yakında uçurtması yere düşen küçük bir kız üzgün görünüyordu. Arda hemen yanına gitti: 'İstersen ipi biraz sen tut, sırayla uçuralım!' Küçük kızın yüzünde kocaman bir gülümseme açtı."}, {"art": "👨‍👧‍👦 🧺 🍎", "text": "Sonra hep birlikte çimenlerin üstünde oturup dedesinin getirdiği elma dilimlerini yediler ve uçurtmanın gökyüzündeki dansını seyrettiler."}, {"art": "🌅 🪁 ❤️", "text": "Eve dönerken Arda anladı ki, bir şeyi kendin üretmek ve sonra başkalarıyla paylaşmak dünyanın en büyük mutluluğudur."}], "moral": "💡 Ders: İlk denemede olmasa bile sabırla tekrar denemek ve paylaşmak çok güzeldir.", "questions": [{"q": "Arda uçurtmayı kiminle birlikte yaptı?", "ans": "Dedesiyle", "opts": ["Dedesiyle", "Öğretmeniyle", "Komşuyla", "Tek başına"]}, {"q": "Uçurtma ilk denemede yere düşünce Arda ne yaptı?", "ans": "Pes etmeden tekrar denedi", "opts": ["Pes etmeden tekrar denedi", "Ağlayıp eve gitti", "Uçurtmayı çöpe attı", "Televizyon açtı"]}, {"q": "Arda tepede gördüğü küçük kıza ne teklif etti?", "ans": "Sırayla uçurtmayı uçurmayı", "opts": ["Sırayla uçurtmayı uçurmayı", "Onunla yarışmayı", "Evine gitmesini", "Top oynamayı"]}]}, {"id": "sunmoon", "cat": "Doğa & Uzay", "title": "Güneş ile Ay'ın Kardeşliği", "ico": "🌞", "pages": [{"art": "🌞 🌙 🌌 ☁️", "text": "Gökyüzünün iki eski dostu vardı: Sıcacık altın ışıklarıyla gündüzü aydınlatan Güneş ve gümüş rengi huzuruyla geceyi koruyan Ay. Biri uyanırken diğeri dinlenmeye çekilirdi."}, {"art": "🌞 😔 💭", "text": "Bir gün Güneş bulutlara içini döktü: 'Her gün dünyayı ısıtıyorum ama geceleri çocuklar uyurken ben hiç kalamıyorum. Acaba Ay ne kadar güzel işler yapıyor?'"}, {"art": "🌙 😔 💭", "text": "Ay da aynı şeyi düşünüyordu: 'Geceleri yıldızlarla ninniler söylüyorum ama çiçeklerin gündüz nasıl açtığını hiç görmedim.'"}, {"art": "🌅 🌆 ☁️", "text": "Rüzgâr onların bu düşüncesini duydu ve ikisine çok özel bir an hazırladı: Gün batımı ve gün doğumu! Kısa bir süreliğine de olsa gökyüzünün iki ucundan birbirlerini görebildiler."}, {"art": "🌞 🌼 🐝", "text": "Güneş anlattı: 'Ben ışığımla tohumları uyandırırım, arılar çiçeklere konar, çocuklar parklarda koşar.' Ay hayranlıkla dinledi."}, {"art": "🌙 😴 ⭐", "text": "Ay da anlattı: 'Ben karanlıkta dinlenme zamanı getiririm. Büyüyen çocuklar güzel rüyalar görür, gece kuşları uçuşur, denizlerin dalgaları sakinleşir.'"}, {"art": "🤝 ✨ 🌍", "text": "İkisi de o gün anladı ki, gündüz olmadan gece, gece olmadan gündüz tamamlanmaz. İkisi de farklıydı ama ikisi de Dünya için çok değerliydi."}, {"art": "🌅 🌈 ❤️", "text": "O günden sonra her şafak vakti gökyüzü pembe-turuncu renklere büründü; bu Güneş ile Ay'ın birbirine gönderdiği sevgi dolu 'Günaydın' ve 'İyi geceler' selamıydı."}], "moral": "💡 Ders: Herkesin farklı yetenekleri ve görevleri vardır; hepsi çok değerlidir.", "questions": [{"q": "Güneş ve Ay birbirlerini hangi zamanda görebildiler?", "ans": "Gün doğumu ve gün batımında", "opts": ["Gün doğumu ve gün batımında", "Sadece öğle vakti", "Yalnızca kış gecesi", "Hiçbir zaman"]}, {"q": "Ay'ın dünyaya getirdiği en güzel şey neydi?", "ans": "Dinlenme zamanı ve tatlı rüyalar", "opts": ["Dinlenme zamanı ve tatlı rüyalar", "Çok sıcak yaz günleri", "Büyük fırtınalar", "Yüksek sesli müzik"]}, {"q": "Bu masalın verdiği ana mesaj nedir?", "ans": "Farklı görevlerin hepsi değerlidir", "opts": ["Farklı görevlerin hepsi değerlidir", "Gündüz geceden iyidir", "Gece hiç olmamalıdır", "Bulutlar hep yağmur yağdırmalıdır"]}]}, {"id": "library", "cat": "Bilim & Uzay", "title": "Konuşan Kitaplık", "ico": "📚", "pages": [{"art": "📚 🏫 ✨ 👧", "text": "Zeynep'in odasının köşesinde, dedesinin hediyesi olan ahşap bir kitaplık vardı. Raflarında rengârenk masallar, hayvan ansiklopedileri ve uzay atlasları düzenli şekilde diziliydi."}, {"art": "🌙 📖 🤫", "text": "Bir akşam ışıklar kapanmadan hemen önce Zeynep raflardan hafif bir fısıltı duydu. Merakla yaklaştığında, kitapların aslında kendi aralarında konuştuklarını fark etti!"}, {"art": "🦖 📖 💬", "text": "Dinozor kitabı heyecanla 'Beni okuyan çocuk eski çağları gezer!' dedi. Uzay kitabı hemen ekledi: 'Beni açan yıldızlara dokunur, gezegenlerin isimlerini öğrenir!'"}, {"art": "🎵 📕 💚", "text": "Masal kitabı ise yumuşak bir sesle konuştu: 'Ben de kalpleri ısıtırım; cesaret, sevgi ve arkadaşlık öğretirim. Ama en çok sayfalarım temiz tutulup sevildiğinde mutlu olurum.'"}, {"art": "📚 🧹 🔖", "text": "Zeynep o gün kitaplarına çok iyi bakmaya söz verdi. Sayfalarını kıvırmak yerine güzel bir ayraç kullandı, ellerini temiz tutup masanın üstünde dikkatle okudu."}, {"art": "✈️ 🌍 🧠", "text": "Her akşam uyumadan önce en az on dakika kitap okuduğunda, odasında oturarak dünyayı, okyanusları ve gökyüzünü gezebildiğini keşfetti."}, {"art": "👧 👦 🏫", "text": "Okulda arkadaşlarına öğrendiği yeni bilgileri anlattı, sınıf kitaplığına kendi okuduğu bir kitabı hediye etti. Herkes birlikte yeni maceralara çıktı."}, {"art": "⭐ 📚 ❤️", "text": "Zeynep artık biliyordu: Her kitabın kapağı, yeni ve büyülü bir dünyanın kapısıdır."}], "moral": "💡 Ders: Kitap okumak hayal gücümüzü büyütür ve dünyayı önümüze açar.", "questions": [{"q": "Zeynep sayfaları kıvırmak yerine ne kullandı?", "ans": "Kitap ayracı", "opts": ["Kitap ayracı", "Makas", "Boya kalemi", "Yapıştırıcı"]}, {"q": "Masal kitabı çocuklara ne öğrettiğini söyledi?", "ans": "Cesaret, sevgi ve arkadaşlık", "opts": ["Cesaret, sevgi ve arkadaşlık", "Yalnızca yüzme", "Hızlı koşma", "Yemek pişirme"]}, {"q": "Zeynep her akşam ne yaptı?", "ans": "Uyumadan önce kitap okudu", "opts": ["Uyumadan önce kitap okudu", "Geç saate kadar oyun oynadı", "Şeker yedi", "Işıkları açık bıraktı"]}]}, {"id": "dolphin", "cat": "Hayvanlar", "title": "Neşeli Yunus Dalgıç", "ico": "🐬", "pages": [{"art": "🐬 🌊 ☀️ 🏝️", "text": "Turkuaz renkli sakin koyda Dalgıç adında çok neşeli bir yunus yaşardı. Her sabah suların üzerinden taklalar atarak sıçrar, balıkçı teknelerinin etrafında gülümseyerek yüzerdi."}, {"art": "🥤 🛍️ 😟", "text": "Ama bir hafta sonu koyun sularında plastik şişeler ve poşetler yüzmeye başladı. Küçük deniz kaplumbağaları ve balıklar çok zorlanıyor, rahatça yüzemiyorlardı."}, {"art": "🐬 📢 🦀 🐢", "text": "Dalgıç hemen su altı dostlarını topladı. 'Bu deniz hepimizin evi! Evimizi temiz tutmak için bir şeyler yapmalıyız!' dedi. Yengeçler, balıklar ve kaplumbağalar hemen kabul ettiler."}, {"art": "🏖️ 👧 👦 🧹", "text": "Dalgıç yüzen şişeleri dikkatlice burnuyla sahile doğru itti. Kumsalda oynayan çocuklar bunu görünce 'Aaa, yunus bize bir şey anlatmaya çalışıyor!' diyerek hemen yardıma koştular."}, {"art": "♻️ 🗑️ 🌍", "text": "Çocuklar ve aileleri kumsalı ve deniz kenarını baştan sona temizlediler. Plastikleri mavi geri dönüşüm kutusuna, kağıtları ayrı kutuya attılar. Kumsala 'Denizimizi Temiz Tutalım' tabelası koydular."}, {"art": "✨ 🌊 🐠", "text": "Çok geçmeden sular yeniden cam gibi berrak oldu. Deniz kaplumbağası teşekkür edercesine yüzdü, balıklar mercanların arasında neşeyle dans ettiler."}, {"art": "🐬 🎉 🌈", "text": "Dalgıç sevinçle havaya üç kez sıçrayıp suyun üstünde ışıltılı halkalar bıraktı. Çocuklar kıyıdan neşeyle el sallayıp onu alkışladılar."}, {"art": "🌍 💙 🐬", "text": "Doğayı temiz tuttuğumuzda hem hayvanlar hem insanlar daha mutlu ve sağlıklı yaşar."}], "moral": "💡 Ders: Çevreyi ve denizleri temiz tutmak bütün canlıları korur.", "questions": [{"q": "Koyun sularında deniz canlılarını rahatsız eden neydi?", "ans": "Plastik şişeler ve çöpler", "opts": ["Plastik şişeler ve çöpler", "Küçük çakıl taşları", "Güneş ışığı", "Deniz dalgaları"]}, {"q": "Dalgıç yüzen şişeleri ne yaptı?", "ans": "Sahile doğru itti", "opts": ["Sahile doğru itti", "Denizin dibine sakladı", "Hepsini yedi", "Başka koya attı"]}, {"q": "Çocuklar plastikleri hangi kutuya attılar?", "ans": "Geri dönüşüm kutusuna", "opts": ["Geri dönüşüm kutusuna", "Yere bıraktılar", "Denize fırlattılar", "Çantalarına koydular"]}]}, {"id": "baker", "cat": "Günlük Yaşam", "title": "Sıcacık Fırın ve Paylaşmak", "ico": "🥐", "pages": [{"art": "🥐 🍞 🏡 🌅", "text": "Küçük kasabanın taş sokağında, her sabah mis gibi ekmek kokularının yayıldığı bir fırın vardı. Fırıncı Nine gün doğmadan uyanır, hamurları sevgiyle yoğurur ve sıcak tepsileri fırına verirdi."}, {"art": "👧 👦 👃 😊", "text": "Okula giden çocuklar fırının önünden geçerken gülümserlerdi. Nine herkese sıcak bir 'Günaydın evladım!' der, bazen de minik bir susamlı simit parçası uzatırdı."}, {"art": "❄️ 🌨️ 🌬️", "text": "Soğuk bir kış günü kar bütün sokağı bembeyaz örttü. Kasabanın en yaşlı amcası dışarı çıkıp ekmek alamıyordu. Fırıncı Nine bunu fark etti ve hemen sıcak bir sepet hazırladı."}, {"art": "🧺 🧣 🚪", "text": "Taze ekmeklerin ve poğaçaların üstünü temiz bir bezle örttü. Küçük torunu Can ile birlikte kapı kapı dolaşıp sokağındaki ihtiyaç sahiplerine sıcacık ekmekleri ulaştırdılar."}, {"art": "👴 ☕ ❤️", "text": "Yaşlı amca kapıyı açınca gözleri parladı: 'Ne kadar iyi kalplisiniz! Bu soğukta bana sadece ekmek değil, sıcacık bir umut getirdiniz.'"}, {"art": "🎨 🎁 🏪", "text": "Ertesi hafta kasabalılar da Fırıncı Nine'ye teşekkür etmek için bir sürpriz yaptılar. Çocuklar fırının vitrinine rengârenk resimler çizdiler, komşular taze reçel ve bal getirdiler."}, {"art": "🥐 👨‍👩‍👧‍👦 🎉", "text": "O pazar günü bütün mahalle fırının önünde buluşup sıcak çay ve poğaça paylaştı. Kar yağsa da herkesin içi sıcacıktı."}, {"art": "💖 🍞 🌟", "text": "Can dedesine sarılarak 'Paylaşılan ekmek iki kat daha lezzetli oluyormuş!' dedi."}], "moral": "💡 Ders: Paylaşmak ve komşularımıza destek olmak kalpleri ısıtır.", "questions": [{"q": "Fırıncı Nine soğuk kış günü kiminle ekmek dağıttı?", "ans": "Torunu Can ile", "opts": ["Torunu Can ile", "Komşu kediyle", "Büyük bir kuşla", "Tek başına"]}, {"q": "Kasabadaki çocuklar Nine'ye teşekkür için ne yaptılar?", "ans": "Vitrine rengârenk resimler çizdiler", "opts": ["Vitrine rengârenk resimler çizdiler", "Kar topu attılar", "Ekmek sakladılar", "Hiçbir şey yapmadılar"]}, {"q": "Bu hikâyenin ana dersi nedir?", "ans": "Paylaşmanın her şeyi güzelleştirdiği", "opts": ["Paylaşmanın her şeyi güzelleştirdiği", "Ekmek yapmanın çok zor olduğu", "Kışın evde hiç oturulmaması gerektiği", "Resim çizmenin gereksiz olduğu"]}]}, {"id": "bee", "cat": "Doğa & Uzay", "title": "Çiçeği Bekleyen Küçük Tohum", "ico": "🌱", "pages": [{"art": "🌱 🤎 🌧️ ☀️", "text": "Karanlık ve yumuşacık toprağın altında küçücük bir tohum uyuyordu. Bir sabah üzerine incecik bir yağmur damlası düştü: 'Tık tık! Uyanma vakti geldi küçük tohum!'"}, {"art": "🌱 ⬆️ 💪", "text": "Tohum gerindi, kabuğunu nazikçe araladı ve önce aşağıya küçük bir kök saldı. Ardından yukarıya, güneşin sıcak ışığına doğru yeşil minik bir filiz uzattı."}, {"art": "🐞 🌿 ❓", "text": "Yeryüzüne çıktığında rüzgârla tanıştı ve kırmızı benekli bir uğur böceğiyle sohbet etti. 'Ben ne olacağım?' diye sordu. Uğur böceği 'Sabret ve büyü, yakında göreceksin!' dedi."}, {"art": "🌧️ ☀️ 📅", "text": "Günler geçti. Yağmur onu suladı, güneş yapraklarını ısıttı, toprak ona güç verdi. Küçük filiz günden güne büyüdü ve sağlam bir gövdeye kavuştu."}, {"art": "🌼 🌻 🐝", "text": "Bir sabah tepesinde kocaman, parlak sarı bir tomurcuk belirdi. Güneş doğarken yapraklarını tek tek açtı ve sapsarı, güler yüzlü bir ayçiçeğine dönüştü!"}, {"art": "🐝 🦋 🎶", "text": "Arılar ve kelebekler hemen neşeyle etrafına geldiler. Küçük tohum şimdi bütün bahçeye neşe ve hayat veren güzel bir çiçek olmuştu."}, {"art": "🌻 ☀️ 😊", "text": "Ayçiçeği gün boyu güneşe doğru döndü ve her şey için teşekkür etti: Yağmura, toprağa, rüzgâra ve sabırla bekleyen kendine."}, {"art": "🌱 ➡️ 🌻", "text": "Her büyük başarı, tıpkı küçük bir tohum gibi sabırla ve sevgiyle büyür."}], "moral": "💡 Ders: Büyümek ve başarmak için sabır, emek ve zaman gerekir.", "questions": [{"q": "Küçük tohumu uykusundan kim uyandırdı?", "ans": "Yağmur damlası", "opts": ["Yağmur damlası", "Kar tanesi", "Büyük taş", "Kuş tüyü"]}, {"q": "Küçük tohum büyüyünce hangi çiçeğe dönüştü?", "ans": "Ayçiçeğine", "opts": ["Ayçiçeğine", "Papatyaya", "Lale çiçeğine", "Gül ağacına"]}, {"q": "Bu hikâye bize ne öğretiyor?", "ans": "Sabır ve sevgiyle her şeyin büyüdüğünü", "opts": ["Sabır ve sevgiyle her şeyin büyüdüğünü", "Bir günde her şeyin bitmesi gerektiğini", "Güneşin hiç gerekli olmadığını", "Yağmurun kötü olduğunu"]}]}, {"id": "music", "cat": "Sanat & Müzik", "title": "Neşeli Nota Orkestrası", "ico": "🎵", "pages": [{"art": "🎵 🎹 🎶 🏠", "text": "Müzik Tepesi'ndeki şirin evde yedi neşeli nota yaşardı: Do, Re, Mi, Fa, Sol, La ve Si. Her birinin kendine özgü bir sesi vardı ama hepsi farklı farklı konuşunca ortaya biraz gürültü çıkıyordu."}, {"art": "🎼 😔 ❓", "text": "Bir gün Do 'Ben en güçlüsüyüm, tek başıma şarkı yaparım!' dedi. Sol 'Hayır, benim sesim daha parlak!' diye karşılık verdi. Her biri kendi köşesinde tek başına çalmaya çalıştı."}, {"art": "🙉 🎵 💤", "text": "Ama tek bir nota sürekli tekrar edince şarkı hiç güzel olmadı. Ormandaki kuşlar bile kanatlarını kulaklarına kapatıp sessizce uzaklaştılar."}, {"art": "🦉 🎼 ✨", "text": "Tam o sırada Şef Baykuş elinde ince bir çubukla geldi: 'Güzel müzik tek bir notadan değil, bütün notaların birbirini dinlemesinden doğar!' dedi."}, {"art": "🎹 🎻 🥁", "text": "Şef çubuğunu kaldırdı. Önce Do yumuşakça başladı, sonra Re ve Mi dans ederek katıldı. Fa ve Sol neşe kattı, La ve Si gökyüzüne yükselen harika bir melodi ördüler."}, {"art": "🐦 🐇 🦌 🎉", "text": "Müzik o kadar güzel oldu ki bütün orman geri dönüp dinlemeye başladı. Tavşanlar tempo tuttu, kelebekler ritimle havada daireler çizdi."}, {"art": "🎵 ❤️ 🤝", "text": "Yedi nota o gün birbirlerine sımsıkı sarıldılar. Artık biliyorlardı: Her birinin farklı sesi vardı ve hepsi bir arada olunca gerçek bir mucize yaratıyorlardı."}, {"art": "🎼 🌟 🎉", "text": "Hayat da tıpkı bir orkestra gibidir; birbirimizi dinlediğimizde en güzel şarkı ortaya çıkar."}], "moral": "💡 Ders: Farklı insanlar birbirini dinleyip uyum içinde çalışınca harika işler doğar.", "questions": [{"q": "Müzik Tepesi'nde kaç neşeli nota yaşıyordu?", "ans": "Yedi nota (Do-Re-Mi-Fa-Sol-La-Si)", "opts": ["Yedi nota (Do-Re-Mi-Fa-Sol-La-Si)", "Yalnızca iki nota", "Üç nota", "On beş nota"]}, {"q": "Notalar başta neden güzel şarkı yapamadılar?", "ans": "Birbirlerini dinlemeyip tek başlarına çaldıkları için", "opts": ["Birbirlerini dinlemeyip tek başlarına çaldıkları için", "Piyanoları olmadığı için", "Çok yorgun oldukları için", "Yağmur yağdığı için"]}, {"q": "Onlara uyum içinde çalmayı kim öğretti?", "ans": "Şef Baykuş", "opts": ["Şef Baykuş", "Mavi Araba", "Uykucu Kedi", "Büyük Balina"]}]}, {"id": "dream", "cat": "Macera", "title": "Bulutların Üstündeki Kale", "ico": "🏰", "pages": [{"art": "☁️ 🏰 ✨ 🌙", "text": "Çok yükseklerde, rüzgârların nazikçe estiği beyaz bulutların üzerinde ışıldayan bir Hayal Kalesi vardı. Bu kale, çocukların kurduğu güzel hayallerden ve yeni fikirlerden örülmüştü."}, {"art": "👧 💭 🚀", "text": "Küçük Ece bir gece penceresinden yıldızları seyrederken 'Keşke dünyadaki bütün çocuklar mutlu olsa ve her gün yeni bir şey keşfetse!' diye diledi."}, {"art": "🌟 🌉 🏰", "text": "Rüyasında gümüş bir köprü açıldı ve Ece bulutların üstündeki kaleye yürüdü. Kapıda gülümseyen küçük bir peri onu karşıladı: 'Hoş geldin Ece! Kalemiz senin gibi iyilik düşünen çocuklarla parlar.'"}, {"art": "🎨 🎵 🔬", "text": "Kalenin odalarını gezdiler. Bir odada uçan resimler çiziliyor, diğer odada yıldızlarla müzik yapılıyor, bir başka odada ise doğayı koruyan robotlar tasarlanıyordu."}, {"art": "💡 🌈 ❤️", "text": "Ece şaşkınlıkla sordu: 'Bütün bunları gerçekten yapabilir miyiz?' Peri gülümsedi: 'Evet! Küçük adımlar at, merak et, iyi kalpli ol ve asla denemekten vazgeçme.'"}, {"art": "🌅 🛏️ 😊", "text": "Sabah güneş odasına dolarken Ece neşeyle uyandı. Hemen masasına oturdu ve rüyasında gördüğü doğayı koruyan uçan ağacı defterine çizdi."}, {"art": "🏫 🎨 👏", "text": "Okula götürdüğünde arkadaşları çizimi çok beğendiler ve herkes kendi güzel hayalini çizip sınıf duvarına astı. Duvar kocaman bir renk bahçesine dönüştü."}, {"art": "🏰 ✨ 🌍", "text": "Unutma: Bugünün küçük hayalleri, yarının en güzel gerçekleridir!"}], "moral": "💡 Ders: Hayal kurmak ve iyi niyetle çalışmak dünyayı güzelleştirir.", "questions": [{"q": "Ece rüyasında nereye gitti?", "ans": "Bulutların üstündeki Hayal Kalesi'ne", "opts": ["Bulutların üstündeki Hayal Kalesi'ne", "Karanlık bir mağaraya", "Buzul denizine", "Kızgın çöle"]}, {"q": "Peri Ece'ye başarının sırrı olarak ne söyledi?", "ans": "Küçük adımlar at, merak et ve vazgeçme", "opts": ["Küçük adımlar at, merak et ve vazgeçme", "Hiçbir şey deneme", "Hep uyu", "Kimseyle konuşma"]}, {"q": "Ece sabah uyanınca ilk ne yaptı?", "ans": "Rüyasındaki fikri defterine çizdi", "opts": ["Rüyasındaki fikri defterine çizdi", "Dışarı koştu", "Televizyon açtı", "Tekrar uyudu"]}]}];
+          const availCount = [4, 7, 11, 15, STORIES.length][t];
+          const availAll = STORIES.slice(0, availCount);
+          const nOpts = [2, 3, 3, 4, 4][t];
+          const cats = ["Tümü", ...Array.from(new Set(availAll.map(s => s.cat)))];
+
+          let activeCat = "Tümü";
+          let filtered = availAll.slice();
+          let sIdx = 0, pIdx = 0, qIdx = 0, inQuiz = false, autoReadAll = false, speechRate = 0.92;
+          let autoTimer = null;
+          let storyAudio = null;
+          let storyAudioPlaying = false;
+          let storyAudioId = "";
+          let storyAudioFillEl = null;
+
+          const stopStoryAudio = () => {
+            storyAudioPlaying = false;
+            if (storyAudio) {
+              try { storyAudio.pause(); storyAudio.ontimeupdate = null; storyAudio.onended = null; storyAudio.onerror = null; } catch (_) {}
+              storyAudio = null;
+            }
+            storyAudioId = "";
+          };
+
+          const stopAuto = () => {
+            autoReadAll = false;
+            if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+            stopStoryAudio();
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          };
+
+          const playNaturalStoryAudio = (st, onFallback) => {
+            const safeId = /^[a-z0-9_-]+$/.test(String(st && st.id || "")) ? String(st.id) : "";
+            if (!safeId || !state.soundOn) { if (onFallback) onFallback(); return; }
+            stopAuto();
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            const audio = new Audio(`sesler/${safeId}.mp3`);
+            audio.preload = "auto";
+            audio.playbackRate = speechRate === 0.78 ? 0.82 : (speechRate === 1.12 ? 1.12 : 1.0);
+            storyAudio = audio;
+            storyAudioId = safeId;
+            storyAudioPlaying = true;
+            autoReadAll = true;
+            let fellBack = false;
+            const doFallback = () => {
+              if (fellBack || storyAudio !== audio) return;
+              fellBack = true;
+              stopStoryAudio();
+              if (onFallback) onFallback();
+            };
+            audio.ontimeupdate = () => {
+              if (!storyAudioPlaying || storyAudio !== audio || !audio.duration || isNaN(audio.duration)) return;
+              const ratio = Math.max(0, Math.min(1, audio.currentTime / audio.duration));
+              if (storyAudioFillEl) storyAudioFillEl.style.width = `${Math.round(ratio * 100)}%`;
+              const targetPage = Math.min(st.pages.length - 1, Math.floor(ratio * st.pages.length));
+              if (targetPage !== pIdx && !inQuiz && state.curGame === "stories") {
+                pIdx = targetPage;
+                renderPage(false);
+              }
+            };
+            audio.onended = () => {
+              if (storyAudio !== audio) return;
+              stopStoryAudio();
+              autoReadAll = false;
+              if (state.curGame === "stories") { inQuiz = true; qIdx = 0; renderPage(true); }
+            };
+            audio.onerror = doFallback;
+            const p = audio.play();
+            if (p && typeof p.catch === "function") p.catch(doFallback);
+          };
+
+          setHeader("Masal ve Hikaye Bahçesi", `${availAll.length} doğal sesli masal • ${availAll.reduce((a,s)=>a+s.pages.length,0)} resimli sayfa!`, badge);
+
+          const catRow = document.createElement("div"); catRow.className = "story-picker";
+          const picker = document.createElement("div"); picker.className = "story-picker";
+          picker.style.cssText = "padding:4px 4px 8px;";
+          const card = document.createElement("div"); card.className = "story-card";
+          const quizBox = document.createElement("div"); quizBox.style.width = "100%";
+
+          const renderCats = () => {
+            catRow.innerHTML = "";
+            cats.forEach(c => {
+              const b = document.createElement("button"); b.type = "button";
+              b.className = "tool-chip" + (c === activeCat ? " active" : "");
+              b.textContent = c;
+              b.onclick = () => {
+                stopAuto(); sfx.tap(); activeCat = c;
+                filtered = c === "Tümü" ? availAll.slice() : availAll.filter(s => s.cat === c);
+                sIdx = 0; pIdx = 0; qIdx = 0; inQuiz = false;
+                renderCats(); renderPicker(); renderPage(false);
+              };
+              catRow.appendChild(b);
+            });
+            const bRnd = document.createElement("button"); bRnd.type = "button"; bRnd.className = "tool-chip";
+            bRnd.textContent = "🎲 Rastgele Masal";
+            bRnd.onclick = () => {
+              stopAuto(); sfx.tap();
+              sIdx = rand(filtered.length); pIdx = 0; qIdx = 0; inQuiz = false;
+              renderPicker(); renderPage(t === 0);
+            };
+            catRow.appendChild(bRnd);
+          };
+
+          const renderPicker = () => {
+            picker.innerHTML = "";
+            filtered.forEach((st, i) => {
+              const b = document.createElement("button"); b.type = "button";
+              b.className = "story-pick-btn" + (i === sIdx ? " active" : "");
+              b.textContent = `${st.ico} ${st.title}`;
+              b.onclick = () => {
+                stopAuto(); sfx.tap(); sIdx = i; pIdx = 0; qIdx = 0; inQuiz = false;
+                renderPicker(); renderPage(t === 0);
+              };
+              picker.appendChild(b);
+            });
+          };
+
+          const speakStoryText = (txt, onDone) => {
+            if (!state.soundOn || !("speechSynthesis" in window)) {
+              if (onDone) autoTimer = setTimeout(onDone, 2200);
+              return;
+            }
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(txt);
+              u.lang = "tr-TR";
+              u.rate = speechRate;
+              if (state.voiceName) {
+                const v = (window.speechSynthesis.getVoices() || []).find(x => x.name === state.voiceName);
+                if (v) u.voice = v;
+              }
+              if (onDone) {
+                u.onend = () => { if (autoReadAll && state.curGame === "stories") autoTimer = setTimeout(onDone, 650); };
+              }
+              window.speechSynthesis.speak(u);
+            } catch (_) {
+              if (onDone) autoTimer = setTimeout(onDone, 2000);
+            }
+          };
+
+          const renderPage = (autoSpeak) => {
+            const st = filtered[sIdx];
+            if (!st) return;
+            card.innerHTML = "";
+            quizBox.innerHTML = "";
+
+            if (!inQuiz) {
+              const pg = st.pages[pIdx];
+              const info = document.createElement("div"); info.className = "story-page-info";
+              info.textContent = `${st.ico} ${st.title} • [${st.cat}] • Sayfa ${pIdx + 1} / ${st.pages.length}`;
+              const art = document.createElement("div"); art.className = "story-art"; art.textContent = pg.art;
+              const txt = document.createElement("div"); txt.className = "story-text"; txt.style.textAlign = "left"; txt.textContent = pg.text;
+
+              const progress = document.createElement("div");
+              progress.style.cssText = "height:8px;width:100%;max-width:520px;margin:0 auto 10px;border-radius:999px;background:#fde68a;overflow:hidden;";
+              const fill = document.createElement("div");
+              const pct = (storyAudioPlaying && storyAudio && storyAudio.duration)
+                ? Math.round((storyAudio.currentTime / storyAudio.duration) * 100)
+                : Math.round(((pIdx + 1) / st.pages.length) * 100);
+              fill.style.cssText = `height:100%;width:${pct}%;background:#f59e0b;transition:width 0.25s;`;
+              storyAudioFillEl = fill;
+              progress.appendChild(fill);
+
+              const nav = document.createElement("div"); nav.className = "story-nav";
+              const bPrev = document.createElement("button"); bPrev.type="button"; bPrev.className="tool-chip"; bPrev.textContent="⬅️ Önceki";
+              bPrev.disabled = pIdx === 0;
+              bPrev.onclick = () => { stopAuto(); sfx.tap(); if (pIdx > 0) { pIdx--; renderPage(t === 0); } };
+
+              const bRead = document.createElement("button"); bRead.type="button"; bRead.className="tool-chip active"; bRead.textContent="🔊 Sayfayı Dinle";
+              bRead.onclick = () => { stopAuto(); speakStoryText(pg.text); };
+
+              const bAuto = document.createElement("button"); bAuto.type="button";
+              bAuto.className = "tool-chip" + ((autoReadAll || storyAudioPlaying) ? " active" : "");
+              bAuto.textContent = (autoReadAll || storyAudioPlaying) ? "⏸️ Durdur" : "🎙️ Doğal Sesle Dinle";
+              bAuto.title = "Doğal Türkçe insan sesi kaydını çalar; dosya yoksa otomatik sese geçer";
+              bAuto.onclick = () => {
+                if (autoReadAll || storyAudioPlaying) { stopAuto(); renderPage(false); return; }
+                bAuto.classList.add("active");
+                bAuto.textContent = "⏸️ Durdur";
+                playNaturalStoryAudio(st, () => {
+                  autoReadAll = true;
+                  const advance = () => {
+                    if (!autoReadAll || state.curGame !== "stories") return;
+                    if (pIdx < st.pages.length - 1) { pIdx++; renderPage(false); speakStoryText(st.pages[pIdx].text, advance); }
+                    else { autoReadAll = false; inQuiz = true; qIdx = 0; renderPage(true); }
+                  };
+                  speakStoryText(pg.text, advance);
+                });
+              };
+
+              const bRate = document.createElement("button"); bRate.type="button"; bRate.className="tool-chip";
+              bRate.textContent = speechRate === 0.78 ? "🐢 0.8x" : (speechRate === 1.12 ? "🐇 1.1x" : "⏱️ 1x");
+              bRate.onclick = () => {
+                speechRate = speechRate === 0.92 ? 0.78 : (speechRate === 0.78 ? 1.12 : 0.92);
+                if (storyAudio) {
+                  try { storyAudio.playbackRate = speechRate === 0.78 ? 0.82 : (speechRate === 1.12 ? 1.12 : 1.0); } catch (_) {}
+                }
+                bRate.textContent = speechRate === 0.78 ? "🐢 0.8x" : (speechRate === 1.12 ? "🐇 1.1x" : "⏱️ 1x");
+              };
+
+              const bNext = document.createElement("button"); bNext.type="button"; bNext.className="big-btn small orange";
+              bNext.textContent = pIdx === st.pages.length - 1 ? "Sorulara Geç ❓" : "Sonraki ➡️";
+              bNext.onclick = () => {
+                stopAuto(); sfx.tap();
+                if (pIdx < st.pages.length - 1) { pIdx++; renderPage(t === 0); }
+                else { inQuiz = true; qIdx = 0; renderPage(true); }
+              };
+              nav.append(bPrev, bRead, bAuto, bRate, bNext);
+              card.append(info, progress, art, txt);
+              if (pIdx === st.pages.length - 1) {
+                const m = document.createElement("div"); m.className = "story-moral"; m.textContent = st.moral;
+                card.appendChild(m);
+              }
+              card.appendChild(nav);
+              if (autoSpeak) speakStoryText(pg.text);
+            } else {
+              const qObj = st.questions[qIdx] || st.questions[0];
+              const info = document.createElement("div"); info.className = "story-page-info";
+              info.textContent = `${st.ico} ${st.title} • Soru ${qIdx + 1} / ${st.questions.length}`;
+              const art = document.createElement("div"); art.className = "story-art"; art.textContent = "❓ " + st.ico;
+              const txt = document.createElement("div"); txt.className = "story-text"; txt.textContent = qObj.q;
+              const bBack = document.createElement("button"); bBack.type="button"; bBack.className="tool-chip"; bBack.textContent="⬅️ Masala Dön";
+              bBack.onclick = () => { stopAuto(); inQuiz = false; pIdx = 0; renderPage(false); };
+              const bRead = document.createElement("button"); bRead.type="button"; bRead.className="tool-chip active"; bRead.textContent="🔊 Soruyu Dinle";
+              bRead.onclick = () => speakStoryText(qObj.q);
+              const nav = document.createElement("div"); nav.className = "story-nav"; nav.append(bBack, bRead);
+              card.append(info, art, txt, nav);
+
+              const cg = document.createElement("div"); cg.className = "choices-grid";
+              const chosen = [qObj.ans, ...shuffle(qObj.opts.filter(x => x !== qObj.ans)).slice(0, nOpts - 1)];
+              shuffle(chosen).forEach(opt => {
+                const b = document.createElement("button"); b.type="button"; b.className="big-btn small";
+                b.style.fontSize = "16.5px"; b.textContent = opt;
+                b.onclick = () => {
+                  if (state.locked) return;
+                  if (opt === qObj.ans) {
+                    sfx.ok();
+                    if (qIdx < st.questions.length - 1) {
+                      qIdx++;
+                      fb(`✅ Süper! Sıradaki soruya geçiyoruz!`);
+                      setTimeout(() => renderPage(true), 450);
+                    } else {
+                      markCorrect(b, `📚 Harika dinledin${kidTag()}! Bütün soruları bildin!`);
+                    }
+                  } else {
+                    markWrong(b);
+                  }
+                };
+                cg.appendChild(b);
+              });
+              quizBox.appendChild(cg);
+              if (autoSpeak) speakStoryText(qObj.q);
+            }
+          };
+
+          body.append(catRow, picker, card, quizBox);
+          renderCats();
+          renderPicker();
+          renderPage(t === 0);
+        }
+
         // 30. GRAND MIXED CHAMPION ARENA
         else if (g === "arena") {
           const picks = ["pattern","math","odd","opp","time","habitat","traffic","emotion","matrix"];
@@ -8846,13 +10080,6 @@ to { transform: translateY(6px) rotate(6deg); } }
       document.querySelectorAll(".tier-btn").forEach(x=>x.classList.toggle("active",Number(x.dataset.tier)===state.tier));
       updateHUD(); renderMap();
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js').catch(function() {});
-      });
-    }
   </script>
 </body>
 </html>
