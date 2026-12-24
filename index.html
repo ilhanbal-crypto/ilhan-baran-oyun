@@ -2189,7 +2189,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.1</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.2</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2330,7 +2330,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.1</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.2.2</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2787,10 +2787,49 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
       if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
       function playClip(url) { try { if (activeAudio) activeAudio.pause(); activeAudio = new Audio(url); activeAudio.play().catch(()=>{}); return true; } catch (_) { return false; } }
+      let uiMp3Audio = null;
+      const playUiMp3 = (name, onFail) => {
+        if (!state.soundOn || !name || !/^[a-z0-9_]+$/.test(name)) { if (onFail) onFail(); return; }
+        try {
+          if (uiMp3Audio) { try { uiMp3Audio.pause(); } catch (_) {} uiMp3Audio = null; }
+          const a = new Audio(`sesler/${name}.mp3`);
+          a.preload = "auto";
+          uiMp3Audio = a;
+          let failed = false;
+          const fail = () => { if (failed) return; failed = true; if (uiMp3Audio === a) uiMp3Audio = null; if (onFail) onFail(); };
+          a.onerror = fail;
+          a.onended = () => { if (uiMp3Audio === a) uiMp3Audio = null; };
+          const p = a.play();
+          if (p && typeof p.catch === "function") p.catch(fail);
+        } catch (_) {
+          if (onFail) onFail();
+        }
+      };
+      const uiMp3Map = (txt, key) => {
+        if (key === "correct" || /\b(Aferin|Süpersin|Tam isabet)\b/i.test(txt)) return Math.random() < 0.5 ? "ui_correct" : "ui_correct2";
+        if (key === "retry" || /tekrar dene|bir daha dene|yanlış oldu/i.test(txt)) return "ui_retry";
+        if (key === "win" || /Tebrikler|Bölümü.*tamamladın|yıldızları kaptın/i.test(txt)) return "ui_win";
+        if (key === "welcome" || /hoş geldin/i.test(txt)) return "ui_welcome";
+        if (key === "levelup" || /sonraki seviyeye|Harikasın/i.test(txt)) return "ui_levelup";
+        return "";
+      };
+
       function speak(text, key) {
         if (!state.soundOn || !text) return;
         const k = key || (text.includes("Aferin")||text.includes("Doğru")||text.includes("Süpersin")?"correct":text.includes("tekrar")||text.includes("bir daha")?"retry":null);
         if (state.voiceMode === "custom" && k && state.customClips[k] && playClip(state.customClips[k])) return;
+        const mappedUi = uiMp3Map(text, k);
+        if (mappedUi && state.curGame !== "stories") {
+          playUiMp3(mappedUi, () => {
+            if (!("speechSynthesis" in window)) return;
+            try {
+              const u = new SpeechSynthesisUtterance(text);
+              u.lang = "tr-TR"; u.rate = Number(state.voiceRate) || 0.92;
+              window.speechSynthesis.speak(u);
+            } catch (_) {}
+          });
+          return;
+        }
         if (!("speechSynthesis" in window)) return;
         clearTimeout(speakTimer);
         speakTimer = setTimeout(() => {
@@ -9138,7 +9177,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             bRnd.onclick = () => {
               stopAuto(); sfx.tap();
               sIdx = rand(filtered.length); pIdx = 0; qIdx = 0; inQuiz = false;
-              renderPicker(); renderPage(t === 0);
+              renderPicker(); renderPage(false);
             };
             catRow.appendChild(bRnd);
           };
@@ -9151,7 +9190,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               b.textContent = `${st.ico} ${st.title}`;
               b.onclick = () => {
                 stopAuto(); sfx.tap(); sIdx = i; pIdx = 0; qIdx = 0; inQuiz = false;
-                renderPicker(); renderPage(t === 0);
+                renderPicker(); renderPage(false);
               };
               picker.appendChild(b);
             });
@@ -9206,25 +9245,30 @@ to { transform: translateY(6px) rotate(6deg); } }
               const nav = document.createElement("div"); nav.className = "story-nav";
               const bPrev = document.createElement("button"); bPrev.type="button"; bPrev.className="tool-chip"; bPrev.textContent="⬅️ Önceki";
               bPrev.disabled = pIdx === 0;
-              bPrev.onclick = () => { stopAuto(); sfx.tap(); if (pIdx > 0) { pIdx--; renderPage(t === 0); } };
+              bPrev.onclick = () => { stopAuto(); sfx.tap(); if (pIdx > 0) { pIdx--; renderPage(false); } };
 
               const bRead = document.createElement("button"); bRead.type="button"; bRead.className="tool-chip active"; bRead.textContent="🔊 Sayfayı Dinle";
               bRead.onclick = () => { stopAuto(); speakStoryText(pg.text); };
 
               const bAuto = document.createElement("button"); bAuto.type="button";
               bAuto.className = "tool-chip" + ((autoReadAll || storyAudioPlaying) ? " active" : "");
-              bAuto.textContent = (autoReadAll || storyAudioPlaying) ? "⏸️ Durdur" : "🎙️ Doğal Sesle Dinle";
-              bAuto.title = "Doğal Türkçe insan sesi kaydını çalar; dosya yoksa otomatik sese geçer";
+              bAuto.textContent = (autoReadAll || storyAudioPlaying) ? "⏸️ Durdur" : "▶️ Başlat";
+              bAuto.title = "Başlatınca masalı doğal Türkçe insan sesiyle okur (sesler/ klasörü gerekir)";
               bAuto.onclick = () => {
                 if (autoReadAll || storyAudioPlaying) { stopAuto(); renderPage(false); return; }
                 bAuto.classList.add("active");
                 bAuto.textContent = "⏸️ Durdur";
                 playNaturalStoryAudio(st, () => {
+                  const noteEl = card.querySelector(".story-audio-note");
+                  if (noteEl) {
+                    noteEl.style.display = "block";
+                    noteEl.textContent = `ℹ️ sesler/${st.id}.mp3 bu ortamda bulunamadı; otomatik sesle okunuyor. Doğal insan sesi için GitHub'a sesler/ klasörünü de yükleyin.`;
+                  }
                   autoReadAll = true;
                   const advance = () => {
                     if (!autoReadAll || state.curGame !== "stories") return;
                     if (pIdx < st.pages.length - 1) { pIdx++; renderPage(false); speakStoryText(st.pages[pIdx].text, advance); }
-                    else { autoReadAll = false; inQuiz = true; qIdx = 0; renderPage(true); }
+                    else { autoReadAll = false; inQuiz = true; qIdx = 0; renderPage(false); }
                   };
                   speakStoryText(pg.text, advance);
                 });
@@ -9244,11 +9288,14 @@ to { transform: translateY(6px) rotate(6deg); } }
               bNext.textContent = pIdx === st.pages.length - 1 ? "Sorulara Geç ❓" : "Sonraki ➡️";
               bNext.onclick = () => {
                 stopAuto(); sfx.tap();
-                if (pIdx < st.pages.length - 1) { pIdx++; renderPage(t === 0); }
-                else { inQuiz = true; qIdx = 0; renderPage(true); }
+                if (pIdx < st.pages.length - 1) { pIdx++; renderPage(false); }
+                else { inQuiz = true; qIdx = 0; renderPage(false); }
               };
               nav.append(bPrev, bRead, bAuto, bRate, bNext);
-              card.append(info, progress, art, txt);
+              const audioNote = document.createElement("div");
+              audioNote.className = "story-audio-note";
+              audioNote.style.cssText = "display:none;margin:0 auto 10px;max-width:560px;padding:7px 12px;border-radius:12px;background:#e0f2fe;border:2px solid #7dd3fc;color:#075985;font-size:13px;font-weight:700;";
+              card.append(info, progress, audioNote, art, txt);
               if (pIdx === st.pages.length - 1) {
                 const m = document.createElement("div"); m.className = "story-moral"; m.textContent = st.moral;
                 card.appendChild(m);
@@ -9280,7 +9327,7 @@ to { transform: translateY(6px) rotate(6deg); } }
                     if (qIdx < st.questions.length - 1) {
                       qIdx++;
                       fb(`✅ Süper! Sıradaki soruya geçiyoruz!`);
-                      setTimeout(() => renderPage(true), 450);
+                      setTimeout(() => renderPage(false), 450);
                     } else {
                       markCorrect(b, `📚 Harika dinledin${kidTag()}! Bütün soruları bildin!`);
                     }
@@ -9298,7 +9345,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           body.append(catRow, picker, card, quizBox);
           renderCats();
           renderPicker();
-          renderPage(t === 0);
+          renderPage(false);
         }
 
         // 30. GRAND MIXED CHAMPION ARENA
