@@ -2357,6 +2357,506 @@ to { transform: translateY(6px) rotate(6deg); } }
     @media (prefers-reduced-motion: reduce) {
       .map-node .node-badge, .map-node .node-badge::after { animation: none !important; }
     }
+  
+    /* === 3D Home Page Refresh (v.4.6) === */
+    #screen-home {
+      position: relative;
+      perspective: 1100px;
+      padding-top: 6px;
+    }
+
+    /* Ambient floating 3D objects around the hero card */
+    .home-3d-stage {
+      position: absolute;
+      inset: -14px -18px -10px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 0;
+    }
+    .home-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+      box-shadow: inset -8px -10px 18px rgba(15,23,42,0.16), inset 8px 8px 14px rgba(255,255,255,0.82), 0 14px 28px rgba(15,23,42,0.16);
+      animation: h3dOrbFloat 7.5s ease-in-out infinite;
+    }
+    .home-orb.orb-1 {
+      width: 66px; height: 66px; top: 18px; left: -10px;
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #7dd3fc 38%, #0284c7 100%);
+      animation-duration: 7.2s;
+    }
+    .home-orb.orb-2 {
+      width: 52px; height: 52px; top: 68px; right: -8px;
+      background: radial-gradient(circle at 30% 28%, #fffbeb 0%, #fde047 42%, #f59e0b 100%);
+      animation-duration: 6.4s; animation-delay: -2.1s;
+    }
+    .home-orb.orb-3 {
+      width: 44px; height: 44px; bottom: 72px; left: 2px;
+      background: radial-gradient(circle at 30% 28%, #f5f3ff 0%, #c4b5fd 44%, #7c3aed 100%);
+      animation-duration: 8.2s; animation-delay: -3.7s;
+    }
+    .home-orb.orb-4 {
+      width: 58px; height: 58px; bottom: 34px; right: 4px;
+      background: radial-gradient(circle at 30% 28%, #ecfdf5 0%, #6ee7b7 40%, #059669 100%);
+      animation-duration: 7.8s; animation-delay: -1.4s;
+    }
+
+    .home-toy {
+      position: absolute;
+      width: 58px; height: 58px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      border: 3px solid rgba(255,255,255,0.95);
+      transform-style: preserve-3d;
+      overflow: hidden;
+      will-change: transform;
+      box-shadow: 0 9px 0 rgba(15,23,42,0.16), 0 18px 28px rgba(15,23,42,0.22), inset 0 4px 8px rgba(255,255,255,0.92), inset 0 -5px 10px rgba(15,23,42,0.14);
+      animation: h3dToyFloat 5.2s ease-in-out infinite;
+    }
+    .home-toy::after {
+      content: "";
+      position: absolute;
+      top: -45%; left: -120%;
+      width: 65%; height: 190%;
+      background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(22deg);
+      animation: badgeSheen 4.8s ease-in-out infinite;
+    }
+    .home-toy > span { position: relative; z-index: 1; filter: drop-shadow(0 3px 3px rgba(15,23,42,0.24)); }
+    .toy-star   { top: -6px; left: 26px; background: linear-gradient(145deg, #fefce8 0%, #fde047 65%, #f59e0b 100%); --rot: -14deg; animation-delay: -0.4s; }
+    .toy-cube   { top: 145px; left: -16px; background: linear-gradient(145deg, #faf5ff 0%, #d8b4fe 65%, #a855f7 100%); --rot: 12deg; animation-delay: -1.8s; }
+    .toy-rocket { top: 4px; right: 24px; background: linear-gradient(145deg, #fff1f2 0%, #fda4af 65%, #f43f5e 100%); --rot: 14deg; animation-delay: -2.6s; }
+    .toy-pad    { top: 175px; right: -16px; background: linear-gradient(145deg, #eff6ff 0%, #93c5fd 65%, #3b82f6 100%); --rot: -12deg; animation-delay: -1.1s; }
+    .toy-trophy { bottom: 6px; left: 28px; background: linear-gradient(145deg, #fef9c3 0%, #facc15 62%, #d97706 100%); --rot: -10deg; animation-delay: -3.2s; }
+    .toy-music  { bottom: 10px; right: 32px; background: linear-gradient(145deg, #ecfeff 0%, #67e8f9 62%, #0891b2 100%); --rot: 11deg; animation-delay: -2.0s; }
+
+    /* Sculpted 3D Hero Card */
+    .hero-card.hero-card-3d {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(165deg, rgba(255,255,255,0.98) 0%, rgba(240,249,255,0.95) 55%, rgba(224,242,254,0.93) 100%);
+      border: 4px solid rgba(255,255,255,0.98);
+      border-radius: 34px;
+      padding: 26px 20px 30px;
+      box-shadow:
+        0 14px 0 rgba(14,116,144,0.22),
+        0 26px 48px rgba(15,23,42,0.22),
+        inset 0 6px 14px rgba(255,255,255,0.98),
+        inset 0 -8px 18px rgba(14,116,144,0.08);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    .hero-card.hero-card-3d::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -10%; right: -10%; height: 115px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 74%);
+      pointer-events: none;
+    }
+
+    /* 3D Mascot Glass Medallions + Glowing Orbit Avatar */
+    .hero-mascots { gap: 20px; margin: 12px 0 14px; perspective: 600px; }
+    .mascot-orb-3d {
+      position: relative;
+      width: 78px; height: 78px;
+      border-radius: 26px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 46px;
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.96);
+      transform-style: preserve-3d;
+      box-shadow:
+        0 10px 0 rgba(15,23,42,0.16),
+        0 18px 28px rgba(15,23,42,0.2),
+        inset 0 5px 10px rgba(255,255,255,0.92),
+        inset 0 -6px 12px rgba(15,23,42,0.14);
+      animation: h3dMascotLeft 3.8s ease-in-out infinite !important;
+      transition: transform 0.25s cubic-bezier(.22,1.4,.36,1);
+    }
+    .mascot-orb-3d.mascot-left {
+      background: linear-gradient(145deg, #ecfdf5 0%, #86efac 55%, #16a34a 100%);
+    }
+    .mascot-orb-3d.mascot-right {
+      background: linear-gradient(145deg, #fff1f2 0%, #fda4af 55%, #e11d48 100%);
+      animation-name: h3dMascotRight !important;
+      animation-delay: -1.3s !important;
+    }
+    .mascot-orb-3d::after {
+      content: "";
+      position: absolute;
+      top: -40%; left: -120%; width: 60%; height: 180%;
+      background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(22deg);
+      animation: badgeSheen 4.4s ease-in-out infinite;
+    }
+    .mascot-orb-3d .m-glyph { font-style: normal; position: relative; z-index: 1; filter: drop-shadow(0 4px 4px rgba(15,23,42,0.26)); }
+    .mascot-orb-3d:hover { transform: scale(1.12) translateY(-6px) rotateY(10deg); }
+
+    .hero-avatar-3d-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .hero-avatar-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #38bdf8, #fde047, #f472b6, #34d399, #38bdf8);
+      opacity: 0.9;
+      box-shadow: 0 8px 24px rgba(2,132,199,0.28);
+      animation: h3dSpinSlow 9s linear infinite;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    }
+    .hero-card-3d .hero-avatar-ring {
+      position: relative;
+      z-index: 1;
+      width: 124px; height: 124px;
+      border: 5px solid #ffffff;
+      box-shadow:
+        0 10px 0 rgba(194,65,12,0.26),
+        0 20px 32px rgba(15,23,42,0.24),
+        inset 0 4px 10px rgba(255,255,255,0.65);
+      transition: transform 0.25s cubic-bezier(.22,1.4,.36,1);
+    }
+    .hero-card-3d .hero-avatar-ring:hover { transform: scale(1.06) translateY(-3px); }
+    .hero-card-3d .avatar-cam-badge {
+      box-shadow: 0 4px 0 rgba(15,23,42,0.2), 0 8px 14px rgba(15,23,42,0.24);
+      border: 2.5px solid #fff;
+    }
+
+    /* 3D Extruded Title */
+    .hero-card-3d h1 {
+      position: relative;
+      z-index: 1;
+      color: #0369a1;
+      text-shadow:
+        0 2px 0 #bae6fd,
+        0 4px 0 rgba(3,105,161,0.22),
+        0 8px 18px rgba(3,105,161,0.18);
+      letter-spacing: -0.025em;
+    }
+
+    /* 3D Tactile Theme Switcher, Inputs, Chips */
+    .hero-card-3d .sil-choice {
+      border-radius: 20px;
+      box-shadow: 0 6px 0 rgba(15,23,42,0.12), 0 10px 18px rgba(15,23,42,0.1), inset 0 3px 6px rgba(255,255,255,0.92);
+      transition: transform 0.16s cubic-bezier(.22,1.4,.36,1), box-shadow 0.16s ease;
+    }
+    .hero-card-3d .sil-choice:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(15,23,42,0.14); }
+    .hero-card-3d .kid-name-input {
+      border-radius: 20px;
+      border-width: 3px;
+      box-shadow: inset 0 4px 8px rgba(15,23,42,0.1), 0 4px 0 rgba(2,132,199,0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-card-3d .kid-name-input:focus {
+      transform: translateY(-2px);
+      box-shadow: inset 0 2px 6px rgba(15,23,42,0.06), 0 8px 20px rgba(2,132,199,0.22), 0 4px 0 #0284c7;
+    }
+    .hero-card-3d .photo-chip-btn {
+      border-radius: 16px;
+      box-shadow: 0 5px 0 rgba(15,23,42,0.12), 0 8px 14px rgba(15,23,42,0.1), inset 0 2px 4px rgba(255,255,255,0.92);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .hero-card-3d .photo-chip-btn:hover { transform: translateY(-2px); }
+    .hero-card-3d .photo-chip-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(15,23,42,0.14); }
+
+    /* 3D Glossy Feature Showcase Strip */
+    .hero-3d-features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0 18px;
+    }
+    .feat-pill-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0f172a;
+      border: 2.5px solid rgba(255,255,255,0.96);
+      box-shadow: 0 5px 0 rgba(15,23,42,0.14), 0 10px 18px rgba(15,23,42,0.14), inset 0 3px 6px rgba(255,255,255,0.9);
+      transform: translateZ(14px);
+      animation: h3dPillBob 4.2s ease-in-out infinite;
+    }
+    .feat-pill-3d.feat-blue { background: linear-gradient(150deg, #f0f9ff 0%, #bae6fd 100%); color: #0369a1; }
+    .feat-pill-3d.feat-gold { background: linear-gradient(150deg, #fefce8 0%, #fde047 100%); color: #92400e; animation-delay: -1.4s; }
+    .feat-pill-3d.feat-pink { background: linear-gradient(150deg, #fdf2f8 0%, #fbcfe8 100%); color: #9d174d; animation-delay: -2.8s; }
+
+    /* Showpiece 3D OYUN SEÇ CTA Button */
+    .hero-card-3d #btn-start {
+      position: relative;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.85);
+      border-radius: 26px;
+      padding: 17px 38px;
+      font-size: 21px;
+      box-shadow:
+        0 9px 0 #15803d,
+        0 18px 30px rgba(21,128,61,0.34),
+        inset 0 4px 10px rgba(255,255,255,0.48);
+      transition: transform 0.16s cubic-bezier(.22,1.4,.36,1), box-shadow 0.16s ease;
+    }
+    .hero-card-3d #btn-start:not(:disabled)::after {
+      content: "";
+      position: absolute;
+      top: -40%; left: -120%; width: 55%; height: 180%;
+      background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.58) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(22deg);
+      animation: badgeSheen 3.6s ease-in-out infinite;
+    }
+    .hero-card-3d #btn-start:not(:disabled):hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 0 #15803d, 0 24px 36px rgba(21,128,61,0.4), inset 0 4px 10px rgba(255,255,255,0.55);
+    }
+    .hero-card-3d #btn-start:not(:disabled):active {
+      transform: translateY(6px);
+      box-shadow: 0 3px 0 #15803d, 0 8px 16px rgba(21,128,61,0.28);
+    }
+
+    /* Girl Theme 3D Adaptation */
+    body.theme-girl .hero-card.hero-card-3d {
+      background: linear-gradient(165deg, rgba(255,255,255,0.98) 0%, rgba(253,242,248,0.96) 55%, rgba(245,208,254,0.88) 100%);
+      box-shadow:
+        0 14px 0 rgba(190,24,93,0.2),
+        0 26px 48px rgba(131,24,67,0.2),
+        inset 0 6px 14px rgba(255,255,255,0.98),
+        inset 0 -8px 18px rgba(190,24,93,0.08);
+    }
+    body.theme-girl .hero-card-3d h1 {
+      color: #be185d;
+      text-shadow: 0 2px 0 #fbcfe8, 0 4px 0 rgba(190,24,93,0.2), 0 8px 18px rgba(190,24,93,0.18);
+    }
+    body.theme-girl .home-orb.orb-1 {
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #f9a8d4 40%, #db2777 100%);
+    }
+    body.theme-girl .home-orb.orb-4 {
+      background: radial-gradient(circle at 30% 28%, #fff1f2 0%, #e879f9 42%, #a21caf 100%);
+    }
+    body.theme-girl .mascot-orb-3d.mascot-left {
+      background: linear-gradient(145deg, #fdf2f8 0%, #f9a8d4 55%, #db2777 100%);
+    }
+    body.theme-girl .mascot-orb-3d.mascot-right {
+      background: linear-gradient(145deg, #faf5ff 0%, #d8b4fe 55%, #9333ea 100%);
+    }
+
+    @keyframes h3dOrbFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(0, -14px, 0) scale(1.06); }
+    }
+    @keyframes h3dToyFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)) rotateY(-8deg); }
+      50%      { transform: translate3d(0, -12px, 14px) rotate(calc(var(--rot, 0deg) * -0.5)) rotateY(10deg); }
+    }
+    @keyframes h3dMascotLeft {
+      0%, 100% { transform: translateY(0) rotate(-6deg) rotateY(-8deg); }
+      50%      { transform: translateY(-9px) rotate(2deg) rotateY(8deg); }
+    }
+    @keyframes h3dMascotRight {
+      0%, 100% { transform: translateY(0) rotate(6deg) rotateY(8deg); }
+      50%      { transform: translateY(-9px) rotate(-2deg) rotateY(-8deg); }
+    }
+    @keyframes h3dSpinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes h3dPillBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    /* Mobile responsive sizing so 3D toys frame neatly without overlapping */
+    @media (max-width: 680px) {
+      .home-3d-stage { inset: -8px -4px -6px; }
+      .home-toy { width: 42px; height: 42px; font-size: 22px; border-radius: 13px; border-width: 2px; }
+      .toy-cube, .toy-pad { display: none; }
+      .toy-star { top: -10px; left: 8px; }
+      .toy-rocket { top: -10px; right: 8px; }
+      .toy-trophy { bottom: -10px; left: 10px; }
+      .toy-music { bottom: -10px; right: 10px; }
+      .home-orb.orb-1 { width: 38px; height: 38px; top: 56px; left: -6px; }
+      .home-orb.orb-2 { width: 34px; height: 34px; top: 56px; right: -6px; }
+      .home-orb.orb-3, .home-orb.orb-4 { display: none; }
+      .hero-card.hero-card-3d { padding: 20px 14px 24px; border-radius: 28px; }
+      .mascot-orb-3d { width: 60px; height: 60px; font-size: 34px; border-radius: 20px; border-width: 3px; }
+      .hero-card-3d .hero-avatar-ring { width: 104px; height: 104px; }
+      .hero-mascots { gap: 12px; }
+      .feat-pill-3d { padding: 6px 11px; font-size: 12.5px; }
+      .hero-card-3d #btn-start { font-size: 19px; padding: 15px 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-orb, .home-toy, .home-toy::after, .mascot-orb-3d, .mascot-orb-3d::after,
+      .hero-avatar-orbit, .feat-pill-3d, .hero-card-3d #btn-start::after {
+        animation: none !important;
+      }
+    }
+
+  
+    /* === 52. Yapboz Ustası (Jigsaw Planet style, v.4.8) === */
+    .jg-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .jg-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #6b6f75;
+      border: 4px solid #3f4348;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.32);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .jg-canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+    .jg-canvas.dragging { cursor: grabbing; }
+    .jg-preview-pop {
+      position: absolute; top: 10px; right: 10px; width: 170px; max-width: 34%;
+      border-radius: 10px; border: 3px solid #f8fafc;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      overflow: hidden; display: none; z-index: 4; background: #1e293b;
+    }
+    .jg-preview-pop.show { display: block; }
+    .jg-preview-pop img { display: block; width: 100%; height: auto; }
+    .jg-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(180deg, #33373d 0%, #202327 100%);
+      color: #f8fafc; padding: 7px 12px; font-weight: 800; font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .jg-tb-left, .jg-tb-right { display: flex; align-items: center; gap: 6px; }
+    .jg-tb-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.10);
+      color: #f8fafc; border-radius: 8px;
+      padding: 5px 9px; font-size: 15px; font-weight: 800;
+      cursor: pointer; transition: background 0.14s, transform 0.1s;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .jg-tb-btn:hover { background: rgba(255,255,255,0.22); }
+    .jg-tb-btn.active { background: #0284c7; border-color: #7dd3fc; }
+    .jg-tb-btn:active { transform: scale(0.95); }
+    .jg-progress {
+      flex: 1; text-align: center; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em; color: #e2e8f0;
+    }
+    .jg-tip { font-size: 12.5px; color: #475569; font-weight: 700; text-align: center; }
+    @media (max-width: 600px) {
+      .jg-toolbar { padding: 6px 8px; gap: 4px; font-size: 12px; }
+      .jg-tb-btn { padding: 5px 7px; font-size: 14px; }
+      .jg-tb-btn .jg-lbl { display: none; }
+    }
+
+  
+    /* === Dual-Thumb 0-10+ Age Filter Slider (v.4.9) === */
+    .age-filter-card {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 6px auto 16px;
+      padding: 12px 16px 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.88);
+      border: 2.5px solid rgba(255,255,255,0.98);
+      box-shadow: 0 6px 0 rgba(15,23,42,0.10), 0 12px 22px rgba(15,23,42,0.12), inset 0 3px 6px rgba(255,255,255,0.95);
+      text-align: left;
+    }
+    .age-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; font-weight: 900; font-size: 14px; color: #0f172a;
+    }
+    .age-count-badge {
+      background: #fee2e2; color: #b91c1c;
+      padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    }
+    .age-labels-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 900; font-size: 15px; color: #1e293b; margin-bottom: 6px;
+    }
+    .age-slider-wrap {
+      position: relative; height: 28px; display: flex; align-items: center;
+    }
+    .age-track-bg {
+      position: absolute; left: 0; right: 0; height: 8px; border-radius: 999px;
+      background: #e7e2d5;
+    }
+    .age-track-fill {
+      position: absolute; height: 8px; border-radius: 999px;
+      background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+      box-shadow: 0 2px 6px rgba(220,38,38,0.35);
+    }
+    .age-range-inp {
+      position: absolute; left: 0; width: 100%; height: 28px;
+      -webkit-appearance: none; appearance: none;
+      background: transparent; pointer-events: none; margin: 0;
+    }
+    .age-range-inp::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      pointer-events: auto;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #dc2626;
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.28);
+      cursor: grab;
+      transition: transform 0.12s ease;
+    }
+    .age-range-inp::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.16); }
+    .age-range-inp::-moz-range-thumb {
+      pointer-events: auto;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #dc2626;
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.28);
+      cursor: grab;
+    }
+    .age-presets {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px;
+    }
+    .age-preset-btn {
+      border: 2px solid #e2e8f0; background: #f8fafc; color: #334155;
+      border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .age-preset-btn.active {
+      background: #dc2626; border-color: #dc2626; color: #ffffff;
+      box-shadow: 0 3px 8px rgba(220,38,38,0.28);
+    }
+    .map-age-banner {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+      margin: 0 auto 10px; padding: 7px 14px; border-radius: 999px;
+      background: #fef2f2; border: 2px solid #fecaca; color: #991b1b;
+      font-weight: 800; font-size: 13px; max-width: fit-content;
+    }
+    .map-age-reset {
+      border: none; background: #dc2626; color: #fff; border-radius: 999px;
+      padding: 3px 10px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .node-age-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 900;
+      color: #475569; background: rgba(255,255,255,0.78);
+      padding: 1px 7px; border-radius: 999px; margin-top: 2px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+    /* Flash game countdown bar */
+    .flash-timer-bar {
+      width: 100%; max-width: 360px; height: 8px; border-radius: 999px;
+      background: #e2e8f0; overflow: hidden; margin: 10px auto 0;
+    }
+    .flash-timer-fill {
+      height: 100%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+      transition: width 0.1s linear;
+    }
+
   </style>
 </head>
 <body>
@@ -2374,7 +2874,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <button class="icon-btn" id="btn-map" aria-label="Harita" title="Harita">🗺️</button>
       <button class="icon-btn" id="btn-stickers" aria-label="Rozetler" title="Rozetler">🏅</button>
     </div>
-    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 720</span></div>
+    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 795</span></div>
     <div class="timer-wrap">
       <button type="button" class="math-timer-pill" id="math-timer-pill" title="Süreyi değiştirmek için dokun (Matematik sorusu sorulur)">⏱️ 45:00</button>
       <span class="timer-hint">Süreyi Değiştir</span>
@@ -2389,7 +2889,19 @@ to { transform: translateY(6px) rotate(6deg); } }
   <main class="app">
     <!-- Home -->
     <section class="screen active" id="screen-home">
-      <div class="hero-card">
+      <div class="home-3d-stage" aria-hidden="true">
+        <div class="home-orb orb-1"></div>
+        <div class="home-orb orb-2"></div>
+        <div class="home-orb orb-3"></div>
+        <div class="home-orb orb-4"></div>
+        <div class="home-toy toy-star"><span>⭐</span></div>
+        <div class="home-toy toy-cube"><span>🧩</span></div>
+        <div class="home-toy toy-rocket"><span>🚀</span></div>
+        <div class="home-toy toy-pad"><span>🎮</span></div>
+        <div class="home-toy toy-trophy"><span>🏆</span></div>
+        <div class="home-toy toy-music"><span>🎵</span></div>
+      </div>
+      <div class="hero-card hero-card-3d">
         <div class="sil-pick-row" role="group" aria-label="Karakter ve tema seçimi">
           <button type="button" class="sil-choice boy active" id="kt-boy">
             <span class="sil-avatar-mini" id="sil-preview-boy"></span>
@@ -2401,12 +2913,15 @@ to { transform: translateY(6px) rotate(6deg); } }
           </button>
         </div>
         <div class="hero-mascots" id="hero-mascots">
-          <span>🦖</span>
-          <div class="hero-avatar-ring clickable-avatar" id="hero-avatar-btn" title="Fotoğraf eklemek veya değiştirmek için dokun">
-            <div id="hero-avatar-inner" style="width:100%;height:100%;"></div>
-            <span class="avatar-cam-badge" aria-hidden="true">📷</span>
+          <span class="mascot-orb-3d mascot-left" aria-hidden="true"><i class="m-glyph">🦖</i></span>
+          <div class="hero-avatar-3d-wrap">
+            <div class="hero-avatar-orbit" aria-hidden="true"></div>
+            <div class="hero-avatar-ring clickable-avatar" id="hero-avatar-btn" title="Fotoğraf eklemek veya değiştirmek için dokun">
+              <div id="hero-avatar-inner" style="width:100%;height:100%;"></div>
+              <span class="avatar-cam-badge" aria-hidden="true">📷</span>
+            </div>
           </div>
-          <span>🚗</span>
+          <span class="mascot-orb-3d mascot-right" aria-hidden="true"><i class="m-glyph">🚗</i></span>
         </div>
         <h1 id="hero-title">Süper Kahramanın Zeka Macerası</h1>
         <div class="profile-setup">
@@ -2423,8 +2938,34 @@ to { transform: translateY(6px) rotate(6deg); } }
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
         </div>
-        <p class="subtitle">53 Farklı Oyun • 5 Zorluk Seviyesi • 795 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
+        <div class="hero-3d-features" aria-label="Öne çıkan özellikler">
+          <div class="feat-pill-3d feat-blue"><span>🎮</span><b>53 Oyun</b></div>
+          <div class="feat-pill-3d feat-gold"><span>⭐</span><b>795 Yıldız</b></div>
+          <div class="feat-pill-3d feat-pink"><span>🎧</span><b>Sesli Hikâye</b></div>
+        </div>
 
+        <div class="age-filter-card" id="age-filter-card" aria-label="Yaş aralığı filtresi">
+          <div class="age-head">
+            <span>🎯 Yaş Aralığı Seç</span>
+            <span class="age-count-badge" id="age-count-badge">53 oyun</span>
+          </div>
+          <div class="age-labels-row">
+            <span id="age-min-lbl">0 Yaş</span>
+            <span id="age-max-lbl">10+ Yaş</span>
+          </div>
+          <div class="age-slider-wrap">
+            <div class="age-track-bg"></div>
+            <div class="age-track-fill" id="age-track-fill"></div>
+            <input type="range" class="age-range-inp" id="age-min-inp" min="0" max="10" step="1" value="0" aria-label="Minimum yaş" />
+            <input type="range" class="age-range-inp" id="age-max-inp" min="0" max="10" step="1" value="10" aria-label="Maksimum yaş" />
+          </div>
+          <div class="age-presets" id="age-presets">
+            <button type="button" class="age-preset-btn active" data-min="0" data-max="10">Tümü (0-10+)</button>
+            <button type="button" class="age-preset-btn" data-min="0" data-max="4">0-4 Yaş</button>
+            <button type="button" class="age-preset-btn" data-min="4" data-max="7">4-7 Yaş</button>
+            <button type="button" class="age-preset-btn" data-min="7" data-max="10">7-10+ Yaş</button>
+          </div>
+        </div>
         <div class="home-btns">
           <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
           
@@ -2437,6 +2978,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <div class="panel">
         <h2 class="stage-title">Macera Haritası (53 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
+        <div class="map-age-banner" id="map-age-banner" style="display:none;"></div>
         <div class="map-grid" id="map-grid"></div>
       </div>
     </section>
@@ -2471,7 +3013,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.5</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.5.0</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2618,7 +3160,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.4.5</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.5.0</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2693,59 +3235,59 @@ to { transform: translateY(6px) rotate(6deg); } }
       const TR_NUMS = ["Sıfır","Bir","İki","Üç","Dört","Beş","Altı","Yedi","Sekiz","Dokuz","On","On bir","On iki","On üç","On dört","On beş","On altı","On yedi","On sekiz","On dokuz","Yirmi"];
 
       const GAMES = [
-        { id:"shadow",  name:"1. Gölge Avı",       sub:"4'ten 10 gölgeye!",        icon:"🔍", cls:"tile-sky",    sticker:"🦅", sName:"Kartal Göz" },
-        { id:"pattern", name:"2. Örüntü Ustası",   sub:"Sıradaki resmi çöz",       icon:"🧩", cls:"tile-orange", sticker:"🧠", sName:"Zeki Beyin" },
-        { id:"memory",  name:"3. Hafıza Arenası",  sub:"4'ten 10 çifte (20 kart)", icon:"🃏", cls:"tile-purple", sticker:"⚡", sName:"Hızlı Hafıza" },
-        { id:"count",   name:"4. Dikkatli Say",    sub:"10+ karışık obje say",     icon:"🔢", cls:"tile-yellow", sticker:"🎯", sName:"Sayı Ustası" },
-        { id:"odd",     name:"5. Farklı Resmi Bul", sub:"6'dan 20 kutuya!",        icon:"🧐", cls:"tile-teal",   sticker:"🕵️", sName:"Dedektif" },
-        { id:"order",   name:"6. Küçükten Büyüğe", sub:"4'ten 8 boyuta sırala",    icon:"📏", cls:"tile-red",    sticker:"👑", sName:"Sıra Kralı" },
-        { id:"math",    name:"7. Resimli Toplama", sub:"Topla ve çıkar",           icon:"➕", cls:"tile-pink",   sticker:"🎓", sName:"Matematikçi" },
-        { id:"compare", name:"8. Hangisi Çok?",    sub:"İki grubu karşılaştır",    icon:"⚖️", cls:"tile-sky",    sticker:"🦁", sName:"Aslan Göz" },
-        { id:"hunt",    name:"9. Hızlı Hedef",    sub:"10'a kadar hedef yakala!", icon:"🎯", cls:"tile-orange", sticker:"🏹", sName:"Hedef Avcısı" },
-        { id:"sort",    name:"10. Kategori Sepeti", sub:"10+ nesneyi ayır",        icon:"🧺", cls:"tile-purple", sticker:"🌟", sName:"Düzen Ustası" },
-        { id:"maze",    name:"11. Dev Labirent",   sub:"Elmas, anahtar, portal",   icon:"IMG", cls:"tile-yellow", sticker:"🗝️", sName:"Yol Kaptanı" },
-        { id:"color",   name:"12. Renk & Şekil",   sub:"İstenen rengi ve şekli bul", icon:"🎨", cls:"tile-teal", sticker:"🌈", sName:"Renk Ustası" },
-        { id:"opp",     name:"13. Zıt Kavramlar",  sub:"Tersini hemen bul!",       icon:"↔️", cls:"tile-red",    sticker:"💡", sName:"Söz Bilgini" },
-        { id:"syn",     name:"14. Eş Anlamlı Kavramlar", sub:"Aynı anlama gelen sözcük!", icon:"🟰", cls:"tile-sky", sticker:"📖", sName:"Kelime Ustası" },
-        { id:"time",    name:"15. Saat ve Zaman",  sub:"Sabah, öğle, akşam, gece", icon:"🕰️", cls:"tile-indigo", sticker:"⏰", sName:"Zaman Pilotu" },
-        { id:"simon",   name:"16. Renkli Hafıza",   sub:"Yanan sırayı tekrarla!",    icon:"🎵", cls:"tile-pink",   sticker:"🎶", sName:"Ritim Ustası" },
-        { id:"habitat", name:"17. Nerede Yaşar?",    sub:"Deniz, orman, çiftlik",     icon:"🐾", cls:"tile-sky",    sticker:"🦁", sName:"Doğa Kaşifi" },
-        { id:"mirror",  name:"18. İkiz Tablo",       sub:"Aynı 2x2/3x3 deseni bul",   icon:"🔁", cls:"tile-purple", sticker:"🔮", sName:"Ayna Göz" },
-        { id:"catodd",  name:"19. Ait Olmayan",      sub:"Farklı kategoriyi yakala",  icon:"🧺", cls:"tile-yellow", sticker:"🧿", sName:"Kategori Şefi" },
-        { id:"numord",  name:"20. Sayı Sıralama",    sub:"1'den 10'a sırayla dokun",  icon:"📊", cls:"tile-teal",   sticker:"📈", sName:"Sıra Ustası" },
-        { id:"evenodd", name:"21. Çift mi Tek mi?",  sub:"İkili eşleştirip karar ver", icon:"🧦", cls:"tile-red",   sticker:"⚖️", sName:"Denge Ustası" },
-        { id:"matrix",  name:"22. Zeka Matrisi",     sub:"2x2 mantık bulmacası",      icon:"🌟", cls:"tile-indigo", sticker:"💡", sName:"Dahi Çocuk" },
-        { id:"flash",   name:"23. Anlık Hafıza",     sub:"Bak, sakla, hangisi vardı?", icon:"👀", cls:"tile-pink",  sticker:"👁️", sName:"Süper Göz" },
-        { id:"traffic", name:"24. Trafik ve Kural",  sub:"Güvenli yolu seç!",         icon:"🚦", cls:"tile-sky",    sticker:"🚓", sName:"Trafik Polisi" },
-        { id:"hotcold", name:"25. Sıcak mı Soğuk?",  sub:"Sıcağı ve soğuğu ayır",     icon:"🌡️", cls:"tile-purple", sticker:"❄️", sName:"Hava Uzmanı" },
-        { id:"emotion", name:"26. Duygu Oyunu",      sub:"Yüz ifadesini tanı",        icon:"😊", cls:"tile-yellow", sticker:"💖", sName:"Kalp Dostu" },
-        { id:"arena",   name:"27. Büyük Şampiyon",   sub:"Tüm oyunlardan karma final", icon:"🏆", cls:"tile-red",   sticker:"🏆", sName:"Süper Şampiyon" },
-        { id:"moto",    name:"28. Motosiklet Yarışı", sub:"Yıldız topla, engelden kaç!", icon:"🏍️", cls:"tile-orange", sticker:"🏍️", sName:"Motor Kralı" },
-        { id:"draw",    name:"29. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam" },
-        { id:"puzzle",  name:"30. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası" },
-        { id:"en_num",  name:"31. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3" },
-        { id:"en_col",  name:"32. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master" },
-        { id:"en_obj",    name:"33. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero" },
-        { id:"tetris",    name:"34. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🧱", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası" },
-        { id:"sudoku",    name:"35. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
-        { id:"coding",    name:"36. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
-        { id:"snake",     name:"37. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
-        { id:"write_num", name:"38. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
-        { id:"piano",     name:"39. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
-        { id:"elifba_mem",name:"40. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
-        { id:"magic3d",   name:"41. 3D Sihirli Çizim",  sub:"Çizdiğin şekli 3D'ye çevir & döndür!",icon:"🧊", cls:"tile-sky",    sticker:"🧊", sName:"3D Sihirbazı" },
-        { id:"cube3d",    name:"42. 3D Küp Atölyesi",   sub:"20 katlı dev 3D dünya inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar" },
-        { id:"shape3d",   name:"43. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı" },
-        { id:"stories",   name:"44. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi" },
-        { id:"snake3d",   name:"45. 3D Yılan Arenası",   sub:"Rakipleri yen, büyü, sandığı kap!",      icon:"🐍", cls:"tile-teal",   sticker:"🍏", sName:"3D Yılan Ustası" },
-        { id:"stuntbike", name:"46. Akrobasi Motoru",   sub:"Rampalardan uç, havada takla at!",     icon:"🏍️", cls:"tile-orange", sticker:"🏁", sName:"Akrobasi Kralı" },
-        { id:"holeio",     name:"47. Kara Delik (Hole.io)", sub:"Şehri yut, büyü, rakipleri geç!",   icon:"🕳️", cls:"tile-purple", sticker:"🌌", sName:"Şehir Yutan" },
-        { id:"familysort",  name:"48. Renk Ayırma (Family Sort)", sub:"Şişelerdeki renkleri ayır, bölüm atla!", icon:"🧪", cls:"tile-pink", sticker:"🌈", sName:"Ayırma Ustası" },
-        { id:"bubblestorm",  name:"49. Balon Fırtınası (Bubble Storm)", sub:"Ortadan 360° nişan al, balonları patlat!", icon:"🫧", cls:"tile-blue", sticker:"💥", sName:"Fırtına Avcısı" },
-        { id:"countcontrol", name:"50. Ordu Koşusu (Count Control)", sub:"Kapılardan geç, ordunu büyüt, engelleri aş!", icon:"🏃", cls:"tile-cyan", sticker:"⛄", sName:"Ordu Lideri" },
-        { id:"game2048",     name:"51. 2048 Sayı Birleştir", sub:"Aynı sayıları birleştir, 2048'e ulaş!", icon:"🔢", cls:"tile-amber", sticker:"🏆", sName:"2048 Ustası" },
-        { id:"drive3d",      name:"52. 3D Yarış & Sürüş",  sub:"8 yıldızla (%5) açılır • Eğimle 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot" },
-        { id:"mario",        name:"53. Süpper Maryo",      sub:"FİNAL • 16 yıldızla (%10) açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"shadow",  name:"1. Gölge Avı",       sub:"4'ten 10 gölgeye!",        icon:"🔍", cls:"tile-sky",    sticker:"🦅", sName:"Kartal Göz", ages:[2,4] },
+        { id:"pattern", name:"2. Örüntü Ustası",   sub:"Sıradaki resmi çöz",       icon:"🧩", cls:"tile-orange", sticker:"🧠", sName:"Zeki Beyin", ages:[2,4] },
+        { id:"memory",  name:"3. Hafıza Arenası",  sub:"4'ten 10 çifte (20 kart)", icon:"🃏", cls:"tile-purple", sticker:"⚡", sName:"Hızlı Hafıza", ages:[4,10] },
+        { id:"count",   name:"4. Dikkatli Say",    sub:"10+ karışık obje say",     icon:"🔢", cls:"tile-yellow", sticker:"🎯", sName:"Sayı Ustası", ages:[7,10] },
+        { id:"odd",     name:"5. Farklı Resmi Bul", sub:"6'dan 20 kutuya!",        icon:"🧐", cls:"tile-teal",   sticker:"🕵️", sName:"Dedektif", ages:[2,4] },
+        { id:"order",   name:"6. Küçükten Büyüğe", sub:"4'ten 8 boyuta sırala",    icon:"📏", cls:"tile-red",    sticker:"👑", sName:"Sıra Kralı", ages:[3,5] },
+        { id:"math",    name:"7. Resimli Toplama", sub:"Topla ve çıkar",           icon:"➕", cls:"tile-pink",   sticker:"🎓", sName:"Matematikçi", ages:[7,10] },
+        { id:"compare", name:"8. Hangisi Çok?",    sub:"İki grubu karşılaştır",    icon:"⚖️", cls:"tile-sky",    sticker:"🦁", sName:"Aslan Göz", ages:[3,5] },
+        { id:"hunt",    name:"9. Hızlı Hedef",    sub:"10'a kadar hedef yakala!", icon:"🎯", cls:"tile-orange", sticker:"🏹", sName:"Hedef Avcısı", ages:[3,5] },
+        { id:"sort",    name:"10. Kategori Sepeti", sub:"10+ nesneyi ayır",        icon:"🧺", cls:"tile-purple", sticker:"🌟", sName:"Düzen Ustası", ages:[3,5] },
+        { id:"maze",    name:"11. Dev Labirent",   sub:"Elmas, anahtar, portal",   icon:"IMG", cls:"tile-yellow", sticker:"🗝️", sName:"Yol Kaptanı", ages:[4,6] },
+        { id:"color",   name:"12. Renk & Şekil",   sub:"İstenen rengi ve şekli bul", icon:"🎨", cls:"tile-teal", sticker:"🌈", sName:"Renk Ustası", ages:[3,5] },
+        { id:"opp",     name:"13. Zıt Kavramlar",  sub:"Tersini hemen bul!",       icon:"↔️", cls:"tile-red",    sticker:"💡", sName:"Söz Bilgini", ages:[3,7] },
+        { id:"syn",     name:"14. Eş Anlamlı Kavramlar", sub:"Aynı anlama gelen sözcük!", icon:"🟰", cls:"tile-sky", sticker:"📖", sName:"Kelime Ustası", ages:[3,7] },
+        { id:"time",    name:"15. Saat ve Zaman",  sub:"Sabah, öğle, akşam, gece", icon:"🕰️", cls:"tile-indigo", sticker:"⏰", sName:"Zaman Pilotu", ages:[3,6] },
+        { id:"simon",   name:"16. Renkli Hafıza",   sub:"Yanan sırayı tekrarla!",    icon:"🎵", cls:"tile-pink",   sticker:"🎶", sName:"Ritim Ustası", ages:[3,10] },
+        { id:"habitat", name:"17. Nerede Yaşar?",    sub:"Deniz, orman, çiftlik",     icon:"🐾", cls:"tile-sky",    sticker:"🦁", sName:"Doğa Kaşifi", ages:[3,6] },
+        { id:"mirror",  name:"18. İkiz Tablo",       sub:"Aynı 2x2/3x3 deseni bul",   icon:"🔁", cls:"tile-purple", sticker:"🔮", sName:"Ayna Göz", ages:[3,6] },
+        { id:"catodd",  name:"19. Ait Olmayan",      sub:"Farklı kategoriyi yakala",  icon:"🧺", cls:"tile-yellow", sticker:"🧿", sName:"Kategori Şefi", ages:[4,7] },
+        { id:"numord",  name:"20. Sayı Sıralama",    sub:"1'den 10'a sırayla dokun",  icon:"📊", cls:"tile-teal",   sticker:"📈", sName:"Sıra Ustası", ages:[6,7] },
+        { id:"evenodd", name:"21. Çift mi Tek mi?",  sub:"İkili eşleştirip karar ver", icon:"🧦", cls:"tile-red",   sticker:"⚖️", sName:"Denge Ustası", ages:[6,7] },
+        { id:"matrix",  name:"22. Zeka Matrisi",     sub:"2x2 mantık bulmacası",      icon:"🌟", cls:"tile-indigo", sticker:"💡", sName:"Dahi Çocuk", ages:[4,7] },
+        { id:"flash",   name:"23. Anlık Hafıza",     sub:"Bak, sakla, hangisi vardı?", icon:"👀", cls:"tile-pink",  sticker:"👁️", sName:"Süper Göz", ages:[5,7] },
+        { id:"traffic", name:"24. Trafik ve Kural",  sub:"Güvenli yolu seç!",         icon:"🚦", cls:"tile-sky",    sticker:"🚓", sName:"Trafik Polisi", ages:[5,8] },
+        { id:"hotcold", name:"25. Sıcak mı Soğuk?",  sub:"Sıcağı ve soğuğu ayır",     icon:"🌡️", cls:"tile-purple", sticker:"❄️", sName:"Hava Uzmanı", ages:[3,6] },
+        { id:"emotion", name:"26. Duygu Oyunu",      sub:"Yüz ifadesini tanı",        icon:"😊", cls:"tile-yellow", sticker:"💖", sName:"Kalp Dostu", ages:[4,6] },
+        { id:"moto",    name:"27. Motosiklet Yarışı", sub:"Yıldız topla, engelden kaç!", icon:"🏍️", cls:"tile-orange", sticker:"🏍️", sName:"Motor Kralı", ages:[3,10] },
+        { id:"draw",    name:"28. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam", ages:[2,10] },
+        { id:"puzzle",  name:"29. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası", ages:[3,8] },
+        { id:"en_num",  name:"30. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3", ages:[6,10] },
+        { id:"en_col",  name:"31. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master", ages:[3,10] },
+        { id:"en_obj",    name:"32. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero", ages:[3,10] },
+        { id:"tetris",    name:"33. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🟪", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası", ages:[6,10] },
+        { id:"sudoku",    name:"34. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası", ages:[6,10] },
+        { id:"coding",    name:"35. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu", ages:[5,9] },
+        { id:"snake",     name:"36. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası", ages:[4,10] },
+        { id:"write_num", name:"37. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası", ages:[6,7] },
+        { id:"piano",     name:"38. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist", ages:[3,10] },
+        { id:"elifba_mem",name:"39. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası", ages:[4,10] },
+        { id:"magic3d",   name:"40. 3D Sihirli Çizim",  sub:"Çizdiğin şekli 3D'ye çevir & döndür!",icon:"🧊", cls:"tile-sky",    sticker:"🧊", sName:"3D Sihirbazı", ages:[3,10] },
+        { id:"cube3d",    name:"41. 3D Küp Atölyesi",   sub:"20 katlı dev 3D dünya inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar", ages:[4,8] },
+        { id:"shape3d",   name:"42. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı", ages:[4,8] },
+        { id:"stories",   name:"43. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi", ages:[0,6] },
+        { id:"snake3d",   name:"44. 3D Yılan Arenası",   sub:"Rakipleri yen, büyü, sandığı kap!",      icon:"🐍", cls:"tile-teal",   sticker:"🍏", sName:"3D Yılan Ustası", ages:[4,10] },
+        { id:"stuntbike", name:"45. Akrobasi Motoru",   sub:"Rampalardan uç, havada takla at!",     icon:"🏍️", cls:"tile-orange", sticker:"🏁", sName:"Akrobasi Kralı", ages:[5,10] },
+        { id:"holeio",     name:"46. Kara Delik", sub:"Şehri yut, büyü, rakipleri geç!",   icon:"🕳️", cls:"tile-purple", sticker:"🌌", sName:"Şehir Yutan", ages:[4,10] },
+        { id:"familysort",  name:"47. Renk Ayırma", sub:"Şişelerdeki renkleri ayır, bölüm atla!", icon:"🧪", cls:"tile-pink", sticker:"🌈", sName:"Ayırma Ustası", ages:[4,10] },
+        { id:"bubblestorm",  name:"48. Balon Fırtınası", sub:"Ortadan 360° nişan al, balonları patlat!", icon:"🫧", cls:"tile-blue", sticker:"💥", sName:"Fırtına Avcısı", ages:[4,10] },
+        { id:"countcontrol", name:"49. Ordu Koşusu", sub:"Kapılardan geç, ordunu büyüt, engelleri aş!", icon:"🏃", cls:"tile-cyan", sticker:"⛄", sName:"Ordu Lideri", ages:[4,10] },
+        { id:"game2048",     name:"50. 2048 Sayı Birleştir", sub:"Aynı sayıları birleştir, 2048'e ulaş!", icon:"🔢", cls:"tile-amber", sticker:"🏆", sName:"2048 Ustası", ages:[6,10] },
+        { id:"jigsaw",       name:"51. Yapboz Ustası",     sub:"Gerçek kilitli parçaları birleştir, tamamla!", icon:"🧩", cls:"tile-teal",   sticker:"🧩", sName:"Yapboz Ustası", ages:[3,9] },
+        { id:"drive3d",      name:"52. 3D Yarış & Sürüş",  sub:"8 yıldızla (%5) açılır • Eğimle 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot", ages:[5,10] },
+        { id:"mario",        name:"53. Süpper Maryo",      sub:"FİNAL • 16 yıldızla (%10) açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı", ages:[5,10] }
       ];
 
       const POOL = {
@@ -2870,6 +3412,14 @@ to { transform: translateY(6px) rotate(6deg); } }
         { icon:"🟢", q:"Trafik ışığı YEŞİL yandı. Ne yapmalıyız?", ans:"Geçebiliriz", opts:["Geçebiliriz","Durmalıyız","Uyumalıyız","Geri gitmeliyiz"] },
         { icon:"🟡", q:"Trafik ışığı SARI yandı. Ne yapmalıyız?", ans:"Hazırlanmalıyız", opts:["Hazırlanmalıyız","Yolun ortasında oynamalıyız","Koşmalıyız","Gözümüzü kapatmalıyız"] },
         { icon:"🚗", q:"Arabaya binince ne takmalıyız?", ans:"Emniyet kemeri", opts:["Emniyet kemeri","Güneş gözlüğü","Atkı","Şapka"] },
+        { icon:"🚸", q:"Okul geçidinde arabalar ne yapmalıdır?", ans:"Yavaşlayıp durmalı", opts:["Yavaşlayıp durmalı","Korna çalıp hızlanmalı","Sollamalı","Farları kapatmalı"] },
+        { icon:"🚲", q:"Bisiklet sürerken kafamızı korumak için ne takarız?", ans:"Kask", opts:["Kask","Terlik","Eldiven","Bere"] },
+        { icon:"🚑", q:"Sireni çalan ambulansa ne yapmalıyız?", ans:"Yol vermeliyız", opts:["Yol vermeliyız","Önüne geçmeliyiz","Durdurmalıyız","Takip etmeliyiz"] },
+        { icon:"🚶", q:"Yolda yürürken nereden yürümeliyiz?", ans:"Kaldırımdan", opts:["Kaldırımdan","Yolun ortasından","Refüjden","Tünelden"] },
+        { icon:"🦓", q:"Karşıdan karşıya nereden geçmeliyiz?", ans:"Yaya geçidinden", opts:["Yaya geçidinden","Köprü altından","Kavşak ortasından","Koşarak her yerden"] },
+        { icon:"🛑", q:"DUR levhasını görünce ne yapmalıyız?", ans:"Durup sağı solu kontrol etmeli", opts:["Durup sağı solu kontrol etmeli","Hızlanmalı","Gözümüzü kapatmalı","Korna çalıp geçmeli"] },
+        { icon:"🌙", q:"Gece yürürken görünmek için ne giymek iyidir?", ans:"Açık renk / reflektörlü", opts:["Açık renk / reflektörlü","Tamamen siyah","Pijama","Yağmurluksuz"] },
+        { icon:"🧒", q:"Küçük çocuklar arabada nerede oturmalıdır?", ans:"Çocuk koltuğunda", opts:["Çocuk koltuğunda","Ön camda","Bagajda","Ayakta"] },
         { icon:"🚲", q:"Bisiklet sürerken başımıza ne takmalıyız?", ans:"Kask", opts:["Kask","Eldiven","Çizme","Atkı"] },
         { icon:"🚸", q:"Karşıya geçerken nereden yürümeliyiz?", ans:"Yaya geçidinden", opts:["Yaya geçidinden","Otoyol ortasından","Parkın arkasından","Çatıdan"] }
       ];
@@ -2954,6 +3504,14 @@ to { transform: translateY(6px) rotate(6deg); } }
           if (p.stars.length === 52) {
             // Migrate v4.2 -> v4.3: insert game2048 before drive3d & mario
             p.stars.splice(p.stars.length - 2, 0, [0,0,0,0,0]);
+          }
+          if (p.stars.length === 53) {
+            // Migrate v4.7 -> v4.8: insert jigsaw before drive3d & mario
+            p.stars.splice(p.stars.length - 2, 0, [0,0,0,0,0]);
+          }
+          if (p.stars.length === 54) {
+            // Migrate v4.8 -> v4.9: remove #27 arena (index 26)
+            p.stars.splice(26, 1);
           }
           if (p.stars.length !== 53) return {};
           p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
@@ -3325,6 +3883,62 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
       }
       function fb(msg) { $("play-feedback").textContent = msg; }
+      
+      const AGE_FILTER_KEY = "zeka_age_filter_v1";
+      let ageRange = (() => {
+        try {
+          const s = JSON.parse(localStorage.getItem(AGE_FILTER_KEY) || "null");
+          if (s && Number.isFinite(s.min) && Number.isFinite(s.max)) {
+            return { min: Math.max(0, Math.min(10, s.min)), max: Math.max(0, Math.min(10, s.max)) };
+          }
+        } catch(e){}
+        return { min: 0, max: 10 };
+      })();
+      const gameMatchesAge = (g) => {
+        if (!g.ages) return true;
+        return g.ages[1] >= ageRange.min && g.ages[0] <= ageRange.max;
+      };
+      const fmtAge = (v) => v >= 10 ? "10+ Yaş" : `${v} Yaş`;
+      const syncAgeUI = () => {
+        const minI = $("age-min-inp"), maxI = $("age-max-inp"), fill = $("age-track-fill");
+        const minL = $("age-min-lbl"), maxL = $("age-max-lbl"), badge = $("age-count-badge");
+        if (minI) minI.value = String(ageRange.min);
+        if (maxI) maxI.value = String(ageRange.max);
+        if (minL) minL.textContent = fmtAge(ageRange.min);
+        if (maxL) maxL.textContent = fmtAge(ageRange.max);
+        if (fill) {
+          fill.style.left = `${(ageRange.min / 10) * 100}%`;
+          fill.style.width = `${((ageRange.max - ageRange.min) / 10) * 100}%`;
+        }
+        const matchCnt = GAMES.filter(gameMatchesAge).length;
+        if (badge) badge.textContent = `${matchCnt} oyun`;
+        const pres = $("age-presets");
+        if (pres) pres.querySelectorAll(".age-preset-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.min) === ageRange.min && Number(b.dataset.max) === ageRange.max);
+        });
+        try { localStorage.setItem(AGE_FILTER_KEY, JSON.stringify(ageRange)); } catch(e){}
+      };
+      const initAgeSlider = () => {
+        const minI = $("age-min-inp"), maxI = $("age-max-inp"), pres = $("age-presets");
+        if (!minI || !maxI) return;
+        const onSlide = (who) => {
+          let a = Number(minI.value), b = Number(maxI.value);
+          if (a > b) { if (who === "min") a = b; else b = a; }
+          ageRange = { min: a, max: b };
+          syncAgeUI();
+        };
+        minI.addEventListener("input", () => onSlide("min"));
+        maxI.addEventListener("input", () => onSlide("max"));
+        if (pres) pres.querySelectorAll(".age-preset-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            ageRange = { min: Number(b.dataset.min), max: Number(b.dataset.max) };
+            syncAgeUI();
+          });
+        });
+        syncAgeUI();
+      };
+      setTimeout(initAgeSlider, 60);
+
       function renderMap() {
         const grid = $("map-grid"); grid.innerHTML = "";
         const t = state.tier;
@@ -3335,7 +3949,21 @@ to { transform: translateY(6px) rotate(6deg); } }
         const driveOpen = isDriveUnlocked();
         const marioReq = getMarioRequiredStars();
         const marioOpen = isMarioUnlocked();
+        const ab = $("map-age-banner");
+        const isAgeFiltered = (ageRange.min > 0 || ageRange.max < 10);
+        const ageMatchTotal = GAMES.filter(gameMatchesAge).length;
+        if (ab) {
+          if (isAgeFiltered) {
+            ab.style.display = "flex";
+            ab.innerHTML = `<span>🎯 ${fmtAge(ageRange.min)} – ${fmtAge(ageRange.max)} • ${ageMatchTotal} Oyun</span><button type="button" class="map-age-reset" id="btn-age-show-all">Tümünü Göster</button>`;
+            const rst = $("btn-age-show-all");
+            if (rst) rst.onclick = () => { ageRange = { min: 0, max: 10 }; syncAgeUI(); renderMap(); };
+          } else {
+            ab.style.display = "none";
+          }
+        }
         GAMES.forEach((g,idx) => {
+          if (!q && !gameMatchesAge(g)) return;
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
           const earned = Math.max(0, ...state.stars[idx]);
           const isDriveLock = (g.id === "drive3d" && !driveOpen);
@@ -3477,7 +4105,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
-        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "snake3d" || gameId === "stuntbike" || gameId === "holeio" || gameId === "familysort" || gameId === "bubblestorm" || gameId === "countcontrol" || gameId === "game2048" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
+        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "snake3d" || gameId === "stuntbike" || gameId === "holeio" || gameId === "familysort" || gameId === "bubblestorm" || gameId === "countcontrol" || gameId === "game2048" || gameId === "jigsaw" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
       }
 
@@ -3956,6 +4584,8 @@ to { transform: translateY(6px) rotate(6deg); } }
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:48px">${q.icon}</div><div class="big-text-prompt">${q.q}</div>`;
           const timeOpts = buildTierOpts(q, TIME_QS, t, [2, 3, 4, 4, 4]);
+          const matHintBtn = document.createElement("button"); matHintBtn.type="button"; matHintBtn.className="big-btn small orange"; matHintBtn.style.margin="6px auto"; matHintBtn.textContent="💡 İpucu Göster"; matHintBtn.onclick=()=>{ fb(matRuleTxt); sfx.tap(); };
+          body.appendChild(matHintBtn);
           const cg = document.createElement("div"); cg.className="choices-2";
           speak(q.q);
           timeOpts.forEach(opt=>{
@@ -4120,6 +4750,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           for (let k = 0; k < p.length && rawOpts.length < nOpts; k++) {
             if (!rawOpts.includes(p[k])) rawOpts.push(p[k]);
           }
+          const matRuleTxt = rule === "row" ? "💡 İpucu: Yatay satırlar aynı!" : (rule === "col" ? "💡 İpucu: Dikey sütunlar aynı!" : "💡 İpucu: Çapraz kutular aynı!");
           setHeader("Zeka Matrisi", rule === "diag" ? "Çapraz kurala göre soru işareti yerine hangisi gelmeli?" : "Soru işareti yerine hangisi gelmeli?", badge);
           const mg = document.createElement("div"); mg.className="matrix-grid";
           mg.innerHTML = `<div class="matrix-cell">${cells[0]}</div><div class="matrix-cell">${cells[1]}</div><div class="matrix-cell">${cells[2]}</div><div class="matrix-cell q">?</div>`;
@@ -4135,7 +4766,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         // 24. FLASH MEMORY
         else if (g === "flash") {
           const p = shuffle(uniquePool());
-          const showN = Math.min(4, 2 + Math.floor(t/2));
+          const showN = [2, 3, 4, 5, 6][t] || 4;
           const shown = p.slice(0, showN);
           const target = pick(shown);
           const opts = smartShuffleOpts([target, ...p.slice(showN, showN+3)], target);
@@ -4201,14 +4832,51 @@ to { transform: translateY(6px) rotate(6deg); } }
           sayBtn.type = "button";
           sayBtn.className = "big-btn small orange";
           sayBtn.textContent = "🔊 Tekrar Dinle";
-          sayBtn.onclick = () => { sfx.tap(); speak(promptTxt); };
+          const playEmoVoice = () => {
+            if (!state.soundOn) return;
+            // Expressive Web Audio emotion chime so sound always plays reliably
+            try {
+              const ac = ensureAudio();
+              if (ac) {
+                const now = ac.currentTime;
+                const notes = q.ans.includes("Mutlu") || q.ans.includes("Heyecan") ? [523,659,784]
+                  : (q.ans.includes("Üzgün") ? [392,330,262]
+                  : (q.ans.includes("Kızgın") ? [220,185,165]
+                  : (q.ans.includes("Şaşkın") ? [440,660,880] : [494,587,659])));
+                notes.forEach((f, i) => {
+                  const o = ac.createOscillator(), gn = ac.createGain();
+                  o.type = "triangle"; o.frequency.setValueAtTime(f, now + i * 0.11);
+                  gn.gain.setValueAtTime(0.0001, now + i * 0.11);
+                  gn.gain.exponentialRampToValueAtTime(0.16, now + i * 0.11 + 0.02);
+                  gn.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.24);
+                  o.connect(gn); gn.connect(ac.destination);
+                  o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.25);
+                });
+              }
+            } catch(e){}
+            // Real Turkish spoken prompt fallback (needed because emotion names are dynamic!)
+            if ("speechSynthesis" in window) {
+              try {
+                window.speechSynthesis.cancel();
+                const allV = window.speechSynthesis.getVoices() || [];
+                const trV = allV.filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
+                const best = trV.find(v => isNaturalVoice(v)) || trV[0] || null;
+                const u = new SpeechSynthesisUtterance(promptTxt);
+                u.lang = best ? best.lang : "tr-TR";
+                if (best) u.voice = best;
+                u.rate = 0.92; u.pitch = 1.04;
+                window.speechSynthesis.speak(u);
+              } catch(e){}
+            }
+          };
+          sayBtn.onclick = () => { sfx.tap(); playEmoVoice(); };
           const pTxt = document.createElement("div");
           pTxt.className = "big-text-prompt";
           pTxt.textContent = `Sesi dinle: "${q.ans}" hangisi?`;
           vb.append(sayBtn, pTxt);
           const emoOpts = buildTierOpts(q, EMOTIONS, t, [2, 3, 4, 5, 6]);
           const cg = document.createElement("div"); cg.className = emoOpts.length >= 5 ? "obj-grid-5" : "choices-2";
-          speak(promptTxt);
+          setTimeout(playEmoVoice, 120);
           emoOpts.forEach(opt=>{
             const ico = OPT_ICONS[opt] || "😊";
             const b = document.createElement("button");
@@ -4538,8 +5206,8 @@ to { transform: translateY(6px) rotate(6deg); } }
           const colorBar = document.createElement("div"); colorBar.className = "draw-toolbar";
           const allColors = [
             "#ef4444","#f97316","#facc15","#22c55e","#0ea5e9",
-            "#2563eb","#a855f7","#ec4899","#92400e","#0f172a",
-            "#84cc16","#14b8a6","#f472b6","#64748b",
+            "#2563eb","#a855f7","#ec4899","#64748b","#0f172a",
+            "#94a3b8","#92400e","#84cc16","#14b8a6",
             "#b91c1c","#fb923c","#fde047","#15803d","#06b6d4","#6366f1"
           ];
           const paletteCount = [10, 14, 20, 20, 20][t] || 20;
@@ -4638,8 +5306,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           const colorPagesBar = document.createElement("div"); colorPagesBar.className = "coloring-bar";
           const cpLabel = document.createElement("span");
           cpLabel.style.cssText = "font-weight:900;font-size:13px;color:#0369a1;";
-          cpLabel.textContent = "🖍️ Boyama Sayfası:";
-          colorPagesBar.appendChild(cpLabel);
+          // Boyama Sayfası label removed per user request
 
           const sketchBar = document.createElement("div");
           sketchBar.className = "sketch-ctrl-bar hidden";
@@ -8281,9 +8948,13 @@ to { transform: translateY(6px) rotate(6deg); } }
             { id:"crown", lbl:"👑 Taç" },
             { id:"bolt",  lbl:"⚡ Şimşek" },
             { id:"dino",  lbl:"🦖 Dino" },
-            { id:"car",   lbl:"🚗 Araba" }
+            { id:"car",   lbl:"🚗 Araba" },
+            { id:"rocket", lbl:"🚀 Roket" },
+            { id:"trophy", lbl:"🏆 Kupa" },
+            { id:"butterfly", lbl:"🦋 Kelebek" },
+            { id:"rainbow", lbl:"🌈 Gökkuşağı" }
           ];
-          const shapes = allShapes.slice(0, [3, 5, 7, 7, 7][t]);
+          const shapes = allShapes.slice(0, [5, 7, 9, 11, 11][t]);
           const hints = [
             "Şekle dokun veya çiz, sonra 3D Yap butonuna bas!",
             "Çizimini 3 boyutlu yap, kalınlığını değiştir!",
@@ -8375,6 +9046,20 @@ to { transform: translateY(6px) rotate(6deg); } }
               pctx.rect(34, 142, 212, 56); pctx.fill();
               pctx.beginPath(); pctx.moveTo(74, 142); pctx.lineTo(106, 86); pctx.lineTo(176, 86); pctx.lineTo(208, 142); pctx.closePath(); pctx.fill();
               pctx.beginPath(); pctx.arc(86, 202, 28, 0, Math.PI * 2); pctx.arc(194, 202, 28, 0, Math.PI * 2); pctx.fill();
+            } else if (id === "rocket") {
+              pctx.beginPath(); pctx.moveTo(140, 26); pctx.lineTo(182, 92); pctx.lineTo(182, 198); pctx.lineTo(98, 198); pctx.lineTo(98, 92); pctx.closePath(); pctx.fill();
+              pctx.beginPath(); pctx.moveTo(98, 148); pctx.lineTo(54, 212); pctx.lineTo(98, 198); pctx.fill();
+              pctx.beginPath(); pctx.moveTo(182, 148); pctx.lineTo(226, 212); pctx.lineTo(182, 198); pctx.fill();
+              pctx.beginPath(); pctx.moveTo(116, 198); pctx.lineTo(140, 250); pctx.lineTo(164, 198); pctx.fill();
+            } else if (id === "trophy") {
+              pctx.beginPath(); pctx.moveTo(74, 52); pctx.lineTo(206, 52); pctx.lineTo(186, 148); pctx.lineTo(94, 148); pctx.closePath(); pctx.fill();
+              pctx.fillRect(126, 148, 28, 48); pctx.fillRect(88, 196, 104, 28);
+            } else if (id === "butterfly") {
+              pctx.beginPath(); pctx.ellipse(90, 108, 56, 48, -0.35, 0, Math.PI * 2); pctx.ellipse(190, 108, 56, 48, 0.35, 0, Math.PI * 2);
+              pctx.ellipse(96, 182, 42, 36, 0.25, 0, Math.PI * 2); pctx.ellipse(184, 182, 42, 36, -0.25, 0, Math.PI * 2); pctx.fill();
+              pctx.fillRect(130, 72, 20, 138);
+            } else if (id === "rainbow") {
+              pctx.beginPath(); pctx.arc(140, 208, 112, Math.PI, 0); pctx.arc(140, 208, 56, 0, Math.PI, true); pctx.closePath(); pctx.fill();
             }
             rebuildVoxels();
             tone(540, 0.06);
@@ -9037,10 +9722,28 @@ to { transform: translateY(6px) rotate(6deg); } }
               quads:[[0,1,2],[4,3,5],[0,3,4,1],[1,4,5,2],[2,5,3,0]] },
             { id:"hexpyr", name:"Altıgen Piramit", ico:"🏰", faces:7, corners:7, edges:12, color:"#14b8a6",
               verts:[[1.15,-0.8,0],[0.57,-0.8,1.0],[-0.57,-0.8,1.0],[-1.15,-0.8,0],[-0.57,-0.8,-1.0],[0.57,-0.8,-1.0],[0,1.3,0]],
-              quads:[[0,1,2,3,4,5],[0,1,6],[1,2,6],[2,3,6],[3,4,6],[4,5,6],[5,0,6]] }
+              quads:[[0,1,2,3,4,5],[0,1,6],[1,2,6],[2,3,6],[3,4,6],[4,5,6],[5,0,6]] },
+            { id:"tripyr", name:"Üçgen Piramit", ico:"📐", faces:4, corners:4, edges:6, color:"#ef4444",
+              verts:[[0,1.25,0],[1.15,-0.85,0.65],[-1.15,-0.85,0.65],[0,-0.85,-1.15]],
+              quads:[[0,1,2],[0,2,3],[0,3,1],[3,2,1]] },
+            { id:"pentpyr", name:"Beşgen Piramit", ico:"⭐", faces:6, corners:6, edges:10, color:"#f97316",
+              verts:[...Array.from({length:5},(_,i)=>[Math.cos(i*2*Math.PI/5)*1.12,-0.85,Math.sin(i*2*Math.PI/5)*1.12]),[0,1.28,0]],
+              quads:[[0,1,2,3,4],[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,0,5]] },
+            { id:"hexprism", name:"Altıgen Prizma", ico:"🔩", faces:8, corners:12, edges:18, color:"#0ea5e9",
+              verts:[...Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3)*1.05,-0.85,Math.sin(i*Math.PI/3)*1.05]),...Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3)*1.05,0.85,Math.sin(i*Math.PI/3)*1.05])],
+              quads:[[0,1,2,3,4,5],[11,10,9,8,7,6],[0,6,7,1],[1,7,8,2],[2,8,9,3],[3,9,10,4],[4,10,11,5],[5,11,6,0]] },
+            { id:"cyl", name:"Silindir", ico:"🛢️", faces:3, corners:0, edges:2, color:"#6366f1",
+              verts:[...Array.from({length:10},(_,i)=>[Math.cos(i*2*Math.PI/10)*0.95,-0.95,Math.sin(i*2*Math.PI/10)*0.95]),...Array.from({length:10},(_,i)=>[Math.cos(i*2*Math.PI/10)*0.95,0.95,Math.sin(i*2*Math.PI/10)*0.95])],
+              quads:[Array.from({length:10},(_,i)=>i),Array.from({length:10},(_,i)=>19-i),...Array.from({length:10},(_,i)=>[i,(i+1)%10,((i+1)%10)+10,i+10])] },
+            { id:"cone", name:"Koni", ico:"🍦", faces:2, corners:1, edges:1, color:"#f43f5e",
+              verts:[...Array.from({length:10},(_,i)=>[Math.cos(i*2*Math.PI/10)*1.05,-0.9,Math.sin(i*2*Math.PI/10)*1.05]),[0,1.25,0]],
+              quads:[Array.from({length:10},(_,i)=>i),...Array.from({length:10},(_,i)=>[i,(i+1)%10,10])] },
+            { id:"octprism", name:"Sekizgen Prizma", ico:"🛑", faces:10, corners:16, edges:24, color:"#10b981",
+              verts:[...Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4)*1.05,-0.72,Math.sin(i*Math.PI/4)*1.05]),...Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4)*1.05,0.72,Math.sin(i*Math.PI/4)*1.05])],
+              quads:[[0,1,2,3,4,5,6,7],[15,14,13,12,11,10,9,8],...Array.from({length:8},(_,i)=>[i,(i+1)%8,((i+1)%8)+8,i+8])] }
           ];
 
-          const pool = SHAPES.slice(0, [2, 3, 4, 6, 6][t]);
+          const pool = SHAPES.slice(0, [6, 8, 10, 12, 12][t]);
           const target = pick(pool);
           let qMode = "name";
           if (t >= 2 && Math.random() < 0.45) qMode = "faces";
@@ -10196,7 +10899,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           const saveCoins = (v) => { try { localStorage.setItem(CC_KEY, String(v)); } catch {} };
 
           const trackLen = [2100, 2600, 3100, 3700, 4300][t];
-          setHeader("Ordu Koşusu (Count Control)", "Doğru kapıdan geç, mavi ordunu büyüt ve bitişe ulaş!", badge);
+          setHeader("Ordu Koşusu", "Doğru kapıdan geç, mavi ordunu büyüt ve bitişe ulaş!", badge);
           if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
 
           const wrap = document.createElement("div"); wrap.className = "cc-wrap";
@@ -10699,7 +11402,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           try { bestScore = Math.max(0, Number(localStorage.getItem(BS_BEST_KEY)) || 0); } catch {}
           const saveBest = (v) => { try { localStorage.setItem(BS_BEST_KEY, String(v)); } catch {} };
 
-          setHeader("Balon Fırtınası (Bubble Storm)", "Ortadan 360° nişan al, aynı renk 3+ balonu patlat!", badge);
+          setHeader("Balon Fırtınası", "Ortadan 360° nişan al, aynı renk 3+ balonu patlat!", badge);
           if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
 
           const wrap = document.createElement("div"); wrap.className = "bs-wrap";
@@ -11194,7 +11897,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           let curLvl = Math.max(fsSave.lvl, tierMinLvl);
           let gold = fsSave.gold;
 
-          setHeader("Renk Ayırma (Family Sort)", "Aynı renkleri tek şişede topla, altın kazan ve bölüm atla!", badge);
+          setHeader("Renk Ayırma", "Aynı renkleri tek şişede topla, altın kazan ve bölüm atla!", badge);
           if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
 
           const COLORS = [
@@ -11553,12 +12256,15 @@ to { transform: translateY(6px) rotate(6deg); } }
             { name: "Gece Neon Şehri", road: "#1e293b", line: "#38bdf8", sidewalk: "#334155", curb: "#0f172a", park: "#065f46", bg: "#0f172a", night: true, buildings: [["#1e1b4b","#312e81","#ec4899"],["#172554","#1e3a8a","#22d3ee"],["#3b0764","#581c87","#facc15"],["#0f172a","#1e293b","#4ade80"]] },
             { name: "Gökdelenler Vadisi", road: "#475569", line: "#f1f5f9", sidewalk: "#cbd5e1", curb: "#64748b", park: "#15803d", bg: "#334155", night: false, buildings: [["#334155","#64748b","#0ea5e9"],["#1e293b","#475569","#f59e0b"],["#3f3f46","#71717a","#ef4444"],["#0f766e","#115e59","#fde047"]] }
           ];
-          const TH = THEMES[t % THEMES.length];
-          const targetPts = [650, 1050, 1550, 2200, 3000][t];
-          const roundSecs = [80, 95, 110, 125, 140][t];
-          const rivalCount = [5, 6, 7, 8, 9][t];
+          const hiCurLvl = typeof getArcadeLvl === "function" ? getArcadeLvl("holeio") : (t + 1);
+          const TH = THEMES[(Math.max(t, hiCurLvl - 1)) % THEMES.length];
+          const baseTargets = [750, 1250, 1900, 2750, 3800];
+          const extraScale = hiCurLvl > 5 ? 1 + Math.min(1.8, (hiCurLvl - 5) * 0.12) : 1;
+          const targetPts = Math.round(baseTargets[t] * extraScale);
+          const roundSecs = [95, 115, 130, 145, 165][t];
+          const rivalCount = [6, 7, 9, 10, 12][t];
 
-          setHeader(`Kara Delik — ${TH.name}`, "Küçüklerden başla, kombo yap, tüm şehri yut!", badge);
+          setHeader(`Kara Delik — ${TH.name} • Bölüm ${hiCurLvl}`, "Geniş şehri yut, LVL 10'a ulaş, gökdelenleri indir!", badge);
           if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
 
           const wrap = document.createElement("div"); wrap.className = "hi-wrap";
@@ -11588,17 +12294,17 @@ to { transform: translateY(6px) rotate(6deg); } }
           wrap.append(hud, stage, tipEl);
           body.appendChild(wrap);
 
-          const WORLD = 2320;
+          const WORLD = 3680;
           const HALF = WORLD / 2;
           const BLOCK = 440;
           const ROAD_W = 144;
 
-          const LVL_RADIUS = [0, 26, 36, 48, 63, 80, 100, 124];
-          const LVL_NEED = [0, 10, 26, 54, 96, 152, 226, 330];
+          const LVL_RADIUS = [0, 26, 36, 48, 63, 80, 100, 124, 152, 184, 220];
+          const LVL_NEED   = [0, 10, 26, 54, 96, 152, 226, 330, 470, 650, 880];
           const getLvlFromXp = (xp) => {
             let lv = 1;
             for (let i = 1; i < LVL_NEED.length; i++) if (xp >= LVL_NEED[i]) lv = i + 1;
-            return Math.min(7, lv);
+            return Math.min(10, lv);
           };
 
           const hiRRect = (x, y, w, h, r) => {
@@ -11667,6 +12373,10 @@ to { transform: translateY(6px) rotate(6deg); } }
                   addProp("building", bx0 + bw * 0.34, by0 + bh * 0.35, 48, 5, 75, 24, bc[0], { w: 108, d: 90, h: Math.round(72 * tallBias), col2: bc[1], awning: bc[2], hotdog: (idxHash % 4 === 0) });
                   const bc2 = TH.buildings[(idxHash + 1) % TH.buildings.length];
                   addProp("building", bx0 + bw * 0.70, by0 + bh * 0.68, 54, 5, 95, 28, bc2[0], { w: 118, d: 96, h: Math.round(98 * tallBias), col2: bc2[1], awning: bc2[2] });
+                } else if (idxHash % 7 === 0) {
+                  addProp("dome", bx0 + bw * 0.50, by0 + bh * 0.50, 84, 8, 380, 95, "#0284c7", { w: 176, d: 176, h: 110, col2: "#38bdf8", awning: "#facc15" });
+                } else if (idxHash % 3 === 0) {
+                  addProp("tower", bx0 + bw * 0.50, by0 + bh * 0.50, 74, 7, 240, 60, bc[0], { w: 138, d: 124, h: Math.round(168 * tallBias), col2: bc[1], awning: bc[2] });
                 } else {
                   addProp("building", bx0 + bw * 0.50, by0 + bh * 0.50, 64, 6, 140, 38, bc[0], { w: 148, d: 126, h: Math.round(122 * tallBias), col2: bc[1], awning: bc[2], hotdog: (idxHash % 3 === 0) });
                 }
@@ -11768,8 +12478,8 @@ to { transform: translateY(6px) rotate(6deg); } }
           const pName = (state.kidName && state.kidName.trim()) ? state.kidName.trim().slice(0, 12) : "Sen";
           const player = makeHole(pName, spawnX, spawnY, "#38bdf8", true);
 
-          const RIVAL_NAMES = ["Sythe", "BABAA", "Trylissia", "Yuca", "Ege", "Kaya", "Deniz", "Atlas", "Mert"];
-          const RIVAL_RIMS = ["#ef4444", "#22c55e", "#f59e0b", "#a855f7", "#ec4899", "#14b8a6", "#f97316", "#64748b", "#06b6d4"];
+          const RIVAL_NAMES = ["Sythe", "BABAA", "Trylissia", "Yuca", "Ege", "Kaya", "Deniz", "Atlas", "Mert", "Defne", "Arda", "Zeynep"];
+          const RIVAL_RIMS = ["#ef4444", "#22c55e", "#f59e0b", "#a855f7", "#ec4899", "#14b8a6", "#f97316", "#64748b", "#06b6d4", "#e11d48", "#84cc16", "#6366f1"];
           const holes = [player];
           for (let i = 0; i < rivalCount; i++) {
             const a = (i / rivalCount) * Math.PI * 2;
@@ -11902,7 +12612,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
             // Hole sizes, timers & respawn
             for (const h of holes) {
-              const tgtR = LVL_RADIUS[Math.min(7, h.lvl)] + Math.min(10, (h.xp - LVL_NEED[h.lvl - 1]) * 0.24);
+              const tgtR = LVL_RADIUS[Math.min(10, h.lvl)] + Math.min(12, (h.xp - LVL_NEED[Math.min(9, h.lvl - 1)]) * 0.24);
               h.r += (tgtR - h.r) * 0.14;
               if (h.pulse > 0) h.pulse = Math.max(0, h.pulse - dt * 1.8);
               if (h.magnet > 0) h.magnet = Math.max(0, h.magnet - dt);
@@ -12120,7 +12830,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               if (feed[i].life <= 0) feed.splice(i, 1);
             }
 
-            const targetZoom = Math.max(0.50, Math.min(1.06, 1.06 - (player.lvl - 1) * 0.088));
+            const targetZoom = Math.max(0.32, Math.min(1.06, 1.06 - (player.lvl - 1) * 0.082));
             camZoom += (targetZoom - camZoom) * 0.06;
             camX += (player.x - camX) * 0.13;
             camY += (player.y - camY) * 0.13;
@@ -12183,6 +12893,52 @@ to { transform: translateY(6px) rotate(6deg); } }
               ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(-14, 1, 28, 6);
               ctx.fillStyle = "#92400e"; ctx.fillRect(-14, -7, 28, 9);
               ctx.fillStyle = "#b45309"; ctx.fillRect(-14, -10, 28, 4);
+            } else if (p.kind === "tower") {
+              const hw = (p.w || 138) / 2, hd = (p.d || 124) / 2, th = p.h || 168;
+              ctx.fillStyle = "rgba(0,0,0,0.34)";
+              ctx.fillRect(-hw + 18, -hd + 18, hw * 2, hd * 2);
+              // Side tower walls
+              ctx.fillStyle = p.col;
+              hiRRect(-hw, -hd - th * 0.58, hw * 2, hd * 2 + th * 0.58, 10); ctx.fill();
+              // Glowing glass grid windows
+              ctx.fillStyle = TH.night ? "#fef08a" : "rgba(224,242,254,0.68)";
+              for (let wy = -hd - th * 0.48; wy < hd - 16; wy += 20) {
+                for (let wx = -hw + 14; wx < hw - 18; wx += 22) {
+                  ctx.fillRect(wx, wy, 12, 11);
+                }
+              }
+              // Roof deck with helipad H
+              ctx.fillStyle = p.col2 || "#64748b";
+              hiRRect(-hw + 4, -hd - th * 0.58, hw * 2 - 8, hd * 2 - 14, 10); ctx.fill();
+              ctx.strokeStyle = p.awning || "#38bdf8"; ctx.lineWidth = 4;
+              hiRRect(-hw + 12, -hd - th * 0.58 + 8, hw * 2 - 24, hd * 2 - 30, 8); ctx.stroke();
+              const ry = -th * 0.58 - 6;
+              ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3.5;
+              ctx.beginPath(); ctx.arc(0, ry, 26, 0, Math.PI * 2); ctx.stroke();
+              ctx.fillStyle = "#f8fafc"; ctx.font = "900 28px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText("H", 0, ry + 1);
+            } else if (p.kind === "dome") {
+              const dr = p.r || 84;
+              ctx.fillStyle = "rgba(0,0,0,0.34)";
+              ctx.beginPath(); ctx.ellipse(14, 16, dr * 1.02, dr * 0.96, 0, 0, Math.PI * 2); ctx.fill();
+              // Outer concrete stadium ring
+              ctx.fillStyle = "#e2e8f0";
+              ctx.beginPath(); ctx.arc(0, 0, dr, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = p.awning || "#facc15"; ctx.lineWidth = 7;
+              ctx.beginPath(); ctx.arc(0, 0, dr - 5, 0, Math.PI * 2); ctx.stroke();
+              // Glossy curved glass dome
+              const dg = ctx.createRadialGradient(-dr * 0.28, -dr * 0.28, 8, 0, 0, dr * 0.84);
+              dg.addColorStop(0, "#ffffff");
+              dg.addColorStop(0.28, p.col2 || "#38bdf8");
+              dg.addColorStop(1, p.col || "#0284c7");
+              ctx.fillStyle = dg;
+              ctx.beginPath(); ctx.arc(0, -4, dr * 0.82, 0, Math.PI * 2); ctx.fill();
+              // Dome ribs
+              ctx.strokeStyle = "rgba(255,255,255,0.42)"; ctx.lineWidth = 2.5;
+              for (let k = 0; k < 6; k++) {
+                const a = (k / 6) * Math.PI * 2;
+                ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(Math.cos(a) * dr * 0.80, -4 + Math.sin(a) * dr * 0.80); ctx.stroke();
+              }
             } else if (p.kind === "fountain") {
               ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.beginPath(); ctx.arc(3, 5, 28, 0, Math.PI * 2); ctx.fill();
               ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.fill();
@@ -13463,6 +14219,604 @@ to { transform: translateY(6px) rotate(6deg); } }
             rafId = requestAnimationFrame(loop);
           };
           rafId = requestAnimationFrame(loop);
+        }
+        else if (g === "jigsaw") {
+          document.querySelectorAll(".arc-ov-backdrop").forEach(el => el.remove());
+          const jgCurLvl = typeof getArcadeLvl === "function" ? getArcadeLvl("jigsaw") : (t + 1);
+          const GRID_PRESETS = [
+            [3, 2], [4, 3], [5, 3], [5, 4], [6, 4], [6, 5], [7, 5], [8, 5]
+          ];
+          const gIdx = Math.min(GRID_PRESETS.length - 1, Math.max(t, jgCurLvl - 1));
+          const [COLS, ROWS] = GRID_PRESETS[gIdx];
+          const TOTAL_PCS = COLS * ROWS;
+
+          const PUZZLE_THEMES = [
+            "Güneşli Dinozor Vadisi",
+            "Renkli Denizaltı & Resif",
+            "Uzay İstasyonu & Gezegenler",
+            "Masalsı Kale & Gökkuşağı",
+            "Büyük Şehir & Festival"
+          ];
+          const themeIdx = (Math.max(t, jgCurLvl - 1)) % PUZZLE_THEMES.length;
+          const themeName = PUZZLE_THEMES[themeIdx];
+
+          setHeader(`Yapboz Ustası — ${themeName} • Bölüm ${jgCurLvl}`, `${TOTAL_PCS} parçayı birbirine kenetle, resmi tamamla!`, badge);
+          if (state.round === 0) speak("Parçaları sürükleyip birbirine kenetleyerek resmi tamamla!", "start_game");
+
+          // Offscreen artwork generator (800x500 colorful layered scenes, 100% offline!)
+          const IMG_W = 800, IMG_H = 500;
+          const artCv = document.createElement("canvas");
+          artCv.width = IMG_W; artCv.height = IMG_H;
+          const actx = artCv.getContext("2d");
+
+          const paintScene = (idx) => {
+            actx.clearRect(0, 0, IMG_W, IMG_H);
+            if (idx === 0) {
+              // Güneşli Dinozor Vadisi
+              const sky = actx.createLinearGradient(0, 0, 0, 320);
+              sky.addColorStop(0, "#0284c7"); sky.addColorStop(1, "#bae6fd");
+              actx.fillStyle = sky; actx.fillRect(0, 0, IMG_W, IMG_H);
+              // Sun + rays
+              actx.fillStyle = "#fde047"; actx.beginPath(); actx.arc(670, 95, 58, 0, Math.PI * 2); actx.fill();
+              actx.fillStyle = "rgba(254,240,138,0.32)"; actx.beginPath(); actx.arc(670, 95, 86, 0, Math.PI * 2); actx.fill();
+              // Clouds
+              const drawCloud = (cx, cy, s) => {
+                actx.fillStyle = "#ffffff";
+                actx.beginPath(); actx.arc(cx, cy, 26*s, 0, Math.PI*2); actx.arc(cx+28*s, cy-10*s, 32*s, 0, Math.PI*2); actx.arc(cx+62*s, cy, 24*s, 0, Math.PI*2); actx.fill();
+              };
+              drawCloud(120, 82, 1.1); drawCloud(360, 68, 0.9); drawCloud(520, 128, 0.7);
+              // Volcano mountain
+              actx.fillStyle = "#475569"; actx.beginPath(); actx.moveTo(410, 350); actx.lineTo(540, 125); actx.lineTo(605, 125); actx.lineTo(740, 350); actx.closePath(); actx.fill();
+              actx.fillStyle = "#f97316"; actx.beginPath(); actx.moveTo(540, 125); actx.lineTo(572, 165); actx.lineTo(605, 125); actx.closePath(); actx.fill();
+              actx.fillStyle = "#dc2626"; actx.beginPath(); actx.arc(572, 120, 18, 0, Math.PI * 2); actx.fill();
+              // Hills
+              actx.fillStyle = "#22c55e"; actx.beginPath(); actx.moveTo(0, 360); actx.quadraticCurveTo(220, 210, 480, 340); actx.quadraticCurveTo(660, 260, 800, 330); actx.lineTo(800, 500); actx.lineTo(0, 500); actx.fill();
+              actx.fillStyle = "#15803d"; actx.beginPath(); actx.moveTo(0, 400); actx.quadraticCurveTo(320, 320, 580, 420); actx.quadraticCurveTo(720, 370, 800, 395); actx.lineTo(800, 500); actx.lineTo(0, 500); actx.fill();
+              // Lake
+              actx.fillStyle = "#0ea5e9"; actx.beginPath(); actx.ellipse(540, 438, 175, 42, 0, 0, Math.PI * 2); actx.fill();
+              actx.strokeStyle = "#7dd3fc"; actx.lineWidth = 4; actx.beginPath(); actx.ellipse(520, 436, 120, 18, 0, 0, Math.PI * 2); actx.stroke();
+              // Cute Green Dino
+              actx.fillStyle = "#16a34a"; actx.beginPath(); actx.ellipse(225, 355, 86, 52, -0.08, 0, Math.PI * 2); actx.fill();
+              actx.beginPath(); actx.moveTo(145, 345); actx.lineTo(65, 315); actx.lineTo(155, 382); actx.fill();
+              actx.fillRect(175, 390, 26, 58); actx.fillRect(248, 390, 26, 58);
+              actx.beginPath(); actx.moveTo(285, 330); actx.quadraticCurveTo(335, 215, 340, 198); actx.lineTo(368, 212); actx.quadraticCurveTo(348, 290, 310, 360); actx.fill();
+              actx.fillStyle = "#22c55e"; actx.beginPath(); actx.ellipse(362, 196, 36, 26, 0.1, 0, Math.PI * 2); actx.fill();
+              actx.fillStyle = "#fff"; actx.beginPath(); actx.arc(372, 188, 9, 0, Math.PI * 2); actx.fill();
+              actx.fillStyle = "#0f172a"; actx.beginPath(); actx.arc(375, 188, 4.5, 0, Math.PI * 2); actx.fill();
+              // Palms & Flowers
+              for (const [fx, fy, fc] of [[95,435,"#f43f5e"],[145,455,"#fde047"],[310,445,"#a855f7"],[715,430,"#fb923c"]]) {
+                actx.fillStyle = fc; actx.beginPath(); actx.arc(fx, fy, 12, 0, Math.PI*2); actx.fill();
+                actx.fillStyle = "#fff"; actx.beginPath(); actx.arc(fx, fy, 5, 0, Math.PI*2); actx.fill();
+              }
+            } else if (idx === 1) {
+              // Renkli Denizaltı & Resif
+              const sea = actx.createLinearGradient(0, 0, 0, IMG_H);
+              sea.addColorStop(0, "#38bdf8"); sea.addColorStop(0.55, "#0284c7"); sea.addColorStop(1, "#0f172a");
+              actx.fillStyle = sea; actx.fillRect(0, 0, IMG_W, IMG_H);
+              // Light rays
+              for (let i = 0; i < 6; i++) {
+                actx.fillStyle = "rgba(255,255,255,0.08)";
+                actx.beginPath(); actx.moveTo(80 + i*120, 0); actx.lineTo(140 + i*120, 0); actx.lineTo(40 + i*140, 420); actx.lineTo(-40 + i*140, 420); actx.fill();
+              }
+              // Sand bottom
+              actx.fillStyle = "#fde68a"; actx.beginPath(); actx.moveTo(0, 430); actx.quadraticCurveTo(260, 390, 520, 435); actx.quadraticCurveTo(690, 405, 800, 425); actx.lineTo(800, 500); actx.lineTo(0, 500); actx.fill();
+              // Corals & seaweed
+              for (let i = 0; i < 8; i++) {
+                actx.strokeStyle = i % 2 === 0 ? "#16a34a" : "#ec4899"; actx.lineWidth = 14; actx.lineCap = "round";
+                actx.beginPath(); actx.moveTo(60 + i*98, 460); actx.quadraticCurveTo(40 + i*98, 390, 75 + i*98, 330 - (i%3)*28); actx.stroke();
+              }
+              // Yellow Submarine
+              actx.fillStyle = "#facc15"; actx.beginPath(); actx.ellipse(390, 220, 145, 72, 0, 0, Math.PI * 2); actx.fill();
+              actx.fillStyle = "#eab308"; actx.fillRect(340, 118, 92, 52);
+              actx.strokeStyle = "#facc15"; actx.lineWidth = 12; actx.beginPath(); actx.moveTo(385, 118); actx.lineTo(385, 72); actx.lineTo(420, 72); actx.stroke();
+              for (const wx of [310, 390, 470]) {
+                actx.fillStyle = "#7dd3fc"; actx.beginPath(); actx.arc(wx, 218, 22, 0, Math.PI*2); actx.fill();
+                actx.strokeStyle = "#b45309"; actx.lineWidth = 6; actx.stroke();
+              }
+              // Colorful fishes & bubbles
+              for (const [fx, fy, fc, sz] of [[150,150,"#fb7185",28],[650,145,"#f97316",34],[610,305,"#a855f7",26],[180,310,"#34d399",24]]) {
+                actx.fillStyle = fc; actx.beginPath(); actx.ellipse(fx, fy, sz, sz*0.6, 0, 0, Math.PI*2); actx.fill();
+                actx.beginPath(); actx.moveTo(fx-sz*0.8, fy); actx.lineTo(fx-sz*1.5, fy-sz*0.5); actx.lineTo(fx-sz*1.5, fy+sz*0.5); actx.fill();
+                actx.fillStyle = "#0f172a"; actx.beginPath(); actx.arc(fx+sz*0.45, fy-4, 4, 0, Math.PI*2); actx.fill();
+              }
+              for (let i = 0; i < 16; i++) {
+                actx.strokeStyle = "rgba(255,255,255,0.72)"; actx.lineWidth = 3;
+                actx.beginPath(); actx.arc(80 + (i*47)%660, 40 + (i*71)%340, 6 + (i%4)*4, 0, Math.PI*2); actx.stroke();
+              }
+            } else if (idx === 2) {
+              // Uzay İstasyonu & Gezegenler
+              const sp = actx.createLinearGradient(0, 0, IMG_W, IMG_H);
+              sp.addColorStop(0, "#0f172a"); sp.addColorStop(0.5, "#1e1b4b"); sp.addColorStop(1, "#3b0764");
+              actx.fillStyle = sp; actx.fillRect(0, 0, IMG_W, IMG_H);
+              for (let i = 0; i < 90; i++) {
+                actx.fillStyle = i % 5 === 0 ? "#fde047" : "#ffffff";
+                actx.beginPath(); actx.arc((i*89)%IMG_W, (i*53)%IMG_H, 1.4 + (i%3)*0.9, 0, Math.PI*2); actx.fill();
+              }
+              // Ringed Saturn
+              actx.save(); actx.translate(610, 160); actx.rotate(-0.22);
+              actx.strokeStyle = "#fde68a"; actx.lineWidth = 18; actx.beginPath(); actx.ellipse(0, 0, 130, 34, 0, 0, Math.PI*2); actx.stroke();
+              const pg = actx.createRadialGradient(-24, -24, 10, 0, 0, 76);
+              pg.addColorStop(0, "#fef08a"); pg.addColorStop(1, "#d97706");
+              actx.fillStyle = pg; actx.beginPath(); actx.arc(0, 0, 72, 0, Math.PI*2); actx.fill();
+              actx.restore();
+              // Blue Earth bottom-left
+              const eg = actx.createRadialGradient(130, 380, 20, 160, 420, 150);
+              eg.addColorStop(0, "#38bdf8"); eg.addColorStop(1, "#1d4ed8");
+              actx.fillStyle = eg; actx.beginPath(); actx.arc(160, 430, 150, 0, Math.PI*2); actx.fill();
+              actx.fillStyle = "#22c55e"; actx.beginPath(); actx.arc(110, 370, 38, 0, Math.PI*2); actx.arc(210, 410, 44, 0, Math.PI*2); actx.fill();
+              // Rocket
+              actx.save(); actx.translate(390, 240); actx.rotate(-0.55);
+              actx.fillStyle = "#f97316"; actx.beginPath(); actx.moveTo(-24, 68); actx.lineTo(0, 132); actx.lineTo(24, 68); actx.fill();
+              actx.fillStyle = "#f8fafc"; actx.beginPath(); actx.ellipse(0, 0, 38, 86, 0, 0, Math.PI*2); actx.fill();
+              actx.fillStyle = "#ef4444"; actx.beginPath(); actx.moveTo(-32, -32); actx.lineTo(0, -108); actx.lineTo(32, -32); actx.fill();
+              actx.beginPath(); actx.moveTo(-34, 24); actx.lineTo(-68, 78); actx.lineTo(-22, 62); actx.fill();
+              actx.beginPath(); actx.moveTo(34, 24); actx.lineTo(68, 78); actx.lineTo(22, 62); actx.fill();
+              actx.fillStyle = "#38bdf8"; actx.beginPath(); actx.arc(0, -10, 18, 0, Math.PI*2); actx.fill();
+              actx.restore();
+            } else if (idx === 3) {
+              // Masalsı Kale & Gökkuşağı
+              const sky = actx.createLinearGradient(0, 0, 0, 360);
+              sky.addColorStop(0, "#ec4899"); sky.addColorStop(0.5, "#f9a8d4"); sky.addColorStop(1, "#fef3c7");
+              actx.fillStyle = sky; actx.fillRect(0, 0, IMG_W, IMG_H);
+              // Rainbow
+              const rcols = ["#ef4444","#f97316","#facc15","#22c55e","#3b82f6","#a855f7"];
+              rcols.forEach((c, i) => {
+                actx.strokeStyle = c; actx.lineWidth = 18;
+                actx.beginPath(); actx.arc(400, 390, 320 - i*18, Math.PI, 0); actx.stroke();
+              });
+              // Meadow
+              actx.fillStyle = "#22c55e"; actx.fillRect(0, 360, IMG_W, 140);
+              actx.fillStyle = "#16a34a"; actx.beginPath(); actx.ellipse(220, 410, 260, 70, 0, 0, Math.PI*2); actx.fill();
+              // Castle
+              actx.fillStyle = "#f8fafc"; actx.fillRect(280, 220, 240, 165);
+              actx.fillRect(245, 160, 56, 225); actx.fillRect(499, 160, 56, 225); actx.fillRect(365, 130, 70, 120);
+              actx.fillStyle = "#db2777";
+              for (const [tx, ty, tw, th] of [[235,160,76,75],[489,160,76,75],[355,130,90,72]]) {
+                actx.beginPath(); actx.moveTo(tx, ty); actx.lineTo(tx+tw/2, ty-th); actx.lineTo(tx+tw, ty); actx.fill();
+              }
+              actx.fillStyle = "#92400e"; actx.beginPath(); actx.roundRect ? actx.roundRect(368, 305, 64, 80, [32,32,0,0]) : actx.rect(368, 305, 64, 80); actx.fill();
+              for (const [bx, by, bc] of [[115,175,"#fde047"],[680,150,"#38bdf8"],[645,260,"#a855f7"]]) {
+                actx.fillStyle = bc; actx.beginPath(); actx.arc(bx, by, 32, 0, Math.PI*2); actx.fill();
+              }
+            } else {
+              // Büyük Şehir & Festival
+              const sky = actx.createLinearGradient(0, 0, 0, 340);
+              sky.addColorStop(0, "#1d4ed8"); sky.addColorStop(0.55, "#7c3aed"); sky.addColorStop(1, "#fb923c");
+              actx.fillStyle = sky; actx.fillRect(0, 0, IMG_W, IMG_H);
+              // Fireworks
+              for (const [fx, fy, fc] of [[160,110,"#fde047"],[410,95,"#f472b6"],[650,120,"#38bdf8"]]) {
+                for (let k = 0; k < 12; k++) {
+                  const a = (k/12)*Math.PI*2;
+                  actx.strokeStyle = fc; actx.lineWidth = 4;
+                  actx.beginPath(); actx.moveTo(fx, fy); actx.lineTo(fx+Math.cos(a)*54, fy+Math.sin(a)*54); actx.stroke();
+                }
+              }
+              // Colorful Buildings
+              const bld = [[40,210,110,290,"#ef4444"],[160,160,100,340,"#0ea5e9"],[270,235,95,265,"#10b981"],[375,130,115,370,"#f59e0b"],[500,195,95,305,"#ec4899"],[605,155,105,345,"#6366f1"],[720,220,90,280,"#14b8a6"]];
+              for (const [bx, by, bw, bh, bc] of bld) {
+                actx.fillStyle = bc; actx.fillRect(bx, by, bw, bh);
+                actx.fillStyle = "#fef08a";
+                for (let wy = by+18; wy < 460; wy += 32) {
+                  for (let wx = bx+14; wx < bx+bw-18; wx += 26) actx.fillRect(wx, wy, 14, 18);
+                }
+              }
+            }
+          };
+          paintScene(themeIdx);
+
+          const wrap = document.createElement("div"); wrap.className = "jg-wrap";
+          const stage = document.createElement("div"); stage.className = "jg-stage";
+          const cv = document.createElement("canvas");
+          const CW = 960, CH = 560;
+          cv.width = CW; cv.height = CH;
+          cv.className = "jg-canvas";
+          const ctx = cv.getContext("2d");
+
+          // Preview thumbnail popover
+          const previewPop = document.createElement("div"); previewPop.className = "jg-preview-pop";
+          const previewImg = document.createElement("img"); previewImg.src = artCv.toDataURL("image/png");
+          previewPop.appendChild(previewImg);
+
+          // Jigsaw Planet bottom dark toolbar
+          const toolbar = document.createElement("div"); toolbar.className = "jg-toolbar";
+          const tbLeft = document.createElement("div"); tbLeft.className = "jg-tb-left";
+          const tbRight = document.createElement("div"); tbRight.className = "jg-tb-right";
+
+          const btnPrev = document.createElement("button"); btnPrev.type = "button"; btnPrev.className = "jg-tb-btn"; btnPrev.title = "Resim Önizleme"; btnPrev.innerHTML = '🖼️<span class="jg-lbl"> Resim</span>';
+          const btnGhost = document.createElement("button"); btnGhost.type = "button"; btnGhost.className = "jg-tb-btn"; btnGhost.title = "Gölge İpucu"; btnGhost.innerHTML = '👻<span class="jg-lbl"> İpucu</span>';
+          const btnEdges = document.createElement("button"); btnEdges.type = "button"; btnEdges.className = "jg-tb-btn"; btnEdges.title = "Kenar Parçalarını Ayır"; btnEdges.innerHTML = '🔲<span class="jg-lbl"> Kenarlar</span>';
+          const btnPhoto = document.createElement("button"); btnPhoto.type = "button"; btnPhoto.className = "jg-tb-btn"; btnPhoto.title = "Kendi Resmini Yükle"; btnPhoto.innerHTML = '📷<span class="jg-lbl"> Resmim</span>';
+          const fileInp = document.createElement("input"); fileInp.type = "file"; fileInp.accept = "image/*"; fileInp.style.display = "none";
+
+          const progEl = document.createElement("div"); progEl.className = "jg-progress"; progEl.textContent = "0% | 0:00";
+          const btnReset = document.createElement("button"); btnReset.type = "button"; btnReset.className = "jg-tb-btn"; btnReset.title = "Yeniden Dağıt"; btnReset.innerHTML = "↺";
+
+          tbLeft.append(btnPrev, btnGhost, btnEdges, btnPhoto, fileInp);
+          tbRight.append(btnReset);
+          toolbar.append(tbLeft, progEl, tbRight);
+          stage.append(cv, previewPop, toolbar);
+
+          const tipEl = document.createElement("div"); tipEl.className = "jg-tip";
+          tipEl.textContent = "Parçaları sürükleyip birbirine yaklaştır — eşleşen kenarlar otomatik kenetlenir! • 📷 Kendi resmini yükleyip yapboz yapabilirsin.";
+          wrap.append(stage, tipEl);
+          body.appendChild(wrap);
+
+          // Target board placement centered inside canvas
+          const BOARD_W = Math.min(620, CW - 280);
+          const BOARD_H = Math.round(BOARD_W * (IMG_H / IMG_W));
+          const BX = Math.round((CW - BOARD_W) / 2);
+          const BY = Math.round((CH - BOARD_H) / 2);
+          const PW = BOARD_W / COLS;
+          const PH = BOARD_H / ROWS;
+          const TAB = Math.min(PW, PH) * 0.24;
+
+          // Build matching interlocking edge map (+1 tab out, -1 blank in, 0 flat border)
+          const hEdges = Array.from({ length: ROWS + 1 }, (_, r) =>
+            Array.from({ length: COLS }, () => (r === 0 || r === ROWS) ? 0 : (Math.random() < 0.5 ? 1 : -1))
+          );
+          const vEdges = Array.from({ length: ROWS }, () =>
+            Array.from({ length: COLS + 1 }, (_, c) => (c === 0 || c === COLS) ? 0 : (Math.random() < 0.5 ? 1 : -1))
+          );
+
+          // Build piece path with authentic curved jigsaw tabs
+          const tracePiece = (c2, x, y, w, h, top, right, bottom, left) => {
+            const tw = w * 0.22, th = h * 0.22, tsz = Math.min(w, h) * 0.23;
+            c2.beginPath();
+            c2.moveTo(x, y);
+            // Top edge
+            if (top === 0) c2.lineTo(x + w, y);
+            else {
+              const s = -top;
+              c2.lineTo(x + w*0.36, y);
+              c2.bezierCurveTo(x + w*0.36, y + s*tsz*0.2, x + w*0.28, y + s*tsz, x + w*0.5, y + s*tsz);
+              c2.bezierCurveTo(x + w*0.72, y + s*tsz, x + w*0.64, y + s*tsz*0.2, x + w*0.64, y);
+              c2.lineTo(x + w, y);
+            }
+            // Right edge
+            if (right === 0) c2.lineTo(x + w, y + h);
+            else {
+              const s = right;
+              c2.lineTo(x + w, y + h*0.36);
+              c2.bezierCurveTo(x + w + s*tsz*0.2, y + h*0.36, x + w + s*tsz, y + h*0.28, x + w + s*tsz, y + h*0.5);
+              c2.bezierCurveTo(x + w + s*tsz, y + h*0.72, x + w + s*tsz*0.2, y + h*0.64, x + w, y + h*0.64);
+              c2.lineTo(x + w, y + h);
+            }
+            // Bottom edge
+            if (bottom === 0) c2.lineTo(x, y + h);
+            else {
+              const s = bottom;
+              c2.lineTo(x + w*0.64, y + h);
+              c2.bezierCurveTo(x + w*0.64, y + h + s*tsz*0.2, x + w*0.72, y + h + s*tsz, x + w*0.5, y + h + s*tsz);
+              c2.bezierCurveTo(x + w*0.28, y + h + s*tsz, x + w*0.36, y + h + s*tsz*0.2, x + w*0.36, y + h);
+              c2.lineTo(x, y + h);
+            }
+            // Left edge
+            if (left === 0) c2.lineTo(x, y);
+            else {
+              const s = -left;
+              c2.lineTo(x, y + h*0.64);
+              c2.bezierCurveTo(x + s*tsz*0.2, y + h*0.64, x + s*tsz, y + h*0.72, x + s*tsz, y + h*0.5);
+              c2.bezierCurveTo(x + s*tsz, y + h*0.28, x + s*tsz*0.2, y + h*0.36, x, y + h*0.36);
+              c2.lineTo(x, y);
+            }
+            c2.closePath();
+          };
+
+          // Subtle grain pattern for authentic Jigsaw Planet mat
+          const matPat = document.createElement("canvas");
+          matPat.width = 64; matPat.height = 64;
+          const mctx = matPat.getContext("2d");
+          mctx.fillStyle = "#6e7278"; mctx.fillRect(0, 0, 64, 64);
+          for (let i = 0; i < 180; i++) {
+            mctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.05)";
+            mctx.fillRect((i * 19) % 64, (i * 37) % 64, 2, 2);
+          }
+
+          let pieces = [];
+          let nextGroup = 1;
+          let showGhost = false;
+          let elapsed = 0;
+          let startTs = performance.now();
+          let finished = false;
+          let flashList = [];
+
+          const scatterPieces = () => {
+            pieces = [];
+            nextGroup = 1;
+            for (let r = 0; r < ROWS; r++) {
+              for (let c = 0; c < COLS; c++) {
+                const top = -hEdges[r][c];
+                const bottom = hEdges[r + 1][c];
+                const left = -vEdges[r][c];
+                const right = vEdges[r][c + 1];
+                const isEdge = (r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1);
+                const side = Math.random() < 0.5 ? 0 : 1;
+                const x = side === 0 ? 18 + Math.random() * 145 : CW - PW - 18 - Math.random() * 145;
+                const y = 18 + Math.random() * (CH - PH - 36);
+                pieces.push({
+                  r, c, top, right, bottom, left, isEdge,
+                  x, y,
+                  tx: BX + c * PW, ty: BY + r * PH,
+                  grp: nextGroup++
+                });
+              }
+            }
+            // Shuffle draw order
+            pieces.sort(() => Math.random() - 0.5);
+          };
+          scatterPieces();
+
+          const updateProgress = () => {
+            const counts = {};
+            pieces.forEach(p => { counts[p.grp] = (counts[p.grp] || 0) + 1; });
+            const maxG = Math.max(...Object.values(counts));
+            const pct = TOTAL_PCS <= 1 ? 100 : Math.round(((maxG - 1) / (TOTAL_PCS - 1)) * 100);
+            const s = Math.floor(elapsed);
+            const mm = Math.floor(s / 60), ss = String(s % 60).padStart(2, "0");
+            progEl.textContent = `${pct}% | ${mm}:${ss}`;
+            return { maxG, pct };
+          };
+
+          const draw = () => {
+            const pat = ctx.createPattern(matPat, "repeat");
+            ctx.fillStyle = pat || "#6e7278";
+            ctx.fillRect(0, 0, CW, CH);
+
+            // Board subtle recess frame
+            ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+            ctx.setLineDash([7, 7]);
+            ctx.strokeRect(BX, BY, BOARD_W, BOARD_H);
+            ctx.setLineDash([]);
+
+            if (showGhost) {
+              ctx.save(); ctx.globalAlpha = 0.24;
+              ctx.drawImage(artCv, 0, 0, IMG_W, IMG_H, BX, BY, BOARD_W, BOARD_H);
+              ctx.restore();
+            }
+
+            // Draw pieces
+            for (const p of pieces) {
+              ctx.save();
+              const isHeld = dragGrp !== null && p.grp === dragGrp;
+              if (isHeld) {
+                ctx.shadowColor = "rgba(0,0,0,0.48)";
+                ctx.shadowBlur = 14; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 6;
+              } else {
+                ctx.shadowColor = "rgba(0,0,0,0.30)";
+                ctx.shadowBlur = 5; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
+              }
+              tracePiece(ctx, p.x, p.y, PW, PH, p.top, p.right, p.bottom, p.left);
+              ctx.save();
+              ctx.clip();
+              // Draw exact portion of artCv offset so interlocking tabs show matching image pixels!
+              const sx = (p.c - TAB / PW) * (IMG_W / COLS);
+              const sy = (p.r - TAB / PH) * (IMG_H / ROWS);
+              const sw = (1 + (2 * TAB) / PW) * (IMG_W / COLS);
+              const sh = (1 + (2 * TAB) / PH) * (IMG_H / ROWS);
+              ctx.drawImage(artCv, sx, sy, sw, sh, p.x - TAB, p.y - TAB, PW + 2 * TAB, PH + 2 * TAB);
+              ctx.restore();
+
+              // Crisp bevel outline
+              ctx.shadowColor = "transparent";
+              ctx.strokeStyle = isHeld ? "#fde047" : "rgba(255,255,255,0.48)";
+              ctx.lineWidth = isHeld ? 2.4 : 1.3;
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // Snap sparkle flashes
+            for (let i = flashList.length - 1; i >= 0; i--) {
+              const f = flashList[i];
+              ctx.save(); ctx.globalAlpha = Math.max(0, f.life);
+              ctx.strokeStyle = "#fde047"; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.arc(f.x, f.y, (1 - f.life) * 34 + 10, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+              f.life -= 0.06;
+              if (f.life <= 0) flashList.splice(i, 1);
+            }
+          };
+
+          let dragGrp = null, lastX = 0, lastY = 0;
+          const getPos = (e) => {
+            const rect = cv.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: (clientX - rect.left) * (CW / rect.width), y: (clientY - rect.top) * (CH / rect.height) };
+          };
+
+          const onDown = (e) => {
+            if (finished) return;
+            const pt = getPos(e);
+            for (let i = pieces.length - 1; i >= 0; i--) {
+              const p = pieces[i];
+              if (pt.x >= p.x - TAB * 0.6 && pt.x <= p.x + PW + TAB * 0.6 && pt.y >= p.y - TAB * 0.6 && pt.y <= p.y + PH + TAB * 0.6) {
+                dragGrp = p.grp;
+                lastX = pt.x; lastY = pt.y;
+                cv.classList.add("dragging");
+                // Move whole group to top render order
+                const rest = pieces.filter(q => q.grp !== dragGrp);
+                const topG = pieces.filter(q => q.grp === dragGrp);
+                pieces = rest.concat(topG);
+                draw();
+                e.preventDefault();
+                return;
+              }
+            }
+          };
+          const clampGroupDelta = (grpId, dx, dy) => {
+            const grpPcs = pieces.filter(p => p.grp === grpId);
+            if (!grpPcs.length) return [0, 0];
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const p of grpPcs) {
+              if (p.x < minX) minX = p.x;
+              if (p.x + PW > maxX) maxX = p.x + PW;
+              if (p.y < minY) minY = p.y;
+              if (p.y + PH > maxY) maxY = p.y + PH;
+            }
+            const padX = Math.min(18, PW * 0.14);
+            const padY = Math.min(18, PH * 0.14);
+            let cdx = dx, cdy = dy;
+            if (minX + cdx < padX) cdx = padX - minX;
+            if (maxX + cdx > CW - padX) cdx = (CW - padX) - maxX;
+            if (minY + cdy < padY) cdy = padY - minY;
+            if (maxY + cdy > CH - padY) cdy = (CH - padY) - maxY;
+            // If group is larger than canvas along an axis, allow gentle centering without squishing
+            if (maxX - minX > CW - 2 * padX) cdx = dx;
+            if (maxY - minY > CH - 2 * padY) cdy = dy;
+            return [cdx, cdy];
+          };
+          const onMove = (e) => {
+            if (dragGrp === null || finished) return;
+            const pt = getPos(e);
+            const rawDx = pt.x - lastX, rawDy = pt.y - lastY;
+            lastX = pt.x; lastY = pt.y;
+            const [cdx, cdy] = clampGroupDelta(dragGrp, rawDx, rawDy);
+            for (const p of pieces) {
+              if (p.grp === dragGrp) {
+                p.x += cdx;
+                p.y += cdy;
+              }
+            }
+            draw();
+            e.preventDefault();
+          };
+          const trySnap = (grp) => {
+            const SNAP = Math.min(PW, PH) * 0.30;
+            let snapped = false;
+            const mine = pieces.filter(p => p.grp === grp);
+            for (const a of mine) {
+              for (const b of pieces) {
+                if (b.grp === grp) continue;
+                const isNeighbor = Math.abs(a.r - b.r) + Math.abs(a.c - b.c) === 1;
+                if (!isNeighbor) continue;
+                const expDx = (a.c - b.c) * PW;
+                const expDy = (a.r - b.r) * PH;
+                const actDx = a.x - b.x;
+                const actDy = a.y - b.y;
+                if (Math.hypot(actDx - expDx, actDy - expDy) <= SNAP) {
+                  const shiftX = (b.x + expDx) - a.x;
+                  const shiftY = (b.y + expDy) - a.y;
+                  const mergeFrom = a.grp;
+                  for (const q of pieces) {
+                    if (q.grp === mergeFrom) {
+                      q.x += shiftX; q.y += shiftY; q.grp = b.grp;
+                    }
+                  }
+                  grp = b.grp;
+                  flashList.push({ x: (a.x + b.x + PW) / 2, y: (a.y + b.y + PH) / 2, life: 1 });
+                  snapped = true;
+                  break;
+                }
+              }
+              if (snapped) break;
+            }
+            if (snapped) {
+              const [sdx, sdy] = clampGroupDelta(grp, 0, 0);
+              if (sdx !== 0 || sdy !== 0) {
+                for (const q of pieces) {
+                  if (q.grp === grp) { q.x += sdx; q.y += sdy; }
+                }
+              }
+              sfx.ok();
+              const { maxG } = updateProgress();
+              if (maxG === TOTAL_PCS) {
+                finished = true;
+                // Center completed puzzle cleanly
+                const p0 = pieces.find(q => q.r === 0 && q.c === 0);
+                if (p0) {
+                  const sx = BX - p0.x, sy = BY - p0.y;
+                  pieces.forEach(q => { q.x += sx; q.y += sy; });
+                }
+                confetti(46);
+                const s = Math.floor(elapsed);
+                const mm = Math.floor(s / 60), ss = String(s % 60).padStart(2, "0");
+                const sum = `${TOTAL_PCS} parçalı yapboz ${mm}:${ss} sürede tamamlandı!`;
+                fb(`🧩 Harika! ${sum}`);
+                speak("Tebrikler! Yapbozu başarıyla tamamladın!", "win");
+                completeArcadeLevel("jigsaw", t, sum);
+              }
+            }
+          };
+          const onUp = () => {
+            if (dragGrp === null) return;
+            const gId = dragGrp;
+            dragGrp = null;
+            cv.classList.remove("dragging");
+            trySnap(gId);
+            updateProgress();
+            draw();
+          };
+
+          cv.addEventListener("mousedown", onDown);
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+          cv.addEventListener("touchstart", onDown, { passive: false });
+          window.addEventListener("touchmove", onMove, { passive: false });
+          window.addEventListener("touchend", onUp);
+
+          btnPrev.addEventListener("click", () => {
+            previewPop.classList.toggle("show");
+            btnPrev.classList.toggle("active");
+          });
+          btnGhost.addEventListener("click", () => {
+            showGhost = !showGhost;
+            btnGhost.classList.toggle("active", showGhost);
+            draw();
+          });
+          btnEdges.addEventListener("click", () => {
+            const edges = pieces.filter(p => p.isEdge && pieces.filter(q => q.grp === p.grp).length === 1);
+            edges.forEach((p, idx) => {
+              const side = idx % 2 === 0;
+              p.x = side ? 16 : CW - PW - 16;
+              p.y = 18 + Math.floor(idx / 2) * Math.min(PH * 0.92, (CH - PH - 36) / Math.max(1, edges.length / 2));
+            });
+            draw();
+          });
+          btnPhoto.addEventListener("click", () => fileInp.click());
+          fileInp.addEventListener("change", () => {
+            const f = fileInp.files && fileInp.files[0];
+            if (!f) return;
+            const img = new Image();
+            const url = URL.createObjectURL(f);
+            img.onload = () => {
+              actx.clearRect(0, 0, IMG_W, IMG_H);
+              const sc = Math.max(IMG_W / img.width, IMG_H / img.height);
+              const dw = img.width * sc, dh = img.height * sc;
+              actx.drawImage(img, (IMG_W - dw) / 2, (IMG_H - dh) / 2, dw, dh);
+              previewImg.src = artCv.toDataURL("image/png");
+              URL.revokeObjectURL(url);
+              draw();
+            };
+            img.src = url;
+          });
+          btnReset.addEventListener("click", () => {
+            finished = false;
+            startTs = performance.now(); elapsed = 0;
+            scatterPieces();
+            updateProgress();
+            draw();
+          });
+
+          const isActive = () => {
+            const sp = $("screen-play");
+            return !finished && state.curGame === "jigsaw" && sp && sp.classList.contains("active") && document.body.contains(cv);
+          };
+          const loop = () => {
+            if (!isActive()) {
+              window.removeEventListener("mousemove", onMove);
+              window.removeEventListener("mouseup", onUp);
+              window.removeEventListener("touchmove", onMove);
+              window.removeEventListener("touchend", onUp);
+              return;
+            }
+            elapsed = (performance.now() - startTs) / 1000;
+            updateProgress();
+            if (flashList.length > 0) draw();
+            requestAnimationFrame(loop);
+          };
+          draw();
+          updateProgress();
+          requestAnimationFrame(loop);
         }
         else if (g === "drive3d") {
           const targetDist = [420, 600, 820, 1080, 1400][t];
