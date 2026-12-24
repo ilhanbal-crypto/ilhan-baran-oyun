@@ -3158,7 +3158,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.2</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.4</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3305,7 +3305,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.2</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.2.4</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3828,6 +3828,16 @@ to { transform: translateY(6px) rotate(6deg); } }
       };
       const uiMp3Map = (txt, key) => {
         const t = String(txt || "");
+        if (key === "q_shadow" || /Gölgeyi bul|Doğru gölge/i.test(t)) return "ui_q_shadow";
+        if (key === "q_pattern" || /Örüntüyü tamamla|Sıradaki şekil/i.test(t)) return "ui_q_pattern";
+        if (key === "q_count" || /dikkatlice say/i.test(t)) return "ui_q_count";
+        if (key === "q_odd" || /farklı.*resmi|farklı olan/i.test(t)) return "ui_q_odd";
+        if (key === "q_order" || /küçükten büyüğe/i.test(t)) return "ui_q_order";
+        if (key === "q_math" || /Toplama işlemini/i.test(t)) return "ui_q_math";
+        if (key === "q_compare" || /daha çok|Hangisi çok/i.test(t)) return "ui_q_compare";
+        if (key === "q_habitat" || /nerede yaşar/i.test(t)) return "ui_q_habitat";
+        if (key === "q_evenodd" || /İkili eşleşince|Çift mi tek/i.test(t)) return "ui_q_evenodd";
+        if (key === "q_hotcold" || /sıcak mı.*soğuk/i.test(t)) return "ui_q_hotcold";
         if (key === "mario_win" || /Kraliçeyi kurtardın/i.test(t)) return "ui_mario_win";
         if (key === "mario_grow" || /Süper! Büyüdün/i.test(t)) return "ui_mario_grow";
         if (key === "mario_shrink" || /Küçüldün/i.test(t)) return "ui_mario_shrink";
@@ -3862,11 +3872,26 @@ to { transform: translateY(6px) rotate(6deg); } }
         if (!state.soundOn || !text) return;
         const k = key || (text.includes("Aferin")||text.includes("Doğru")||text.includes("Süpersin")?"correct":text.includes("tekrar")||text.includes("bir daha")?"retry":null);
         if (state.voiceMode === "custom" && k && state.customClips[k] && playClip(state.customClips[k])) return;
+        const speakTrFallback = () => {
+          if (!state.soundOn || !("speechSynthesis" in window)) return;
+          try {
+            window.speechSynthesis.cancel();
+            const allV = window.speechSynthesis.getVoices() || [];
+            const trV = allV.filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
+            const best = trV.find(v => isNaturalVoice(v)) || trV[0] || null;
+            const u = new SpeechSynthesisUtterance(String(text));
+            u.lang = best ? best.lang : "tr-TR";
+            if (best) u.voice = best;
+            u.rate = 0.94; u.pitch = 1.02;
+            window.speechSynthesis.speak(u);
+          } catch(e){}
+        };
         const mappedUi = uiMp3Map(text, k);
         if (mappedUi) {
-          playUiMp3(mappedUi);
+          playUiMp3(mappedUi, speakTrFallback);
+          return;
         }
-        // Robotic browser speechSynthesis intentionally disabled — natural MP3 narration only.
+        speakTrFallback();
       }
 
       function speakEn(text) {
@@ -4747,8 +4772,6 @@ to { transform: translateY(6px) rotate(6deg); } }
           const vb = document.createElement("div"); vb.className="visual-box";
           vb.innerHTML = `<div style="font-size:48px">${q.icon}</div><div class="big-text-prompt">${q.q}</div>`;
           const timeOpts = buildTierOpts(q, TIME_QS, t, [2, 3, 4, 4, 4]);
-          const matHintBtn = document.createElement("button"); matHintBtn.type="button"; matHintBtn.className="big-btn small orange"; matHintBtn.style.margin="6px auto"; matHintBtn.textContent="💡 İpucu Göster"; matHintBtn.onclick=()=>{ fb(matRuleTxt); sfx.tap(); };
-          body.appendChild(matHintBtn);
           const cg = document.createElement("div"); cg.className="choices-2";
           speak(q.q);
           timeOpts.forEach(opt=>{
@@ -4917,13 +4940,19 @@ to { transform: translateY(6px) rotate(6deg); } }
           setHeader("Zeka Matrisi", rule === "diag" ? "Çapraz kurala göre soru işareti yerine hangisi gelmeli?" : "Soru işareti yerine hangisi gelmeli?", badge);
           const mg = document.createElement("div"); mg.className="matrix-grid";
           mg.innerHTML = `<div class="matrix-cell">${cells[0]}</div><div class="matrix-cell">${cells[1]}</div><div class="matrix-cell">${cells[2]}</div><div class="matrix-cell q">?</div>`;
+          const matHintBtn = document.createElement("button");
+          matHintBtn.type = "button";
+          matHintBtn.className = "big-btn small orange";
+          matHintBtn.style.margin = "6px auto";
+          matHintBtn.textContent = "💡 İpucu Göster";
+          matHintBtn.onclick = () => { fb(matRuleTxt); sfx.tap(); };
           const cg = document.createElement("div"); cg.className="choices-grid";
           smartShuffleOpts(rawOpts, ans).forEach(em=>{
             const b=document.createElement("button"); b.type="button"; b.className="toy-card"; b.textContent=em;
             b.onclick=()=>{ if(!state.locked)(em===ans?markCorrect(b,"💡 Zeka şahane!"):markWrong(b)); };
             cg.appendChild(b);
           });
-          body.append(mg, cg);
+          body.append(mg, matHintBtn, cg);
         }
 
         // 24. FLASH MEMORY
@@ -10075,6 +10104,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             const w = st.pages.reduce((sum, pg) => sum + pg.text.split(/\s+/).filter(Boolean).length, 0);
             return Math.max(15, Math.round((w / 2.08) / rate));
           };
+          filtered = availAll.slice().sort((a, b) => (STORY_MP3_DUR[a.id] || estStoryDur(a)) - (STORY_MP3_DUR[b.id] || estStoryDur(b)));
 
           const stopStoryAudio = () => {
             storyAudioPlaying = false;
@@ -10121,12 +10151,21 @@ to { transform: translateY(6px) rotate(6deg); } }
                 const effRem = Math.max(0, effDur - effCur);
                 storyAudioTimeEl.innerHTML = `<span class="st-cur">⏱️ ${fmtStorySec(effCur)}</span><span class="st-rem">Kalan: ${fmtStorySec(effRem)}</span><span class="st-end">Bitiş: ${fmtStorySec(effDur)}</span>`;
               }
-              const pageWeights = st.pages.map(pg => Math.max(1, pg.text.split(/\s+/).length + (pg.text.match(/[.!?…]/g) || []).length * 1.4));
-              const totalWeight = pageWeights.reduce((a, b) => a + b, 0) || 1;
-              let accW = 0, targetPage = st.pages.length - 1;
-              for (let wi = 0; wi < pageWeights.length; wi++) {
-                accW += pageWeights[wi] / totalWeight;
-                if (ratio < accW) { targetPage = wi; break; }
+              const STORY_PAGE_BREAKS = {"seasons_epic": [0.117, 0.234, 0.351, 0.469, 0.602, 0.735, 0.868, 1.0], "lighthouse_epic": [0.251, 0.503, 0.653, 0.803, 1.0], "cloudtrain_epic": [0.2, 0.4, 0.629, 0.9, 1.0], "owl_epic": [0.236, 0.472, 0.643, 0.814, 1.0], "island_epic": [0.17, 0.339, 0.59, 0.833, 1.0], "clock_epic": [0.219, 0.437, 0.628, 0.82, 1.0], "dragon_epic": [0.23, 0.46, 0.626, 0.792, 1.0], "bakery_epic": [0.22, 0.44, 0.623, 0.805, 1.0]};
+              let targetPage = st.pages.length - 1;
+              const customBreaks = STORY_PAGE_BREAKS[st.id];
+              if (customBreaks && customBreaks.length === st.pages.length) {
+                for (let wi = 0; wi < customBreaks.length; wi++) {
+                  if (ratio < customBreaks[wi]) { targetPage = wi; break; }
+                }
+              } else {
+                const pageWeights = st.pages.map(pg => Math.max(1, pg.text.split(/\s+/).length + (pg.text.match(/[.!?…]/g) || []).length * 1.4));
+                const totalWeight = pageWeights.reduce((a, b) => a + b, 0) || 1;
+                let accW = 0;
+                for (let wi = 0; wi < pageWeights.length; wi++) {
+                  accW += pageWeights[wi] / totalWeight;
+                  if (ratio < accW) { targetPage = wi; break; }
+                }
               }
               if (targetPage !== pIdx && !inQuiz && state.curGame === "stories") {
                 pIdx = targetPage;
@@ -10178,6 +10217,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
           const renderPicker = () => {
             picker.innerHTML = "";
+            filtered.sort((a, b) => (STORY_MP3_DUR[a.id] || estStoryDur(a)) - (STORY_MP3_DUR[b.id] || estStoryDur(b)));
             filtered.forEach((st, i) => {
               const b = document.createElement("button"); b.type = "button";
               b.className = "story-pick-btn" + (i === sIdx ? " active" : "");
