@@ -2135,7 +2135,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           <div class="photo-btn-row">
             <button type="button" class="photo-chip-btn" id="btn-take-photo">📷 Kameradan Çek</button>
             <button type="button" class="photo-chip-btn" id="btn-upload-photo">📁 Fotoğraf Yükle</button>
-            <button type="button" class="photo-chip-btn" id="btn-shuffle-sil" title="Farklı silüet seç">🎲 Farklı Silüet</button>
+            
             <button type="button" class="photo-chip-btn danger" id="btn-remove-photo" style="display:none;">🗑️ Kaldır</button>
           </div>
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
@@ -2145,7 +2145,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
         <div class="home-btns">
           <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
-          <button class="big-btn purple" id="btn-endless" disabled>🎲 SONSUZ OYNA</button>
+          
         </div>
       </div>
     </section>
@@ -2189,7 +2189,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.2</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.5</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2212,10 +2212,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         <button type="button" class="vmode-btn" id="vmode-custom">🎙️ Benim Sesim</button>
       </div>
       <div id="voice-tts-panel">
-        <div class="vgender-row">
-          <button type="button" class="vgender-btn active" id="vg-female">👩 Kadın Sesi</button>
-          <button type="button" class="vgender-btn" id="vg-male">👨 Erkek Sesi</button>
-        </div>
+        <div class="voice-tip" style="margin-bottom:8px;background:#e0f2fe;color:#075985;">🎙️ Doğal Türkçe anlatıcı sesi (<strong>sesler/</strong>) otomatik kullanılır; eksik ifadelerde cihaz sesi devreye girer.</div>
         <div class="cfg-row">
           <label for="voice-select">Okuyucu Sesi (Doğal sesler üstte)</label>
           <select id="voice-select"></select>
@@ -2286,6 +2283,15 @@ to { transform: translateY(6px) rotate(6deg); } }
         <label for="tcfg-custom" style="font-weight:800;color:#334155;">Özel (dk):</label>
         <input type="number" id="tcfg-custom" class="tcfg-input" min="1" max="180" value="45" />
       </div>
+            <div style="margin:10px 0 12px;padding:12px;border-radius:16px;background:#f8fafc;border:2px solid #cbd5e1;text-align:center;">
+        <div style="font-weight:900;color:#0f172a;font-size:14px;margin-bottom:4px;">🔐 Ebeveyn Şifresi (Opsiyonel)</div>
+        <div id="tcfg-pin-status" style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px;">Şifre kapalı (Matematik sorusu sorulur)</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
+          <input type="password" id="tcfg-pin-input" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4-8 haneli PIN" style="width:130px;padding:7px 10px;border-radius:10px;border:2px solid #94a3b8;font-weight:800;text-align:center;" />
+          <button type="button" class="tool-chip active" id="tcfg-pin-save">💾 Şifreyi Kaydet</button>
+          <button type="button" class="tool-chip" id="tcfg-pin-clear" style="display:none;background:#fee2e2;color:#b91c1c;border-color:#fca5a5;">🗑️ Kaldır</button>
+        </div>
+      </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <button type="button" class="big-btn small" id="tcfg-save">KAYDET ✅</button>
         <button type="button" class="big-btn small orange" id="tcfg-cancel">İPTAL</button>
@@ -2330,7 +2336,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.2</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.2.5</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2611,7 +2617,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       const starsMatrix = GAMES.map(() => [0,0,0,0,0]);
       const state = Object.assign({
         theme: "mixed", soundOn: true, tier: 0, streak: 0, stars: starsMatrix,
-        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, sudProg: [0,0,0,0,0], kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
+        voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, parentPinHash: "", sudProg: [0,0,0,0,0], kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
       }, loadSaved(), {
         endless: false, freePlay: false, curGame: null, curTier: 0, round: 0, totalRounds: 5,
         mistakes: 0, locked: false, mazeGrid: [], mazePos: [0,0],
@@ -2636,6 +2642,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           else p.sudProg = p.sudProg.map(v => Math.max(0, Math.min(9, Number(v) || 0)));
           const mm = Number(p.mathMinutes);
           p.mathMinutes = Number.isFinite(mm) ? Math.max(1, Math.min(240, Math.round(mm))) : 45;
+          if (typeof p.parentPinHash !== "string" || !/^[a-f0-9]{16,64}$/.test(p.parentPinHash)) p.parentPinHash = "";
           return p;
         } catch (_) {}
         return {};
@@ -2646,7 +2653,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             theme: state.theme, soundOn: state.soundOn, tier: state.tier,
             stars: state.stars, voiceRate: state.voiceRate, voiceName: state.voiceName,
             voiceGender: state.voiceGender, voiceMode: state.voiceMode, customClips: state.customClips, customVol: state.customVol, customFx: state.customFx, sudProg: state.sudProg,
-            mathMinutes: state.mathMinutes, kidTheme: state.kidTheme,
+            mathMinutes: state.mathMinutes, parentPinHash: String(state.parentPinHash || ""), kidTheme: state.kidTheme,
             kidName: state.kidName, kidPhoto: state.kidPhoto, silIdx: state.silIdx
           }));
         } catch (_) {}
@@ -2749,20 +2756,9 @@ to { transform: translateY(6px) rotate(6deg); } }
         return [...trVoices].sort((a,b) => scoreVoice(b, gender) - scoreVoice(a, gender))[0] || null;
       }
       function syncGenderBtns() {
-        const f = document.getElementById("vg-female");
-        const m = document.getElementById("vg-male");
-        if (f) f.classList.toggle("active", state.voiceGender !== "male");
-        if (m) m.classList.toggle("active", state.voiceGender === "male");
+        state.voiceGender = "female";
         const st = document.getElementById("voice-gender-status");
-        if (st) {
-          const hasMale = trVoices.some(v => classifyGender(v) === "male");
-          if (state.voiceGender === "male" && !hasMale) {
-            st.style.display = "block";
-            st.innerHTML = "ℹ️ Bu tarayıcıda gerçek Türkçe erkek sesi kurulu değil. Ses kalınlaştırılmış (kalın ton) modda çalışıyor. Gerçek erkek sesi (<strong>Ahmet</strong>) için <strong>Microsoft Edge</strong>'de açabilir veya <strong>Benim Sesim</strong>'den baba sesi kaydedebilirsin.";
-          } else {
-            st.style.display = "none";
-          }
-        }
+        if (st) st.style.display = "none";
       }
       function loadVoices() {
         if (!("speechSynthesis" in window)) return;
@@ -2806,11 +2802,20 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
       };
       const uiMp3Map = (txt, key) => {
-        if (key === "correct" || /\b(Aferin|Süpersin|Tam isabet)\b/i.test(txt)) return Math.random() < 0.5 ? "ui_correct" : "ui_correct2";
-        if (key === "retry" || /tekrar dene|bir daha dene|yanlış oldu/i.test(txt)) return "ui_retry";
-        if (key === "win" || /Tebrikler|Bölümü.*tamamladın|yıldızları kaptın/i.test(txt)) return "ui_win";
-        if (key === "welcome" || /hoş geldin/i.test(txt)) return "ui_welcome";
-        if (key === "levelup" || /sonraki seviyeye|Harikasın/i.test(txt)) return "ui_levelup";
+        const t = String(txt || "");
+        if (key === "mario_win" || /Kraliçeyi kurtardın/i.test(t)) return "ui_mario_win";
+        if (key === "mario_grow" || /Süper! Büyüdün/i.test(t)) return "ui_mario_grow";
+        if (key === "music_ok" || /Harika çaldın|kulaklarına sağlık/i.test(t)) return "ui_music_ok";
+        if (key === "timer_warn" || /Mola zamanı|süre azal/i.test(t)) return "ui_timer_warn";
+        if (key === "streak" || /Üst üste doğru|Vay canına/i.test(t)) return "ui_streak";
+        if (key === "badge" || /Yeni yıldızlar kazandın/i.test(t)) return "ui_badge";
+        if (key === "start_game" || /Hazırsan başlıyoruz|iyi eğlenceler/i.test(t)) return "ui_start_game";
+        if (key === "hint" || /Dikkatli bak/i.test(t)) return "ui_hint";
+        if (key === "correct" || /\b(Aferin|Süpersin|Tam isabet|Doğru!)\b/i.test(t)) return Math.random() < 0.5 ? "ui_correct" : "ui_correct2";
+        if (key === "retry" || /tekrar dene|bir daha dene|yanlış oldu|Olsun/i.test(t)) return "ui_retry";
+        if (key === "win" || /Tebrikler|Bölümü.*tamamladın|yıldızları kaptın/i.test(t)) return "ui_win";
+        if (key === "welcome" || /hoş geldin|Maceraya başlayalım/i.test(t)) return "ui_welcome";
+        if (key === "levelup" || /sonraki seviyeye|Harikasın/i.test(t)) return "ui_levelup";
         return "";
       };
 
@@ -9563,7 +9568,77 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
 
       const timerBtn = $("math-timer-pill");
-      if (timerBtn) timerBtn.onclick = () => { sfx.tap(); if (isCheatMode()) openTimerCfgModal(); else openHardMathForTimerChange(); };
+      const hashPin = async (pin) => {
+        const raw = "ibbal-pin-v1:" + String(pin || "").trim();
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return (h >>> 0).toString(16).padStart(16, "0");
+      };
+      const syncPinUi = () => {
+        const stEl = $("tcfg-pin-status");
+        const clr = $("tcfg-pin-clear");
+        const hasPin = !!state.parentPinHash;
+        if (stEl) stEl.textContent = hasPin ? "🔒 Şifre aktif — süre değiştirmek için şifre sorulur" : "Şifre kapalı (Matematik sorusu sorulur)";
+        if (clr) clr.style.display = hasPin ? "inline-flex" : "none";
+      };
+      const openPinPromptForTimer = () => {
+        const m = $("pin-prompt-modal");
+        const inp = $("pin-prompt-input");
+        const fbe = $("pin-prompt-fb");
+        if (!m) return;
+        if (inp) inp.value = "";
+        if (fbe) fbe.textContent = "";
+        m.classList.add("open");
+        if (inp) setTimeout(() => inp.focus(), 60);
+      };
+      const pinSaveBtn = $("tcfg-pin-save");
+      if (pinSaveBtn) pinSaveBtn.onclick = async () => {
+        const val = ($("tcfg-pin-input") ? $("tcfg-pin-input").value : "").trim();
+        if (!/^\d{4,8}$/.test(val)) { fb("⚠️ Lütfen 4-8 haneli rakam girin."); return; }
+        state.parentPinHash = await hashPin(val);
+        save();
+        if ($("tcfg-pin-input")) $("tcfg-pin-input").value = "";
+        syncPinUi();
+        sfx.ok();
+        fb("🔐 Ebeveyn şifresi kaydedildi!");
+      };
+      const pinClrBtn = $("tcfg-pin-clear");
+      if (pinClrBtn) pinClrBtn.onclick = () => {
+        state.parentPinHash = "";
+        save();
+        syncPinUi();
+        sfx.tap();
+        fb("🔓 Ebeveyn şifresi kaldırıldı.");
+      };
+      const pinCancelBtn = $("pin-prompt-cancel");
+      if (pinCancelBtn) pinCancelBtn.onclick = () => $("pin-prompt-modal").classList.remove("open");
+      const pinOkBtn = $("pin-prompt-ok");
+      if (pinOkBtn) pinOkBtn.onclick = async () => {
+        const val = ($("pin-prompt-input") ? $("pin-prompt-input").value : "").trim();
+        const h = await hashPin(val);
+        if (h === state.parentPinHash) {
+          sfx.ok();
+          $("pin-prompt-modal").classList.remove("open");
+          syncPinUi();
+          openTimerCfgModal();
+        } else {
+          sfx.bad();
+          if ($("pin-prompt-fb")) $("pin-prompt-fb").textContent = "❌ Şifre hatalı, tekrar deneyin.";
+        }
+      };
+      if ($("pin-prompt-input")) $("pin-prompt-input").onkeydown = (e) => { if (e.key === "Enter" && pinOkBtn) pinOkBtn.click(); };
+      syncPinUi();
+      if (timerBtn) timerBtn.onclick = () => {
+        sfx.tap();
+        syncPinUi();
+        if (isCheatMode()) openTimerCfgModal();
+        else if (state.parentPinHash) openPinPromptForTimer();
+        else openHardMathForTimerChange();
+      };
 
       document.querySelectorAll(".tcfg-preset-btn").forEach(b => {
         b.onclick = () => {
@@ -9684,8 +9759,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         if (pma) pma.innerHTML = avatarHTML;
         const rmBtn = $("btn-remove-photo");
         if (rmBtn) rmBtn.style.display = state.kidPhoto ? "inline-flex" : "none";
-        const shBtn = $("btn-shuffle-sil");
-        if (shBtn) shBtn.style.display = state.kidPhoto ? "none" : "inline-flex";
+        
 
         const titleEl = $("hero-title");
         if (titleEl) {
@@ -9699,7 +9773,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         if (stTitle) stTitle.textContent = cheat ? `👑 Sınırsız Mod • ${GAMES.length} Rozet` : (name ? `🏅 ${name} • ${GAMES.length} Rozet` : `🏅 ${GAMES.length} Başarı Rozeti`);
 
         const hasName = name.length > 0;
-        const bStart = $("btn-start"), bEnd = $("btn-endless"), hint = $("name-req-hint");
+        const bStart = $("btn-start"), bEnd = null, hint = $("name-req-hint");
         if (bStart) bStart.disabled = !hasName;
         if (bEnd) bEnd.disabled = !hasName;
         if (hint) {
@@ -9842,12 +9916,6 @@ to { transform: translateY(6px) rotate(6deg); } }
       if ($("btn-upload-photo")) $("btn-upload-photo").onclick = () => {
         sfx.tap();
         if ($("photo-file-input")) $("photo-file-input").click();
-      };
-      if ($("btn-shuffle-sil")) $("btn-shuffle-sil").onclick = () => {
-        sfx.tap();
-        state.silIdx = ((state.silIdx || 0) + 1) % 3;
-        save();
-        syncProfileUI();
       };
       if ($("btn-remove-photo")) $("btn-remove-photo").onclick = () => {
         sfx.tap();
@@ -10058,7 +10126,6 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
       $("btn-map").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); renderMap(); show("screen-map"); };
       $("btn-start").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); renderMap(); show("screen-map"); speak(`Merhaba${kidTag()}! ${GAMES.length} farklı oyun ve beş zorluk seviyesi seni bekliyor!`, "welcome"); };
-      $("btn-endless").onclick=()=>{ if(!requireNameOrWarn()) return; sfx.tap(); startGame(pick(GAMES.filter(gm => gm.id !== "mario" || isMarioUnlocked())).id, rand(5), true); };
       $("play-voice-btn").onclick=()=>{ sfx.tap(); speak(currentVoicePrompt); };
       $("btn-sound").onclick=()=>{ state.soundOn=!state.soundOn; save(); $("btn-sound").textContent=state.soundOn?"🔊":"🔇"; if(!state.soundOn&&"speechSynthesis" in window) window.speechSynthesis.cancel(); };
       $("btn-stickers").onclick=()=>{
@@ -10080,8 +10147,6 @@ to { transform: translateY(6px) rotate(6deg); } }
       };
       $("vmode-tts").onclick=()=>setVMode("tts");
       $("vmode-custom").onclick=()=>setVMode("custom");
-      $("vg-female").onclick=()=>{ sfx.tap(); state.voiceGender="female"; state.voiceName=""; loadVoices(); save(); speak(`Merhaba${kidTag()}! Ben kadın sesli yardımcınım.`); };
-      $("vg-male").onclick=()=>{ sfx.tap(); state.voiceGender="male"; state.voiceName=""; loadVoices(); save(); speak(`Merhaba${kidTag()}! Ben erkek sesli yardımcınım.`); };
       $("voice-select").onchange=e=>{ state.voiceName=e.target.value; selectedVoice=trVoices.find(v=>v.name===state.voiceName)||trVoices[0]||null; save(); };
       $("voice-rate").oninput=e=>{ state.voiceRate=Number(e.target.value); $("voice-rate-val").textContent=state.voiceRate.toFixed(2); save(); };
       $("btn-test-voice").onclick=()=>speak(`Merhaba${kidTag()}. Hazırsan maceraya devam edelim.`);
@@ -10128,5 +10193,26 @@ to { transform: translateY(6px) rotate(6deg); } }
       updateHUD(); renderMap();
     })();
   </script>
+
+  <div class="modal-backdrop" id="pin-prompt-modal">
+    <div class="modal-box math-lock-box">
+      <h2 class="stage-title" style="color:#0369a1;">🔐 Ebeveyn Şifresi</h2>
+      <p class="subtitle" style="margin-bottom:8px;">Süreyi değiştirmek için şifrenizi girin:</p>
+      <input type="password" id="pin-prompt-input" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" style="width:160px;font-size:24px;letter-spacing:6px;padding:10px;border-radius:14px;border:3px solid #38bdf8;text-align:center;font-weight:900;margin-bottom:8px;" />
+      <div class="math-lock-fb" id="pin-prompt-fb" style="min-height:22px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="big-btn small" id="pin-prompt-ok">GİRİŞ ✅</button>
+        <button type="button" class="big-btn small orange" id="pin-prompt-cancel">İPTAL</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+</script>
 </body>
 </html>
