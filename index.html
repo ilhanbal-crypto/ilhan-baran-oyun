@@ -2084,8 +2084,13 @@ to { transform: translateY(6px) rotate(6deg); } }
       width: 100%;
       align-items: stretch;
     }
-    @media (max-width: 520px) {
-      .map-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 640px) {
+      .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .map-node { min-width: 0 !important; overflow: hidden !important; min-height: 148px !important; padding: 12px 8px 11px !important; gap: 8px !important; }
+      .map-node .node-badge, .map-node .node-ico, .map-node .node-icon, .map-node > .ico { width: 66px !important; height: 66px !important; min-width: 66px !important; font-size: 40px !important; border-radius: 18px !important; }
+      .map-node .node-badge img, .map-node .node-ico img, .map-node .node-icon img { width: 54px !important; height: 54px !important; }
+      .map-node .node-name, .map-node .node-title { font-size: 14px !important; word-break: break-word; }
+      .map-node .node-sub { font-size: 11.5px !important; }
     }
     .map-node {
       flex-direction: column !important;
@@ -2127,6 +2132,13 @@ to { transform: translateY(6px) rotate(6deg); } }
     .d3d-boost-btn { min-width: 150px; min-height: 54px; font-size: 18px; font-weight: 900; border-radius: 18px; border: 3px solid #b45309; background: #fde68a; color: #78350f; box-shadow: 0 5px 0 #b45309; cursor: pointer; user-select: none; touch-action: none; }
     .d3d-boost-btn:active, .d3d-boost-btn.held { transform: translateY(3px); box-shadow: 0 2px 0 #b45309; }
 
+  
+    .s3d-wrap { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .s3d-canvas { width: 100%; max-width: 680px; border-radius: 24px; border: 4px solid #14b8a6; box-shadow: 0 10px 24px rgba(15,23,42,0.18); background: linear-gradient(180deg,#bae6fd 0%,#ecfeff 100%); touch-action: none; }
+    .s3d-dpad { display: grid; grid-template-columns: repeat(3, 66px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; }
+    .s3d-btn { font-size: 24px; font-weight: 900; border-radius: 16px; border: 3px solid #0f766e; background: #ccfbf1; color: #134e4a; box-shadow: 0 4px 0 #0f766e; cursor: pointer; user-select: none; touch-action: manipulation; }
+    .s3d-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f766e; background: #99f6e4; }
+
   </style>
 </head>
 <body>
@@ -2144,7 +2156,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <button class="icon-btn" id="btn-map" aria-label="Harita" title="Harita">🗺️</button>
       <button class="icon-btn" id="btn-stickers" aria-label="Rozetler" title="Rozetler">🏅</button>
     </div>
-    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 720</span></div>
+    <div class="star-pill" id="star-pill"><span>⭐</span><span id="star-count">0</span><span>/ 705</span></div>
     <div class="timer-wrap">
       <button type="button" class="math-timer-pill" id="math-timer-pill" title="Süreyi değiştirmek için dokun (Matematik sorusu sorulur)">⏱️ 45:00</button>
       <span class="timer-hint">Süreyi Değiştir</span>
@@ -2193,7 +2205,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
         </div>
-        <p class="subtitle">48 Farklı Oyun • 5 Zorluk Seviyesi • 720 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
+        <p class="subtitle">47 Farklı Oyun • 5 Zorluk Seviyesi • 705 Yıldız • Müzik, Harf Eşleştirme, Tetris!</p>
 
         <div class="home-btns">
           <button class="big-btn" id="btn-start" disabled>OYUN SEÇ ▶</button>
@@ -2205,7 +2217,7 @@ to { transform: translateY(6px) rotate(6deg); } }
     <!-- Map (16 Games x 5 Levels = 80 Stages / 240 Stars!) -->
     <section class="screen" id="screen-map">
       <div class="panel">
-        <h2 class="stage-title">Macera Haritası (48 Oyun)</h2>
+        <h2 class="stage-title">Macera Haritası (47 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-grid" id="map-grid"></div>
       </div>
@@ -2241,7 +2253,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.3.0</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.3.4</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2388,7 +2400,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.3.0</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.3.4</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2507,8 +2519,9 @@ to { transform: translateY(6px) rotate(6deg); } }
         { id:"cube3d",    name:"42. 3D Küp Atölyesi",   sub:"20 katlı dev 3D dünya inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar" },
         { id:"shape3d",   name:"43. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı" },
         { id:"stories",   name:"44. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi" },
-        { id:"drive3d",   name:"45. 3D Yarış & Sürüş",  sub:"Eğimle direksiyon, arkadan 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot" },
-        { id:"mario",     name:"46. Süpper Maryo",      sub:"FİNAL • 68 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"snake3d",   name:"45. 3D Yılan Arenası",   sub:"Rakipleri yen, büyü, sandığı kap!",      icon:"🐍", cls:"tile-teal",   sticker:"🍏", sName:"3D Yılan Ustası" },
+        { id:"drive3d",   name:"46. 3D Yarış & Sürüş",  sub:"7 yıldızla (%5) açılır • Eğimle 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot" },
+        { id:"mario",     name:"47. Süpper Maryo",      sub:"FİNAL • 14 yıldızla (%10) açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2690,7 +2703,11 @@ to { transform: translateY(6px) rotate(6deg); } }
             p.stars.splice(28, 1);
             p.stars.splice(p.stars.length - 1, 0, [0,0,0,0,0]);
           }
-          if (p.stars.length !== 46) return {};
+          if (p.stars.length === 46) {
+            // Migrate v3.2 -> v3.3: insert snake3d before drive3d & mario
+            p.stars.splice(p.stars.length - 2, 0, [0,0,0,0,0]);
+          }
+          if (p.stars.length !== 47) return {};
           p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
           if (typeof p.kidName === "string") p.kidName = p.kidName.slice(0, 24);
           else p.kidName = "";
@@ -2997,27 +3014,39 @@ to { transform: translateY(6px) rotate(6deg); } }
         return state.stars.reduce((s,row)=>s+row.reduce((a,b)=>a+b,0), 0);
       }
       function getUniqueGameStars() {
-        // Best single-tier star per playable game (excludes Süpper Maryo itself -> max 43 * 3 = 129)
+        // Best single-tier star per playable unlocked game (excludes 45. drive3d & 46. mario -> max 44 * 3 = 132)
         let sum = 0;
         GAMES.forEach((gm, idx) => {
-          if (gm.id === "mario") return;
+          if (gm.id === "mario" || gm.id === "drive3d") return;
           const row = state.stars[idx] || [0];
           sum += Math.max(0, ...row);
         });
         return sum;
       }
       function getMaxUniqueStars() {
-        return (GAMES.length - 1) * 3;
+        return (GAMES.length - 2) * 3;
       }
       function getMaxTotalStars() {
         return GAMES.length * 5 * 3;
       }
-      function getMarioRequiredStars() {
-        return Math.ceil(getMaxUniqueStars() * 0.5); // 50% of 129 = 65 stars
+      function getDriveRequiredStars() {
+        return Math.ceil(getMaxUniqueStars() * 0.05); // 5% of 132 = 7 stars
       }
-      const MARIO_TEMP_UNLOCK = false; // Tekil oyun bazli %50 (65 yildiz) kilidi aktif
+      function getMarioRequiredStars() {
+        return Math.ceil(getMaxUniqueStars() * 0.10); // 10% of 132 = 14 stars
+      }
+      const MARIO_TEMP_UNLOCK = false;
+      function isDriveUnlocked() {
+        return isCheatMode() || getUniqueGameStars() >= getDriveRequiredStars();
+      }
       function isMarioUnlocked() {
         return isCheatMode() || MARIO_TEMP_UNLOCK || getUniqueGameStars() >= getMarioRequiredStars();
+      }
+      function openGameLockModal(title, req, pctLabel) {
+        const cur = getUniqueGameStars();
+        const rem = Math.max(0, req - cur);
+        fb(`🔒 ${title} açılması için %${pctLabel} yıldız (${req} yıldız) gerekli! Şu an: ${cur}/${req} (${rem} yıldız kaldı).`);
+        sfx.bad();
       }
       function openMarioLockModal() {
         const cur = getUniqueGameStars();
@@ -3054,19 +3083,25 @@ to { transform: translateY(6px) rotate(6deg); } }
         const qEl = $("map-search");
         const q = qEl ? qEl.value.trim().toLowerCase() : "";
         const totalAllStars = getUniqueGameStars();
+        const driveReq = getDriveRequiredStars();
+        const driveOpen = isDriveUnlocked();
         const marioReq = getMarioRequiredStars();
         const marioOpen = isMarioUnlocked();
         GAMES.forEach((g,idx) => {
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
           const earned = Math.max(0, ...state.stars[idx]);
-          const isLocked = (g.id === "mario" && !marioOpen);
+          const isDriveLock = (g.id === "drive3d" && !driveOpen);
+          const isMarioLock = (g.id === "mario" && !marioOpen);
+          const isLocked = isDriveLock || isMarioLock;
+          const reqVal = isDriveLock ? driveReq : marioReq;
+          const pctLabel = isDriveLock ? 5 : 10;
           const btn = document.createElement("button"); btn.type = "button";
           btn.className = `map-node ${g.cls}` + (earned === 3 && !isLocked ? " done" : "") + (isLocked ? " mario-locked" : "");
           const badge = g.icon === "IMG" ? `<img src="${HERO_IMG}" alt="Labirent" />` : (isLocked ? "🔒" : g.icon);
           if (isLocked) {
-            const pct = Math.min(100, Math.round((totalAllStars / marioReq) * 100));
-            const rem = Math.max(0, marioReq - totalAllStars);
-            const tipMsg = `🔒 Farklı oyunlardaki en yüksek yıldızların %50'sini (${marioReq} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${marioReq} (${rem} yıldız kaldı).`;
+            const pct = Math.min(100, Math.round((totalAllStars / reqVal) * 100));
+            const rem = Math.max(0, reqVal - totalAllStars);
+            const tipMsg = `🔒 Farklı oyunlardaki en yüksek yıldızların %${pctLabel}'ini (${reqVal} yıldız) toplayınca açılır! Şu an: ${totalAllStars} / ${reqVal} (${rem} yıldız kaldı).`;
             btn.title = tipMsg;
             btn.setAttribute("aria-label", tipMsg);
             btn.innerHTML = `
@@ -3074,11 +3109,11 @@ to { transform: translateY(6px) rotate(6deg); } }
               <div class="node-badge">${badge}</div>
               <div class="node-info">
                 <div class="node-name">${g.name}</div>
-                <div class="node-sub">🔒 ${marioReq} yıldızla açılır (%50)</div>
+                <div class="node-sub">🔒 ${reqVal} yıldızla açılır (%${pctLabel})</div>
                 <div class="lock-progress-wrap"><div class="lock-progress-fill" style="width:${pct}%"></div></div>
-                <div class="lock-progress-txt">⭐ ${totalAllStars} / ${marioReq} (%${pct})</div>
+                <div class="lock-progress-txt">⭐ ${totalAllStars} / ${reqVal} (%${pct})</div>
               </div>`;
-            btn.addEventListener("click", openMarioLockModal);
+            btn.addEventListener("click", () => isDriveLock ? openGameLockModal(g.name, driveReq, 5) : openMarioLockModal());
           } else {
             btn.innerHTML = `
               <div class="node-badge">${badge}</div>
@@ -3140,7 +3175,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
-        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
+        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "snake3d" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
       }
 
@@ -9097,6 +9132,499 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
 
         // 30. GRAND MIXED CHAMPION ARENA
+        else if (g === "snake3d") {
+          const targetBonus = [12, 18, 25, 32, 42][t];
+          const numBots = [6, 9, 12, 15, 18][t];
+          const arenaR = [900, 1080, 1240, 1400, 1580][t];
+          const baseSpd = [2.65, 2.85, 3.05, 3.25, 3.45][t];
+          setHeader("3D Yılan Arenası", `Parmağını/fareni sürükleyip 360° yönlendir! ${targetBonus} bonus topla!`, badge);
+          if (state.round === 0) speak("Hazırsan başlıyoruz, iyi eğlenceler!", "start_game");
+
+          const wrap = document.createElement("div"); wrap.className = "s3d-wrap";
+          wrap.style.maxWidth = "980px";
+          const hud = document.createElement("div"); hud.className = "moto-hud";
+          const scoreChip = document.createElement("span"); scoreChip.className = "hud-chip active";
+          const questChip = document.createElement("span"); questChip.className = "hud-chip";
+          const aliveChip = document.createElement("span"); aliveChip.className = "hud-chip";
+          const koChip = document.createElement("span"); koChip.className = "hud-chip";
+          hud.append(scoreChip, questChip, aliveChip, koChip);
+
+          const cv = document.createElement("canvas");
+          cv.width = 960; cv.height = 580;
+          cv.className = "s3d-canvas";
+          cv.style.maxWidth = "940px";
+          cv.style.borderColor = "#38bdf8";
+          cv.style.background = "#1e293b";
+          const ctx = cv.getContext("2d");
+
+          const ctrlBar = document.createElement("div");
+          ctrlBar.style.cssText = "display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:940px;";
+          const bBoost = document.createElement("button");
+          bBoost.type = "button";
+          bBoost.className = "d3d-boost-btn";
+          bBoost.textContent = "⚡ TURBO (Basılı Tut)";
+          const hintTxt = document.createElement("span");
+          hintTxt.style.cssText = "font-size:13px;font-weight:800;color:#0369a1;";
+          hintTxt.textContent = "İpucu: Parmağını/fareni götürdüğün yöne gider. Rakibin önüne kır, düşen yemleri kap!";
+          ctrlBar.append(bBoost, hintTxt);
+
+          wrap.append(hud, cv, ctrlBar);
+          body.appendChild(wrap);
+
+          const botNames = ["Maviş","Pırıl","Zıpkın","Bulut","Şimşek","Mercan","Kıvılcım","Pati","Boncuk","Çakıl","Köpük","Atlas","Lale","Rüzgâr","Yıldız","Gölge","Ceviz","Fındık"];
+          const botPalettes = [
+            ["#84cc16","#ecfccb","#3f6212"],
+            ["#38bdf8","#e0f2fe","#075985"],
+            ["#facc15","#fef9c3","#a16207"],
+            ["#a855f7","#f3e8ff","#581c87"],
+            ["#fb923c","#ffedd5","#9a3412"],
+            ["#ec4899","#fce7f3","#9d174d"],
+            ["#2dd4bf","#ccfbf1","#115e59"]
+          ];
+
+          const makeWorm = (name, x, y, len, pal, isPlayer) => {
+            const ang = Math.random() * Math.PI * 2;
+            const segs = [];
+            for (let i = 0; i < len; i++) {
+              segs.push({ x: x - Math.cos(ang) * i * 10, y: y - Math.sin(ang) * i * 10 });
+            }
+            return {
+              name, segs, ang, targetAng: ang,
+              pal, isPlayer, alive: true,
+              score: len, boost: false,
+              aiTimer: 0, magnetTimer: 0, shieldTimer: isPlayer ? 2.8 : 0
+            };
+          };
+
+          const pName = getKidName() || "Sen";
+          const player = makeWorm(pName, 0, 0, 14, ["#ef4444","#fca5a5","#7f1d1d"], true);
+          let worms = [player];
+          let kos = 0, bonuses = 0;
+          let foods = [];
+          let pops = [];
+          let pebbles = [];
+          let ended = false, rafId = null, retryTimer = null;
+          let shrinkR = arenaR;
+          let feedMsg = "";
+          let feedTimer = 0;
+          let boostHeld = false, keyBoost = false;
+          let pointerWorldX = 200, pointerWorldY = 0, pointerActive = false;
+
+          // Textured stone chips across floor (like Snake vs Worms!)
+          for (let i = 0; i < 160; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const rr = Math.sqrt(Math.random()) * arenaR * 0.96;
+            pebbles.push({
+              x: Math.cos(a) * rr, y: Math.sin(a) * rr,
+              s: 14 + Math.random() * 26, rot: Math.random() * Math.PI,
+              alpha: 0.08 + Math.random() * 0.1
+            });
+          }
+
+          const spawnFood = (x, y, val, kind) => {
+            if (x == null || y == null) {
+              const a = Math.random() * Math.PI * 2;
+              const rr = Math.sqrt(Math.random()) * shrinkR * 0.9;
+              x = Math.cos(a) * rr; y = Math.sin(a) * rr;
+            }
+            const fCols = ["#facc15","#4ade80","#38bdf8","#fb7185","#c084fc","#fb923c"];
+            foods.push({
+              x, y,
+              val: val || 1,
+              kind: kind || (Math.random() < 0.06 ? "bonus" : (Math.random() < 0.03 ? "magnet" : "dot")),
+              col: fCols[Math.floor(Math.random() * fCols.length)],
+              phase: Math.random() * Math.PI * 2
+            });
+          };
+
+          for (let i = 0; i < 140; i++) spawnFood();
+          for (let i = 0; i < numBots; i++) {
+            const a = (i / numBots) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+            const rr = 280 + Math.random() * (arenaR * 0.6);
+            worms.push(makeWorm(botNames[i % botNames.length], Math.cos(a) * rr, Math.sin(a) * rr, 10 + Math.floor(Math.random() * 14), botPalettes[i % botPalettes.length], false));
+          }
+
+          const setTargetFromClient = (cx, cy) => {
+            const r = cv.getBoundingClientRect();
+            const sx = (cx - r.left) * (cv.width / r.width);
+            const sy = (cy - r.top) * (cv.height / r.height);
+            pointerWorldX = sx - cv.width / 2;
+            pointerWorldY = sy - cv.height / 2;
+            pointerActive = true;
+          };
+          cv.addEventListener("pointermove", (e) => { setTargetFromClient(e.clientX, e.clientY); });
+          cv.addEventListener("pointerdown", (e) => { setTargetFromClient(e.clientX, e.clientY); });
+
+          const bindBoost = (el) => {
+            const dn = (e) => { e.preventDefault(); boostHeld = true; el.classList.add("held"); };
+            const up = () => { boostHeld = false; el.classList.remove("held"); };
+            el.addEventListener("pointerdown", dn);
+            window.addEventListener("pointerup", up);
+            el.addEventListener("pointerleave", up);
+            el.addEventListener("pointercancel", up);
+          };
+          bindBoost(bBoost);
+
+          const onKeyD = (e) => {
+            if (state.curGame !== "snake3d") return;
+            if (e.key === " " || e.key === "Shift") { e.preventDefault(); keyBoost = true; }
+          };
+          const onKeyU = (e) => {
+            if (e.key === " " || e.key === "Shift") keyBoost = false;
+          };
+          window.addEventListener("keydown", onKeyD);
+          window.addEventListener("keyup", onKeyU);
+
+          const isActive = () => {
+            const sp = $("screen-play");
+            return !ended && state.curGame === "snake3d" && sp && sp.classList.contains("active") && document.body.contains(cv);
+          };
+          const cleanup = () => {
+            ended = true;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+            window.removeEventListener("keydown", onKeyD);
+            window.removeEventListener("keyup", onKeyU);
+          };
+
+          const wrapAng = (a) => {
+            while (a > Math.PI) a -= Math.PI * 2;
+            while (a < -Math.PI) a += Math.PI * 2;
+            return a;
+          };
+
+          const killWorm = (w, killerName) => {
+            if (!w.alive) return;
+            w.alive = false;
+            // Drop rich pile of glowing food along the defeated worm's body
+            for (let i = 0; i < w.segs.length; i += 2) {
+              const s = w.segs[i];
+              spawnFood(s.x + (Math.random() - 0.5) * 14, s.y + (Math.random() - 0.5) * 14, 2, i % 6 === 0 ? "bonus" : "dot");
+            }
+            if (killerName) {
+              feedMsg = `${killerName} → ${w.name} elendi!`;
+              feedTimer = 2.6;
+            }
+            if (w.isPlayer) {
+              cleanup();
+              sfx.bad();
+              fb("💥 Elendin! Bölüm yeniden başlıyor...");
+              speak("Olsun, bir daha deneyelim.", "retry");
+              retryTimer = setTimeout(() => {
+                retryTimer = null;
+                const sp = $("screen-play");
+                if (state.curGame === "snake3d" && sp && sp.classList.contains("active") && document.body.contains(cv)) {
+                  startGame("snake3d", t, state.endless);
+                }
+              }, 1200);
+            } else {
+              if (killerName === player.name) {
+                kos++; bonuses += 2;
+                sfx.ok();
+                pops.push({ x: w.segs[0].x, y: w.segs[0].y, txt: "BOOM! +2🎁", col: "#facc15", life: 1.0 });
+              }
+            }
+          };
+
+          const wormRadius = (w) => Math.min(20, 10.5 + Math.sqrt(Math.max(0, w.score - 10)) * 0.72);
+
+          const update = (dt) => {
+            shrinkR = Math.max(420, shrinkR - dt * 2.2);
+            if (feedTimer > 0) feedTimer = Math.max(0, feedTimer - dt);
+
+            for (const w of worms) {
+              if (!w.alive) continue;
+              if (w.shieldTimer > 0) w.shieldTimer = Math.max(0, w.shieldTimer - dt);
+              if (w.magnetTimer > 0) w.magnetTimer = Math.max(0, w.magnetTimer - dt);
+
+              const head = w.segs[0];
+              if (w.isPlayer) {
+                if (pointerActive && (Math.abs(pointerWorldX) + Math.abs(pointerWorldY) > 12)) {
+                  w.targetAng = Math.atan2(pointerWorldY, pointerWorldX);
+                }
+                w.boost = (boostHeld || keyBoost) && w.segs.length > 6;
+              } else {
+                w.aiTimer -= dt;
+                const distC = Math.hypot(head.x, head.y);
+                if (distC > shrinkR * 0.78) {
+                  w.targetAng = Math.atan2(-head.y, -head.x);
+                } else if (w.aiTimer <= 0) {
+                  w.aiTimer = 0.45 + Math.random() * 0.7;
+                  // Seek nearest food or wander
+                  let best = null, bestD = 320;
+                  for (let i = 0; i < foods.length; i += 2) {
+                    const f = foods[i];
+                    const d = Math.hypot(f.x - head.x, f.y - head.y);
+                    if (d < bestD) { bestD = d; best = f; }
+                  }
+                  if (best) w.targetAng = Math.atan2(best.y - head.y, best.x - head.x);
+                  else w.targetAng += (Math.random() - 0.5) * 1.4;
+                }
+                w.boost = false;
+              }
+
+              const diff = wrapAng(w.targetAng - w.ang);
+              w.ang += Math.max(-0.11, Math.min(0.11, diff * 0.22));
+              const spd = baseSpd * (w.boost ? 1.72 : 1.0);
+              const nx = head.x + Math.cos(w.ang) * spd;
+              const ny = head.y + Math.sin(w.ang) * spd;
+              head.x = nx; head.y = ny;
+
+              // Follow-the-leader smooth chain
+              const spacing = wormRadius(w) * 0.78;
+              for (let i = 1; i < w.segs.length; i++) {
+                const prev = w.segs[i - 1], cur = w.segs[i];
+                const dx = cur.x - prev.x, dy = cur.y - prev.y;
+                const d = Math.hypot(dx, dy) || 1;
+                if (d > spacing) {
+                  cur.x = prev.x + (dx / d) * spacing;
+                  cur.y = prev.y + (dy / d) * spacing;
+                }
+              }
+
+              // Boundary check
+              if (Math.hypot(head.x, head.y) > shrinkR - wormRadius(w) * 0.5) {
+                killWorm(w, "Alan");
+                continue;
+              }
+
+              // Eat food
+              const eatR = wormRadius(w) + 14;
+              const magR = w.magnetTimer > 0 ? 150 : 0;
+              for (let i = foods.length - 1; i >= 0; i--) {
+                const f = foods[i];
+                const d = Math.hypot(f.x - head.x, f.y - head.y);
+                if (magR > 0 && d < magR) {
+                  f.x += (head.x - f.x) * 0.14;
+                  f.y += (head.y - f.y) * 0.14;
+                }
+                if (d < eatR) {
+                  w.score += f.val;
+                  const wantLen = Math.min(90, 10 + Math.floor(w.score * 0.55));
+                  while (w.segs.length < wantLen) {
+                    const last = w.segs[w.segs.length - 1];
+                    w.segs.push({ x: last.x, y: last.y });
+                  }
+                  if (w.isPlayer) {
+                    if (f.kind === "bonus") {
+                      bonuses += 2; sfx.ok();
+                      pops.push({ x: f.x, y: f.y, txt: "+2🎁", col: "#facc15", life: 0.9 });
+                    } else if (f.kind === "magnet") {
+                      w.magnetTimer = 6.5; bonuses += 1; sfx.ok();
+                      pops.push({ x: f.x, y: f.y, txt: "🧲 MIKNATIS!", col: "#38bdf8", life: 1.1 });
+                    } else {
+                      bonuses += 0.35;
+                      if (Math.random() < 0.25) sfx.tap();
+                    }
+                  }
+                  foods.splice(i, 1);
+                }
+              }
+            }
+
+            // Worm-vs-worm collisions (head hits other body -> head worm loses!)
+            for (const a of worms) {
+              if (!a.alive || a.shieldTimer > 0) continue;
+              const ah = a.segs[0], ar = wormRadius(a) * 0.72;
+              for (const b of worms) {
+                if (!b.alive || a === b) continue;
+                const br = wormRadius(b) * 0.78;
+                for (let i = 2; i < b.segs.length; i += 2) {
+                  const s = b.segs[i];
+                  if (Math.hypot(ah.x - s.x, ah.y - s.y) < ar + br) {
+                    killWorm(a, b.name);
+                    break;
+                  }
+                }
+                if (!a.alive) break;
+              }
+            }
+
+            // Keep arena stocked with food
+            while (foods.length < 130) spawnFood();
+
+            // Check victory (mission complete or last worm standing!)
+            const aliveCount = worms.filter(w => w.alive).length;
+            if (player.alive && (Math.floor(bonuses) >= targetBonus || aliveCount === 1)) {
+              cleanup();
+              confetti(28);
+              fb(`🏆 Görev tamamlandı! Skor: ${player.score} • Elenen: ${kos}`);
+              speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
+              advanceRound();
+              return;
+            }
+          };
+
+          const draw = () => {
+            const W = cv.width, H = cv.height;
+            const camX = player.segs[0].x, camY = player.segs[0].y;
+
+            // Rich deep slate-blue radial arena backdrop (Snake vs Worms style!)
+            const bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.65);
+            bg.addColorStop(0, "#4f6d9a");
+            bg.addColorStop(1, "#2b3e5e");
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+            ctx.save();
+            ctx.translate(W / 2 - camX, H / 2 - camY);
+
+            // Subtle stone tile pebbles
+            for (const pb of pebbles) {
+              if (Math.abs(pb.x - camX) > W * 0.6 || Math.abs(pb.y - camY) > H * 0.6) continue;
+              ctx.save();
+              ctx.translate(pb.x, pb.y); ctx.rotate(pb.rot);
+              ctx.fillStyle = `rgba(148,163,184,${pb.alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(-pb.s, -pb.s * 0.4); ctx.lineTo(pb.s * 0.2, -pb.s * 0.7);
+              ctx.lineTo(pb.s, pb.s * 0.2); ctx.lineTo(-pb.s * 0.3, pb.s * 0.6);
+              ctx.closePath(); ctx.fill();
+              ctx.restore();
+            }
+
+            // Glowing danger arena boundary ring
+            ctx.strokeStyle = "rgba(239,68,68,0.85)";
+            ctx.lineWidth = 10;
+            ctx.beginPath(); ctx.arc(0, 0, shrinkR, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = "rgba(252,165,165,0.4)";
+            ctx.lineWidth = 24;
+            ctx.beginPath(); ctx.arc(0, 0, shrinkR + 14, 0, Math.PI * 2); ctx.stroke();
+
+            // Draw foods
+            const now = performance.now() * 0.005;
+            for (const f of foods) {
+              if (Math.abs(f.x - camX) > W * 0.56 || Math.abs(f.y - camY) > H * 0.56) continue;
+              const pulse = 1 + Math.sin(now + f.phase) * 0.16;
+              if (f.kind === "bonus") {
+                ctx.font = `${Math.round(24 * pulse)}px sans-serif`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText("🎁", f.x, f.y);
+              } else if (f.kind === "magnet") {
+                ctx.font = `${Math.round(26 * pulse)}px sans-serif`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText("🧲", f.x, f.y);
+              } else {
+                const r = (f.val > 1 ? 8 : 5.5) * pulse;
+                ctx.fillStyle = f.col;
+                ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "rgba(255,255,255,0.65)";
+                ctx.beginPath(); ctx.arc(f.x - r * 0.3, f.y - r * 0.3, r * 0.32, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+
+            // Draw all living worms (glossy 3D spherical segments!)
+            for (const w of worms) {
+              if (!w.alive) continue;
+              const r = wormRadius(w);
+              // Ground shadow
+              ctx.fillStyle = "rgba(15,23,42,0.28)";
+              for (let i = w.segs.length - 1; i >= 0; i--) {
+                const s = w.segs[i];
+                if (Math.abs(s.x - camX) > W * 0.58 || Math.abs(s.y - camY) > H * 0.58) continue;
+                ctx.beginPath(); ctx.arc(s.x + 3, s.y + 6, r * (i === 0 ? 1.02 : 0.92), 0, Math.PI * 2); ctx.fill();
+              }
+              // Segments tail -> head
+              for (let i = w.segs.length - 1; i >= 0; i--) {
+                const s = w.segs[i];
+                if (Math.abs(s.x - camX) > W * 0.58 || Math.abs(s.y - camY) > H * 0.58) continue;
+                const sr = r * (i === 0 ? 1.12 : Math.max(0.72, 1 - (i / w.segs.length) * 0.22));
+                const g = ctx.createRadialGradient(s.x - sr * 0.32, s.y - sr * 0.35, sr * 0.08, s.x, s.y, sr);
+                const alt = (i % 2 === 0) ? w.pal[0] : w.pal[1];
+                g.addColorStop(0, "#ffffff");
+                g.addColorStop(0.28, alt);
+                g.addColorStop(1, w.pal[2]);
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(s.x, s.y, sr, 0, Math.PI * 2); ctx.fill();
+              }
+              // Shield halo for new player
+              const h = w.segs[0];
+              if (w.shieldTimer > 0) {
+                ctx.strokeStyle = "rgba(125,211,252,0.85)"; ctx.lineWidth = 3.5;
+                ctx.beginPath(); ctx.arc(h.x, h.y, r * 1.48, 0, Math.PI * 2); ctx.stroke();
+              }
+              // Expressive big eyes oriented along angle
+              const exOff = r * 0.48, sideOff = r * 0.42;
+              const fx = Math.cos(w.ang), fy = Math.sin(w.ang);
+              const px = -fy, py = fx;
+              [1, -1].forEach(sd => {
+                const ex = h.x + fx * exOff + px * sideOff * sd;
+                const ey = h.y + fy * exOff + py * sideOff * sd;
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath(); ctx.arc(ex, ey, r * 0.34, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#0f172a";
+                ctx.beginPath(); ctx.arc(ex + fx * r * 0.12, ey + fy * r * 0.12, r * 0.18, 0, Math.PI * 2); ctx.fill();
+              });
+              // Name label
+              ctx.font = "bold 13px sans-serif";
+              ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+              ctx.fillStyle = "rgba(255,255,255,0.92)";
+              ctx.fillText(w.name, h.x, h.y - r * 1.38);
+            }
+
+            // Floating popups
+            for (let i = pops.length - 1; i >= 0; i--) {
+              const p = pops[i];
+              p.y -= 1.2; p.life -= 0.02;
+              if (p.life <= 0) { pops.splice(i, 1); continue; }
+              ctx.globalAlpha = p.life;
+              ctx.font = "bold 18px sans-serif";
+              ctx.fillStyle = p.col;
+              ctx.textAlign = "center";
+              ctx.fillText(p.txt, p.x, p.y);
+              ctx.globalAlpha = 1;
+            }
+            ctx.restore();
+
+            // Circular Radar Minimap (top-right, just like Snake vs Worms!)
+            const mR = 54, mX = W - mR - 16, mY = mR + 16;
+            ctx.fillStyle = "rgba(15,23,42,0.58)";
+            ctx.beginPath(); ctx.arc(mX, mY, mR, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(mX, mY, mR, 0, Math.PI * 2); ctx.stroke();
+            const scale = (mR - 4) / arenaR;
+            ctx.strokeStyle = "rgba(239,68,68,0.7)"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(mX, mY, shrinkR * scale, 0, Math.PI * 2); ctx.stroke();
+            for (const w of worms) {
+              if (!w.alive) continue;
+              const wx = mX + w.segs[0].x * scale, wy = mY + w.segs[0].y * scale;
+              ctx.fillStyle = w.isPlayer ? "#4ade80" : "#f87171";
+              ctx.beginPath(); ctx.arc(wx, wy, w.isPlayer ? 4 : 2.6, 0, Math.PI * 2); ctx.fill();
+            }
+
+            // Center mission progress bar at top
+            const bW = 240, bH = 18, bX = W / 2 - bW / 2, bY = 16;
+            ctx.fillStyle = "rgba(15,23,42,0.55)";
+            ctx.fillRect(bX, bY, bW, bH);
+            const prog = Math.min(1, bonuses / targetBonus);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(bX + 2, bY + 2, (bW - 4) * prog, bH - 4);
+            ctx.font = "bold 12px sans-serif";
+            ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(`🎁 ${Math.floor(bonuses)} / ${targetBonus} Bonus`, W / 2, bY + bH / 2);
+
+            // Kill feed message
+            if (feedTimer > 0 && feedMsg) {
+              ctx.font = "bold 14px sans-serif";
+              ctx.fillStyle = "#fde68a"; ctx.textAlign = "left";
+              ctx.fillText(feedMsg, 16, 26);
+            }
+
+            // Sync HUD chips
+            const aliveCount = worms.filter(w => w.alive).length;
+            scoreChip.textContent = `🐍 Skor: ${player.score}`;
+            questChip.textContent = `🎁 ${Math.floor(bonuses)} / ${targetBonus}`;
+            aliveChip.textContent = `⚔️ Kalan: ${aliveCount}`;
+            koChip.textContent = `💥 Elenen: ${kos}`;
+          };
+
+          const loop = () => {
+            if (!isActive()) { cleanup(); return; }
+            update(0.016);
+            if (!isActive()) return;
+            draw();
+            rafId = requestAnimationFrame(loop);
+          };
+          rafId = requestAnimationFrame(loop);
+        }
         else if (g === "drive3d") {
           const targetDist = [420, 600, 820, 1080, 1400][t];
           const maxSpd = [240, 290, 340, 390, 440][t];
