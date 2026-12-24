@@ -2075,6 +2075,55 @@ to { transform: translateY(6px) rotate(6deg); } }
     .story-moral { font-size: 15px; font-weight: 900; color: #15803d; background: #dcfce7; border: 2px solid #86efac; border-radius: 14px; padding: 8px 12px; margin-top: 8px; }
     .story-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
     @media (max-width: 540px) { .story-art { font-size: 48px; } .story-text { font-size: 17px; } }
+  
+    /* v2.7: Bigger, clearer visual game cards on Map screen */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+      width: 100%;
+      align-items: stretch;
+    }
+    @media (max-width: 520px) {
+      .map-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+    .map-node {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      justify-content: flex-start !important;
+      min-height: 162px !important;
+      padding: 16px 12px 14px !important;
+      gap: 10px !important;
+    }
+    .map-node .node-badge, .map-node .node-ico, .map-node .node-icon, .map-node > .ico {
+      width: 78px !important;
+      height: 78px !important;
+      min-width: 78px !important;
+      font-size: 48px !important;
+      line-height: 1 !important;
+      border-radius: 22px !important;
+      background: rgba(255,255,255,0.92) !important;
+      box-shadow: 0 5px 12px rgba(15,23,42,0.12) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 auto !important;
+    }
+    .map-node .node-badge img, .map-node .node-ico img, .map-node .node-icon img {
+      width: 66px !important; height: 66px !important; object-fit: contain !important;
+    }
+    .map-node .node-info { width: 100%; text-align: center !important; }
+    .map-node .node-name, .map-node .node-title { font-size: 16px !important; font-weight: 900 !important; line-height: 1.25 !important; }
+    .map-node .node-sub { font-size: 12.5px !important; line-height: 1.3 !important; margin-top: 3px !important; opacity: 0.92 !important; }
+    .d3d-wrap { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .d3d-canvas { width: 100%; max-width: 920px; border-radius: 24px; border: 4px solid #38bdf8; box-shadow: 0 10px 26px rgba(15,23,42,0.18); background: #0f172a; touch-action: none; }
+    .d3d-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; max-width: 920px; }
+    .d3d-steer-btn { min-width: 112px; min-height: 56px; font-size: 20px; font-weight: 900; border-radius: 18px; border: 3px solid #0284c7; background: #e0f2fe; color: #0c4a6e; box-shadow: 0 5px 0 #0284c7; cursor: pointer; user-select: none; touch-action: none; }
+    .d3d-steer-btn:active, .d3d-steer-btn.held { transform: translateY(3px); box-shadow: 0 2px 0 #0284c7; background: #bae6fd; }
+    .d3d-boost-btn { min-width: 118px; min-height: 56px; font-size: 18px; font-weight: 900; border-radius: 18px; border: 3px solid #b45309; background: #fde68a; color: #78350f; box-shadow: 0 5px 0 #b45309; cursor: pointer; user-select: none; touch-action: none; }
+    .d3d-boost-btn:active, .d3d-boost-btn.held { transform: translateY(3px); box-shadow: 0 2px 0 #b45309; }
+
   </style>
 </head>
 <body>
@@ -2189,7 +2238,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.5</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.2.8</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -2336,7 +2385,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.2.5</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.2.8</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -2439,26 +2488,24 @@ to { transform: translateY(6px) rotate(6deg); } }
         { id:"emotion", name:"26. Duygu Oyunu",      sub:"Yüz ifadesini tanı",        icon:"😊", cls:"tile-yellow", sticker:"💖", sName:"Kalp Dostu" },
         { id:"arena",   name:"27. Büyük Şampiyon",   sub:"Tüm oyunlardan karma final", icon:"🏆", cls:"tile-red",   sticker:"🏆", sName:"Süper Şampiyon" },
         { id:"moto",    name:"28. Motosiklet Yarışı", sub:"Yıldız topla, engelden kaç!", icon:"🏍️", cls:"tile-orange", sticker:"🏍️", sName:"Motor Kralı" },
-        { id:"blocks",  name:"29. Blok Dünyası",      sub:"Kaz, kır ve kendi şehrini kur", icon:"🧱", cls:"tile-teal",   sticker:"⛏️", sName:"Blok Ustası" },
-        { id:"draw",    name:"30. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam" },
-        { id:"puzzle",  name:"31. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası" },
-        { id:"en_num",  name:"32. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3" },
-        { id:"en_col",  name:"33. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master" },
-        { id:"en_obj",    name:"34. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero" },
-        { id:"tetris",    name:"35. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🧱", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası" },
-        { id:"sudoku",    name:"36. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
-        { id:"coding",    name:"37. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
-        { id:"snake",     name:"38. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
-        { id:"write_num", name:"39. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
-        { id:"piano",     name:"40. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
-        { id:"rhythm",    name:"41. Davul ve Ritim",    sub:"Ritmi dinle, davullara vur!",     icon:"🥁", cls:"tile-orange", sticker:"🥁", sName:"Ritim Ustası" },
-        { id:"ear",       name:"42. Nota ve Ses Bul",   sub:"Kalın-ince, hızlı-yavaş sesi bil!",icon:"🎵", cls:"tile-teal",   sticker:"👂", sName:"Müzik Kulağı" },
-        { id:"elifba_mem",name:"43. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
-        { id:"magic3d",   name:"44. 3D Sihirli Çizim",  sub:"Çizdiğin şekli 3D'ye çevir & döndür!",icon:"🧊", cls:"tile-sky",    sticker:"🧊", sName:"3D Sihirbazı" },
-        { id:"cube3d",    name:"45. 3D Küp Atölyesi",   sub:"Küp koy, kır, 360° döndür & inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar" },
-        { id:"shape3d",   name:"46. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı" },
-        { id:"stories",   name:"47. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi" },
-        { id:"mario",     name:"48. Süpper Maryo",      sub:"FİNAL • 71 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
+        { id:"draw",    name:"29. Resim Tahtası",     sub:"Boyama yap, damga bas, kaydet", icon:"🖌️", cls:"tile-pink",   sticker:"🎨", sName:"Küçük Ressam" },
+        { id:"puzzle",  name:"30. Yapboz (Puzzle)",   sub:"Parçaları birleştir, resmi bul!", icon:"🧩", cls:"tile-purple", sticker:"🧩", sName:"Yapboz Ustası" },
+        { id:"en_num",  name:"31. İngilizce Sayılar", sub:"One, two, three dinle ve seç!",   icon:"🔢", cls:"tile-sky",    sticker:"1️⃣", sName:"English 1-2-3" },
+        { id:"en_col",  name:"32. İngilizce Renkler", sub:"Red, blue, yellow bul!",          icon:"🌈", cls:"tile-pink",   sticker:"🎨", sName:"Color Master" },
+        { id:"en_obj",    name:"33. İngilizce Objeler", sub:"Kelimeyi dinle, resmi seç!",      icon:"🇬🇧", cls:"tile-orange", sticker:"📚", sName:"Word Hero" },
+        { id:"tetris",    name:"34. Blok Tetris",       sub:"Blokları diz, satırları tamamla!",icon:"🧱", cls:"tile-sky",    sticker:"🟪", sName:"Tetris Ustası" },
+        { id:"sudoku",    name:"35. Mini Sudoku",       sub:"4×4 tabloyu eksiksiz doldur!",    icon:"🔢", cls:"tile-teal",   sticker:"🧠", sName:"Sudoku Dehası" },
+        { id:"coding",    name:"36. Robotik Kodlama",   sub:"Oklarla robotu yıldıza götür!",   icon:"🤖", cls:"tile-indigo", sticker:"⚙️", sName:"Küçük Kodcu" },
+        { id:"snake",     name:"37. Yılan Oyunu",       sub:"Elmaları ye, uzun yılan ol!",     icon:"🐍", cls:"tile-yellow", sticker:"🍎", sName:"Yılan Ustası" },
+        { id:"write_num", name:"38. Rakam Yazma (1-9)", sub:"Çizgilerin üstünden rakam yaz!",  icon:"✏️", cls:"tile-pink",   sticker:"✍️", sName:"Rakam Ustası" },
+        { id:"piano",     name:"39. Renkli Piyano",     sub:"Do-Re-Mi çal, şarkıları öğren!",  icon:"🎹", cls:"tile-purple", sticker:"🎼", sName:"Küçük Piyanist" },
+        { id:"elifba_mem",name:"40. Harf Eşleştirme",   sub:"Aynı Elif-Bâ harflerini eşleştir",icon:"🕌", cls:"tile-indigo", sticker:"🕌", sName:"Harf Hafızası" },
+        { id:"magic3d",   name:"41. 3D Sihirli Çizim",  sub:"Çizdiğin şekli 3D'ye çevir & döndür!",icon:"🧊", cls:"tile-sky",    sticker:"🧊", sName:"3D Sihirbazı" },
+        { id:"cube3d",    name:"42. 3D Küp Atölyesi",   sub:"20 katlı dev 3D dünya inşa et!", icon:"🧱", cls:"tile-orange", sticker:"🧱", sName:"3D Mimar" },
+        { id:"shape3d",   name:"43. 3D Şekil Kaşifi",   sub:"Dönen 3D şekli çevir & tanı!",         icon:"🔮", cls:"tile-purple", sticker:"🔮", sName:"Geometri Uzmanı" },
+        { id:"stories",   name:"44. Masal ve Hikaye",   sub:"18 uzun sesli masal, 144 sayfa!",       icon:"📚", cls:"tile-amber",  sticker:"📚", sName:"Masal Dinleyicisi" },
+        { id:"drive3d",   name:"45. 3D Yarış & Sürüş",  sub:"Eğimle direksiyon, arkadan 3D sürüş!", icon:"🏎️", cls:"tile-orange", sticker:"🏎️", sName:"3D Pilot" },
+        { id:"mario",     name:"46. Süpper Maryo",      sub:"FİNAL • 68 oyun yıldızıyla açılır!",    icon:"🍄", cls:"tile-red",    sticker:"🏁", sName:"Platform Kahramanı" }
       ];
 
       const POOL = {
@@ -2633,7 +2680,14 @@ to { transform: translateY(6px) rotate(6deg); } }
           if (p.stars.length === 44) p.stars.splice(43, 0, [0,0,0,0,0]);
           if (p.stars.length === 45) p.stars.splice(44, 0, [0,0,0,0,0], [0,0,0,0,0]);
           if (p.stars.length === 47) p.stars.splice(46, 0, [0,0,0,0,0]);
-          if (p.stars.length !== 48) return {};
+          if (p.stars.length === 48) {
+            // Migrate v2.6 -> v2.7: remove ear(41), rhythm(40), blocks(28); add drive3d before mario
+            p.stars.splice(41, 1);
+            p.stars.splice(40, 1);
+            p.stars.splice(28, 1);
+            p.stars.splice(p.stars.length - 1, 0, [0,0,0,0,0]);
+          }
+          if (p.stars.length !== 46) return {};
           p.stars = p.stars.map(row => Array.isArray(row) && row.length === 5 ? row.map(v => Math.max(0, Math.min(3, Number(v) || 0))) : [0,0,0,0,0]);
           if (typeof p.kidName === "string") p.kidName = p.kidName.slice(0, 24);
           else p.kidName = "";
@@ -3037,7 +3091,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               <div class="node-badge">${badge}</div>
               <div class="node-info">
                 <div class="node-name">${g.name}</div>
-                <div class="node-sub">🔒 65 yıldızla açılır (%50)</div>
+                <div class="node-sub">🔒 ${marioReq} yıldızla açılır (%50)</div>
                 <div class="lock-progress-wrap"><div class="lock-progress-fill" style="width:${pct}%"></div></div>
                 <div class="lock-progress-txt">⭐ ${totalAllStars} / ${marioReq} (%${pct})</div>
               </div>`;
@@ -3103,7 +3157,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
-        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "blocks" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "rhythm" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
+        state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
         show("screen-play"); renderCurrentGame();
       }
 
@@ -3992,103 +4046,6 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
 
         // 32. BLOCK WORLD (Minecraft-style 2D Builder & Miner!)
-        else if (g === "blocks") {
-          const goalActions = [6, 10, 14, 18, 22][t];
-          let actions = 0;
-          let tool = "wood";
-          const cols = 16, rows = 12;
-
-          // Build a huge 16x12 terrain with grass, wide pond, dirt, stone, three trees, and buried diamonds!
-          const world = Array.from({length: rows}, (_, r) =>
-            Array.from({length: cols}, (_, c) => {
-              if (r === 7) return (c >= 9 && c <= 12) ? "water" : "grass";
-              if (r === 8) return (c === 3 || c === 7 || c === 13) ? "diamond" : "dirt";
-              if (r === 9) return (c === 1 || c === 5 || c === 10 || c === 14) ? "diamond" : "dirt";
-              if (r === 10) return (c === 4 || c === 8 || c === 12) ? "diamond" : "stone";
-              if (r === 11) return (c === 2 || c === 6 || c === 11 || c === 15) ? "diamond" : "stone";
-              return "";
-            })
-          );
-          // Tree 1 (left)
-          world[6][2] = "wood"; world[5][2] = "wood";
-          world[4][1] = "leaf"; world[4][2] = "leaf"; world[4][3] = "leaf"; world[3][2] = "leaf";
-          // Tree 2 (center)
-          world[6][6] = "wood"; world[5][6] = "wood";
-          world[4][5] = "leaf"; world[4][6] = "leaf"; world[4][7] = "leaf"; world[3][6] = "leaf";
-          // Tree 3 (right)
-          world[6][14] = "wood"; world[5][14] = "wood";
-          world[4][13] = "leaf"; world[4][14] = "leaf"; world[4][15] = "leaf"; world[3][14] = "leaf";
-
-          const TOOLS = [
-            { id:"mine",    icon:"⛏️", name:"Kır" },
-            { id:"grass",   icon:"🟩", name:"Çim" },
-            { id:"dirt",    icon:"🟫", name:"Toprak" },
-            { id:"stone",   icon:"🪨", name:"Taş" },
-            { id:"wood",    icon:"🪵", name:"Odun" },
-            { id:"brick",   icon:"🧱", name:"Tuğla" },
-            { id:"leaf",    icon:"🌿", name:"Yaprak" },
-            { id:"water",   icon:"💧", name:"Su" },
-            { id:"diamond", icon:"💎", name:"Elmas" }
-          ];
-
-          setHeader("Blok Dünyası", `Blok kırıp kendi şehrini kur! (${goalActions} hamle yap)`, badge);
-          if (state.round === 0) speak(`Blok dünyasına hoş geldin${kidTag()}! İstediğin blokları koy veya kazmayla kır!`);
-
-          const hud = document.createElement("div"); hud.className = "block-hud";
-          hud.innerHTML = `<span class="hud-chip active" id="blk-cnt">⛏️ ${actions} / ${goalActions}</span>`;
-          const finishBtn = document.createElement("button"); finishBtn.type="button"; finishBtn.className="big-btn small";
-          finishBtn.textContent = "Bitir ve Yıldız Al ⭐"; finishBtn.style.display = "none";
-          finishBtn.onclick = () => { if (!state.locked) markCorrect(null, "🧱 Harika bir dünya kurdun!"); };
-
-          const grid = document.createElement("div"); grid.className = "block-grid";
-          const pal = document.createElement("div"); pal.className = "blk-palette";
-
-          function paintCell(btn, type) {
-            btn.className = "blk-cell" + (type ? ` blk-${type}` : "");
-            btn.textContent = type === "diamond" ? "💎" : type === "water" ? "🌊" : "";
-          }
-
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const cell = document.createElement("button"); cell.type = "button";
-              paintCell(cell, world[r][c]);
-              cell.onclick = () => {
-                if (tool === "mine") {
-                  if (!world[r][c]) return;
-                  const wasDia = world[r][c] === "diamond";
-                  world[r][c] = "";
-                  paintCell(cell, "");
-                  if (wasDia) { sfx.gem(); confetti(14); fb("💎 Elmas çıkardın!"); } else tone(260, 0.06, "square", 0.08);
-                } else {
-                  world[r][c] = tool;
-                  paintCell(cell, tool);
-                  tone(460, 0.05, "triangle", 0.1);
-                }
-                actions += 1;
-                const bc = $("blk-cnt"); if (bc) bc.textContent = `⛏️ ${Math.min(actions, goalActions)} / ${goalActions}`;
-                if (actions >= goalActions) finishBtn.style.display = "inline-flex";
-              };
-              grid.appendChild(cell);
-            }
-          }
-
-          TOOLS.forEach(tl => {
-            const pb = document.createElement("button"); pb.type="button";
-            pb.className = "pal-btn" + (tl.id === tool ? " active" : "");
-            pb.innerHTML = `<span>${tl.icon}</span><span>${tl.name}</span>`;
-            pb.onclick = () => {
-              tool = tl.id; tone(520, 0.04);
-              pal.querySelectorAll(".pal-btn").forEach(x=>x.classList.remove("active"));
-              pb.classList.add("active");
-            };
-            pal.appendChild(pb);
-          });
-
-          body.append(hud, grid, pal, finishBtn);
-        }
-
-
-        // 33. DRAWING & COLORING BOARD
         else if (g === "draw") {
           const prompts = [
             "Renk seç ve kapalı alana dokunup otomatik boya!",
@@ -7943,213 +7900,6 @@ to { transform: translateY(6px) rotate(6deg); } }
           renderSongButtons(); renderGuide();
           speak(`Stüdyo piyano açıldı${kidTag()}! Parlayan tuşlara dokunarak şarkıyı çalabilir ya da kendi müziğini yükleyebilirsin!`);
         }
-        else if (g === "rhythm") {
-          const PADS = [
-            { id:0, lbl:"Davul", ico:"🥁", col:"#ef4444", play:()=>{ tone(105,0.24,"sine",0.34); tone(68,0.28,"triangle",0.22); } },
-            { id:1, lbl:"Bongo", ico:"🪘", col:"#f97316", play:()=>{ tone(220,0.13,"triangle",0.28); tone(165,0.11,"sine",0.18); } },
-            { id:2, lbl:"Zil",   ico:"🔔", col:"#eab308", play:()=>{ tone(988,0.19,"sine",0.18); tone(1480,0.15,"triangle",0.10); } },
-            { id:3, lbl:"Alkış", ico:"👏", col:"#22c55e", play:()=>{ tone(520,0.06,"square",0.10); tone(680,0.07,"triangle",0.14,0.03); tone(820,0.06,"sine",0.08,0.05); } }
-          ];
-          const PATTERNS = [
-            { name:"Yürüyüş Ritmi",  seq:[0, 3, 0, 3] },
-            { name:"Bongo Dansı",    seq:[0, 1, 1, 2] },
-            { name:"Alkış Şarkısı",  seq:[0, 3, 1, 2, 3] },
-            { name:"Süper Davulcu",  seq:[0, 0, 3, 1, 2, 3] },
-            { name:"Konser Finali",  seq:[0, 1, 2, 3, 0, 2, 3] }
-          ];
-          const pat = PATTERNS[Math.min(PATTERNS.length - 1, t)];
-          const pattern = pat.seq;
-          let userIdx = 0;
-          let playingBack = false;
-          let freeMode = false;
-
-          setHeader("Davul ve Ritim", `${pat.name} — Ritmi izle ve aynı sırayla çal!`, badge);
-
-          const modeRow = document.createElement("div"); modeRow.className = "opt-pill-row";
-          const bLearn = document.createElement("button"); bLearn.type="button"; bLearn.className="opt-pill-btn active"; bLearn.textContent="🎼 Ritim Dersi";
-          const bFree  = document.createElement("button"); bFree.type="button"; bFree.className="opt-pill-btn"; bFree.textContent="🥁 Serbest Çal";
-          modeRow.append(bLearn, bFree);
-
-          const phase = document.createElement("div"); phase.className = "rhy-phase";
-          phase.textContent = "👂 Önce Ritmi Dinle";
-
-          const strip = document.createElement("div"); strip.className = "rhy-strip";
-          const grid = document.createElement("div"); grid.className = "drum-grid";
-          const padEls = [];
-
-          const renderStrip = (playingIdx=-1) => {
-            strip.innerHTML = "";
-            if (freeMode) {
-              strip.innerHTML = `<span style="font-weight:800;color:#0369a1;font-size:15px;">🎶 İstediğin davula vurarak kendi ritmini oluştur!</span>`;
-              return;
-            }
-            pattern.forEach((pid, i) => {
-              const slot = document.createElement("div");
-              let cls = "rhy-slot";
-              if (i === playingIdx) cls += " playing";
-              else if (i < userIdx) cls += " done";
-              else if (i === userIdx && !playingBack) cls += " next";
-              slot.className = cls;
-              slot.textContent = i < userIdx ? "✅" : PADS[pid].ico;
-              strip.appendChild(slot);
-            });
-          };
-
-          const flashPad = (id) => {
-            PADS[id].play();
-            const el = padEls[id];
-            if (el) { el.classList.add("lit"); setTimeout(() => el.classList.remove("lit"), 220); }
-          };
-
-          const playPattern = () => {
-            if (playingBack || freeMode) return;
-            playingBack = true; userIdx = 0;
-            phase.className = "rhy-phase"; phase.textContent = "👂 Dinle ve Şeridi İzle...";
-            renderStrip(-1);
-            pattern.forEach((pid, i) => {
-              setTimeout(() => {
-                if (state.curGame !== "rhythm" || freeMode) return;
-                flashPad(pid);
-                renderStrip(i);
-                if (i === pattern.length - 1) {
-                  setTimeout(() => {
-                    playingBack = false;
-                    phase.className = "rhy-phase play";
-                    phase.textContent = "🥁 Şimdi Senin Sıran! Sırayla Vur!";
-                    renderStrip(-1);
-                  }, 420);
-                }
-              }, 350 + i * 560);
-            });
-          };
-
-          bLearn.onclick = () => {
-            freeMode = false; userIdx = 0;
-            bLearn.classList.add("active"); bFree.classList.remove("active");
-            renderStrip(-1); playPattern();
-          };
-          bFree.onclick = () => {
-            freeMode = true; playingBack = false;
-            bFree.classList.add("active"); bLearn.classList.remove("active");
-            phase.className = "rhy-phase play"; phase.textContent = "🎉 Serbest Davul Modu";
-            renderStrip(-1);
-          };
-
-          PADS.forEach(pd => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "drum-pad";
-            b.style.background = pd.col;
-            b.innerHTML = `<span class="d-ico">${pd.ico}</span><span>${pd.lbl}</span>`;
-            b.addEventListener("pointerdown", e => {
-              e.preventDefault();
-              flashPad(pd.id);
-              if (freeMode || playingBack || state.locked) return;
-              if (pd.id === pattern[userIdx]) {
-                userIdx += 1;
-                renderStrip(-1);
-                if (userIdx >= pattern.length) {
-                  sfx.ok(); confetti(26);
-                  markCorrect(null, `🥁 Harika! ${pat.name} tamamlandı!`);
-                }
-              } else {
-                sfx.bad(); userIdx = 0;
-                phase.className = "rhy-phase";
-                phase.textContent = "😊 Şeritteki sırayı tekrar takip edelim!";
-                renderStrip(-1);
-              }
-            });
-            padEls.push(b);
-            grid.appendChild(b);
-          });
-
-          const bReplay = document.createElement("button"); bReplay.type = "button"; bReplay.className = "big-btn small orange";
-          bReplay.textContent = "🔁 Ritmi Tekrar Dinle";
-          bReplay.onclick = () => { if (!freeMode) playPattern(); };
-
-          renderStrip(-1);
-          body.append(modeRow, phase, strip, grid, bReplay);
-          setTimeout(() => { if (state.curGame === "rhythm" && !freeMode) playPattern(); }, 500);
-        }
-
-        // 42. EAR TRAINING (NOTA VE SES BUL)
-        else if (g === "ear") {
-          const kinds = ["pitch", "tempo", "same"];
-          const kind = pick(kinds);
-          let playFn = null, qText = "", ans = "", opts = [];
-
-          if (kind === "pitch") {
-            const isLow = Math.random() < 0.5;
-            ans = isLow ? "Kalın" : "İnce";
-            qText = "Bu ses KALIN mı yoksa İNCE mi?";
-            const lowFreqs  = [130.81, 174.61, 220.00, 261.63, 277.18];
-            const highFreqs = [880.00, 659.25, 523.25, 392.00, 329.63];
-            playFn = () => {
-              const f = isLow ? lowFreqs[t] : highFreqs[t];
-              tone(f, 0.55, isLow ? "triangle" : "sine", 0.25);
-            };
-            opts = [
-              { id:"Kalın", lbl:"Kalın Ses", ico:"🐘", cls:"hot" },
-              { id:"İnce",  lbl:"İnce Ses",  ico:"🐦", cls:"cold" }
-            ];
-          } else if (kind === "tempo") {
-            const isSlow = Math.random() < 0.5;
-            ans = isSlow ? "Yavaş" : "Hızlı";
-            qText = "Bu melodi YAVAŞ mı yoksa HIZLI mı?";
-            const slowGaps = [460, 400, 340, 285, 245];
-            const fastGaps = [130, 145, 160, 172, 182];
-            playFn = () => {
-              const gap = isSlow ? slowGaps[t] : fastGaps[t];
-              [262, 330, 392, 523].forEach((f, i) => tone(f, 0.16, "triangle", 0.22, (i * gap) / 1000));
-            };
-            opts = [
-              { id:"Yavaş", lbl:"Yavaş", ico:"🐢", cls:"even" },
-              { id:"Hızlı", lbl:"Hızlı", ico:"🐇", cls:"odd" }
-            ];
-          } else {
-            const isSame = Math.random() < 0.5;
-            ans = isSame ? "Aynı" : "Farklı";
-            qText = "İki ses birbirinin AYNISI mı FARKLI mı?";
-            const earDiffPools = [
-              [262, 523],
-              [262, 392, 523],
-              [262, 330, 392, 494],
-              [262, 294, 330, 349, 392],
-              [262, 277, 294, 311, 330]
-            ];
-            const ep = earDiffPools[t];
-            const f1 = pick(ep);
-            const f2 = isSame ? f1 : pick(ep.filter(x => x !== f1));
-            playFn = () => {
-              tone(f1, 0.28, "triangle", 0.24, 0);
-              tone(f2, 0.28, "triangle", 0.24, 0.55);
-            };
-            opts = [
-              { id:"Aynı",   lbl:"Aynı",   ico:"✅", cls:"even" },
-              { id:"Farklı", lbl:"Farklı", ico:"❌", cls:"hot" }
-            ];
-          }
-
-          setHeader("Nota ve Ses Bul", qText, badge);
-          const vb = document.createElement("div"); vb.className = "visual-box en-audio-box";
-          const bSay = document.createElement("button"); bSay.type = "button"; bSay.className = "big-btn small orange";
-          bSay.textContent = "🔊 Sesi Tekrar Dinle";
-          bSay.onclick = () => { if (playFn) playFn(); };
-          const qt = document.createElement("div"); qt.className = "big-text-prompt"; qt.textContent = qText;
-          vb.append(bSay, qt);
-
-          const cg = document.createElement("div"); cg.className = "choices-2";
-          (Math.random() < 0.5 ? opts : opts.slice().reverse()).forEach(o => {
-            const b = makeVisBtn(o.lbl, o.ico, o.cls);
-            b.onclick = () => {
-              if (!state.locked) (o.id === ans ? markCorrect(b, `👂 Harika kulak! Doğru: ${o.lbl}!`) : markWrong(b));
-            };
-            cg.appendChild(b);
-          });
-
-          body.append(vb, cg);
-          setTimeout(() => { if (state.curGame === "ear" && playFn) playFn(); }, 350);
-        }
-
-        // 45. ELIF-BA HARF EŞLEŞTİRME (3-SECOND PREVIEW MEMORY)
         else if (g === "elifba_mem") {
           const pairs = [4, 5, 6, 7, 8][t];
           const cols = pairs <= 6 ? 4 : 4;
@@ -8581,8 +8331,8 @@ to { transform: translateY(6px) rotate(6deg); } }
 
         // 45. 3D CUBE WORKSHOP PRO (SKY-ISLAND VOXEL BUILDER STUDIO)
         else if (g === "cube3d") {
-          const N = [5, 6, 7, 8, 9][t];
-          const maxH = [4, 5, 6, 7, 9][t];
+          const N = [6, 8, 10, 12, 14][t];
+          const maxH = [8, 12, 16, 20, 20][t];
           const allCols = [
             "#ef4444","#f97316","#facc15","#22c55e","#0ea5e9","#a855f7",
             "#ec4899","#14b8a6","#92400e","#64748b","#f8fafc","#1e293b"
@@ -8597,7 +8347,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           const hist = [];
           const pushHist = () => {
             hist.push(new Map(blocks));
-            if (hist.length > 25) hist.shift();
+            if (hist.length > 40) hist.shift();
           };
           const bKey = (x, y, z) => `${x},${y},${z}`;
           const setBlk = (x, y, z, col) => {
@@ -8605,16 +8355,23 @@ to { transform: translateY(6px) rotate(6deg); } }
             blocks.set(bKey(x, y, z), col);
           };
 
-          setHeader("3D Küp Atölyesi", "Küp koy, kır, boya! Sürükleyip 360° çevir!", badge);
+          setHeader("3D Küp Atölyesi", `Dev 3D inşaat (${N}×${N} taban • ${maxH} kat yükseklik)! 360° çevir!`, badge);
           if (state.round === 0) speak(`3D küp atölyesi açıldı${kidTag()}! Hayalindeki 3 boyutlu yapıyı inşa et!`);
 
           const wrap = document.createElement("div"); wrap.className = "c3d-wrap";
           const hud = document.createElement("div"); hud.className = "moto-hud";
           const cntChip = document.createElement("span"); cntChip.className = "hud-chip active";
           const szChip = document.createElement("span"); szChip.className = "hud-chip";
-          szChip.textContent = `Alan: ${N}×${N}×${maxH}`;
-          hud.append(cntChip, szChip);
-          const syncHud = () => { cntChip.textContent = `🧱 Küp: ${blocks.size}`; };
+          szChip.textContent = `Alan: ${N}×${N} • ${maxH} Kat`;
+          const hChip = document.createElement("span"); hChip.className = "hud-chip";
+          hChip.textContent = "🏢 Kat: 0/" + maxH;
+          hud.append(cntChip, hChip, szChip);
+          const syncHud = () => {
+            cntChip.textContent = `🧱 Küp: ${blocks.size}`;
+            let topY = -1;
+            blocks.forEach((_, k) => { const y = Number(k.split(",")[1]); if (y > topY) topY = y; });
+            hChip.textContent = `🏢 Kat: ${topY + 1}/${maxH}`;
+          };
 
           const cv = document.createElement("canvas"); cv.width = 960; cv.height = 680; cv.className = "c3d-canvas";
           const ctx = cv.getContext("2d");
@@ -8623,7 +8380,29 @@ to { transform: translateY(6px) rotate(6deg); } }
             pushHist();
             blocks.clear();
             const mid = Math.floor(N / 2);
-            if (kind === "castle") {
+            if (kind === "skyscraper") {
+              const w = Math.max(2, Math.min(3, Math.floor(N / 4)));
+              for (let y = 0; y < maxH; y++) {
+                const taper = y > maxH - 4 ? Math.max(1, w - 1) : w;
+                for (let x = mid - taper; x <= mid + taper; x++) {
+                  for (let z = mid - taper; z <= mid + taper; z++) {
+                    const edge = (x === mid - taper || x === mid + taper || z === mid - taper || z === mid + taper);
+                    if (!edge && y < maxH - 1 && y > 0) continue;
+                    const isWin = edge && y > 0 && y < maxH - 1 && (y % 2 === 1) && ((x + z) % 2 === 0);
+                    setBlk(x, y, z, isWin ? "#38bdf8" : (y === 0 ? "#475569" : (y % 4 === 0 ? "#94a3b8" : "#e2e8f0")));
+                  }
+                }
+              }
+              setBlk(mid, maxH - 1, mid, "#facc15");
+            } else if (kind === "tower") {
+              for (let y = 0; y < maxH; y++) {
+                const col = y % 2 === 0 ? "#ef4444" : "#f8fafc";
+                for (let x = mid - 1; x <= mid + 1; x++) for (let z = mid - 1; z <= mid + 1; z++) {
+                  if (x === mid && z === mid && y < maxH - 1) continue;
+                  setBlk(x, y, z, y === maxH - 1 ? "#facc15" : col);
+                }
+              }
+            } else if (kind === "castle") {
               for (let x = mid - 2; x <= mid + 2; x++) {
                 if (x < 0 || x >= N) continue;
                 setBlk(x, 0, mid - 2 >= 0 ? mid - 2 : 0, "#94a3b8");
@@ -8697,13 +8476,13 @@ to { transform: translateY(6px) rotate(6deg); } }
             const cy = Math.cos(rotY), sy = Math.sin(rotY);
             const cx = Math.cos(rotX), sx = Math.sin(rotX);
             const half = N / 2;
-            const unit = (Math.min(W, H) * 0.56 / N) * zoom;
+            const unit = (Math.min(W, H) * 0.54 / Math.max(N, maxH * 0.55)) * zoom;
             const fov = 780;
             const dist = 560;
 
             const proj = (px, py, pz) => {
               const x0 = (px - half) * unit;
-              const y0 = -(py - 1.25) * unit;
+              const y0 = -(py - Math.min(4.5, maxH * 0.24)) * unit;
               const z0 = (pz - half) * unit;
               const x1 = x0 * cy + z0 * sy;
               const z1 = -x0 * sy + z0 * cy;
@@ -9289,14 +9068,14 @@ to { transform: translateY(6px) rotate(6deg); } }
                 bRate.textContent = speechRate === 0.78 ? "🐢 0.8x" : (speechRate === 1.12 ? "🐇 1.1x" : "⏱️ 1x");
               };
 
-              const bNext = document.createElement("button"); bNext.type="button"; bNext.className="big-btn small orange";
+              const bNext = document.createElement("button"); bNext.type="button"; bNext.className="tool-chip";
               bNext.textContent = pIdx === st.pages.length - 1 ? "Sorulara Geç ❓" : "Sonraki ➡️";
               bNext.onclick = () => {
                 stopAuto(); sfx.tap();
                 if (pIdx < st.pages.length - 1) { pIdx++; renderPage(false); }
                 else { inQuiz = true; qIdx = 0; renderPage(false); }
               };
-              nav.append(bPrev, bRead, bAuto, bRate, bNext);
+              nav.append(bPrev, bAuto, bRate, bNext);
               const audioNote = document.createElement("div");
               audioNote.className = "story-audio-note";
               audioNote.style.cssText = "display:none;margin:0 auto 10px;max-width:560px;padding:7px 12px;border-radius:12px;background:#e0f2fe;border:2px solid #7dd3fc;color:#075985;font-size:13px;font-weight:700;";
@@ -9354,6 +9133,378 @@ to { transform: translateY(6px) rotate(6deg); } }
         }
 
         // 30. GRAND MIXED CHAMPION ARENA
+        else if (g === "drive3d") {
+          const targetDist = [420, 600, 820, 1080, 1400][t];
+          const maxSpd = [240, 290, 340, 390, 440][t];
+          const spawnRate = [0.018, 0.024, 0.030, 0.036, 0.044][t];
+          setHeader("3D Yarış & Sürüş", "Telefonu sağa-sola eğ veya ok tuşlarıyla sür! Yıldızları topla!", badge);
+          if (state.round === 0) speak(`3D yarış başladı${kidTag()}! Telefonunu sağa sola eğerek veya tuşlarla direksiyonu yönet!`);
+
+          const wrap = document.createElement("div"); wrap.className = "d3d-wrap";
+          const hud = document.createElement("div"); hud.className = "moto-hud";
+          const distChip = document.createElement("span"); distChip.className = "hud-chip active";
+          const spdChip = document.createElement("span"); spdChip.className = "hud-chip";
+          const starChip = document.createElement("span"); starChip.className = "hud-chip";
+          const lifeChip = document.createElement("span"); lifeChip.className = "hud-chip";
+          hud.append(distChip, spdChip, starChip, lifeChip);
+
+          const cv = document.createElement("canvas");
+          cv.width = 960; cv.height = 540;
+          cv.className = "d3d-canvas";
+          const ctx = cv.getContext("2d");
+
+          const ctrlBar = document.createElement("div"); ctrlBar.className = "d3d-controls";
+          const bLeft = document.createElement("button"); bLeft.type = "button"; bLeft.className = "d3d-steer-btn"; bLeft.textContent = "⬅️ SOL";
+          const bGyro = document.createElement("button"); bGyro.type = "button"; bGyro.className = "tool-chip"; bGyro.textContent = "📱 Eğimle Direksiyon";
+          const bBoost = document.createElement("button"); bBoost.type = "button"; bBoost.className = "d3d-boost-btn"; bBoost.textContent = "🚀 TURBO";
+          const bRight = document.createElement("button"); bRight.type = "button"; bRight.className = "d3d-steer-btn"; bRight.textContent = "SAĞ ➡️";
+          ctrlBar.append(bLeft, bGyro, bBoost, bRight);
+
+          const tiltInfo = document.createElement("div");
+          tiltInfo.style.cssText = "font-size:13px;font-weight:800;color:#0369a1;min-height:18px;text-align:center;";
+          tiltInfo.textContent = "İpucu: Telefonu eğmek için 'Eğimle Direksiyon'a dokun; bilgisayarda ← → ok tuşları veya sürükleme çalışır.";
+
+          wrap.append(hud, cv, ctrlBar, tiltInfo);
+          body.appendChild(wrap);
+
+          let laneX = 0; // -1 .. +1
+          let speed = 150;
+          let dist = 0;
+          let stars = 0;
+          let lives = 3;
+          let invuln = 0;
+          let curve = 0, curveTarget = 0, curveTimer = 0;
+          let keyL = false, keyR = false, keyBoost = false;
+          let gyroOn = false, gyroSteer = 0;
+          let dragging = false;
+          let entities = []; // { z: 0..1 (1=horizon, 0=player), x: -1..1, kind: 'car'|'star'|'boost', col }
+          let roadScroll = 0;
+          let finished = false;
+          let rafId = null;
+
+          const carCols = ["#ef4444", "#22c55e", "#a855f7", "#f59e0b", "#0ea5e9", "#ec4899"];
+          const onOrient = (e) => {
+            if (!gyroOn || e.gamma == null) return;
+            const gVal = Math.max(-28, Math.min(28, e.gamma));
+            gyroSteer = gVal / 22;
+            tiltInfo.textContent = `📱 Eğim aktif: ${gVal > 3 ? "Sağa ➡️" : gVal < -3 ? "⬅️ Sola" : "⬆️ Düz"} (${Math.round(gVal)}°)`;
+          };
+          const enableGyro = async () => {
+            if (gyroOn) {
+              gyroOn = false; gyroSteer = 0;
+              window.removeEventListener("deviceorientation", onOrient);
+              bGyro.classList.remove("active");
+              bGyro.textContent = "📱 Eğimle Direksiyon";
+              tiltInfo.textContent = "Eğimle direksiyon kapatıldı.";
+              return;
+            }
+            if (typeof DeviceOrientationEvent === "undefined") {
+              tiltInfo.textContent = "Bu cihaz eğim sensörünü desteklemiyor; ok tuşları veya butonlarla sürün.";
+              return;
+            }
+            try {
+              if (typeof DeviceOrientationEvent.requestPermission === "function") {
+                const res = await DeviceOrientationEvent.requestPermission();
+                if (res !== "granted") {
+                  tiltInfo.textContent = "Eğim sensörü izni verilmedi.";
+                  return;
+                }
+              }
+              gyroOn = true;
+              window.addEventListener("deviceorientation", onOrient);
+              bGyro.classList.add("active");
+              bGyro.textContent = "📱 Eğim: AÇIK ✅";
+              tiltInfo.textContent = "📱 Telefonu sağa veya sola eğerek arabayı yönlendir!";
+            } catch (_) {
+              tiltInfo.textContent = "Eğim sensörü açılamadı; butonlarla oynayabilirsiniz.";
+            }
+          };
+          bGyro.onclick = () => { sfx.tap(); enableGyro(); };
+
+          const bindHold = (btn, setFn) => {
+            const dn = (ev) => { ev.preventDefault(); setFn(true); btn.classList.add("held"); };
+            const up = () => { setFn(false); btn.classList.remove("held"); };
+            btn.addEventListener("pointerdown", dn);
+            window.addEventListener("pointerup", up);
+            btn.addEventListener("pointerleave", up);
+            btn.addEventListener("pointercancel", up);
+          };
+          bindHold(bLeft, v => { keyL = v; });
+          bindHold(bRight, v => { keyR = v; });
+          bindHold(bBoost, v => { keyBoost = v; });
+
+          cv.addEventListener("pointerdown", (e) => { dragging = true; const r = cv.getBoundingClientRect(); laneX = Math.max(-0.95, Math.min(0.95, ((e.clientX - r.left) / r.width) * 2 - 1)); });
+          cv.addEventListener("pointermove", (e) => { if (!dragging) return; const r = cv.getBoundingClientRect(); laneX = Math.max(-0.95, Math.min(0.95, ((e.clientX - r.left) / r.width) * 2 - 1)); });
+          window.addEventListener("pointerup", () => { dragging = false; });
+
+          const onKeyDown = (e) => {
+            if (state.curGame !== "drive3d") return;
+            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keyL = true;
+            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keyR = true;
+            if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keyBoost = true;
+          };
+          const onKeyUp = (e) => {
+            if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keyL = false;
+            if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keyR = false;
+            if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keyBoost = false;
+          };
+          window.addEventListener("keydown", onKeyDown);
+          window.addEventListener("keyup", onKeyUp);
+
+          const cleanup = () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            window.removeEventListener("deviceorientation", onOrient);
+            window.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("keyup", onKeyUp);
+          };
+
+          const rrect = (x, y, w, h, r) => {
+            const rr = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rr, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+            ctx.lineTo(x + w, y + h - rr);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+            ctx.lineTo(x + rr, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+            ctx.lineTo(x, y + rr);
+            ctx.quadraticCurveTo(x, y, x + rr, y);
+            ctx.closePath();
+          };
+          const drawScene = () => {
+            const W = cv.width, H = cv.height, horizonY = H * 0.42;
+            // Sky
+            const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+            sky.addColorStop(0, "#0ea5e9");
+            sky.addColorStop(0.6, "#7dd3fc");
+            sky.addColorStop(1, "#e0f2fe");
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizonY);
+            // Sun
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath(); ctx.arc(W * 0.78, H * 0.14, 38, 0, Math.PI * 2); ctx.fill();
+            // Clouds
+            ctx.fillStyle = "rgba(255,255,255,0.85)";
+            for (let i = 0; i < 4; i++) {
+              const cx = ((i * 270 - curve * 180 + roadScroll * 12) % (W + 180) + (W + 180)) % (W + 180) - 90;
+              const cy = 62 + (i % 2) * 38;
+              ctx.beginPath(); ctx.ellipse(cx, cy, 56, 20, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(cx + 28, cy - 10, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
+            }
+            // Distant mountains
+            ctx.fillStyle = "#64748b";
+            ctx.beginPath(); ctx.moveTo(0, horizonY);
+            for (let x = 0; x <= W; x += 120) {
+              const mh = 36 + Math.sin((x + curve * 260) * 0.012) * 28;
+              ctx.lineTo(x, horizonY - mh);
+            }
+            ctx.lineTo(W, horizonY); ctx.closePath(); ctx.fill();
+
+            // Grass ground
+            const gr = ctx.createLinearGradient(0, horizonY, 0, H);
+            gr.addColorStop(0, "#4ade80"); gr.addColorStop(1, "#15803d");
+            ctx.fillStyle = gr; ctx.fillRect(0, horizonY, W, H - horizonY);
+
+            // Perspective road strips
+            const strips = 48;
+            for (let i = strips; i >= 1; i--) {
+              const z0 = i / strips, z1 = (i - 1) / strips;
+              const p0 = 1 - z0, p1 = 1 - z1;
+              const y0 = horizonY + (H - horizonY) * (p0 * p0);
+              const y1 = horizonY + (H - horizonY) * (p1 * p1);
+              const w0 = 70 + (W * 0.92 - 70) * (p0 * p0);
+              const w1 = 70 + (W * 0.92 - 70) * (p1 * p1);
+              const c0 = W / 2 + curve * 150 * z0 * z0;
+              const c1 = W / 2 + curve * 150 * z1 * z1;
+              const stripe = Math.floor((roadScroll * 0.14) + z0 * 14) % 2 === 0;
+              // Rumble shoulder
+              ctx.fillStyle = stripe ? "#ef4444" : "#f8fafc";
+              ctx.beginPath();
+              ctx.moveTo(c0 - w0 * 0.56, y0); ctx.lineTo(c0 + w0 * 0.56, y0);
+              ctx.lineTo(c1 + w1 * 0.56, y1); ctx.lineTo(c1 - w1 * 0.56, y1);
+              ctx.closePath(); ctx.fill();
+              // Asphalt
+              ctx.fillStyle = stripe ? "#334155" : "#475569";
+              ctx.beginPath();
+              ctx.moveTo(c0 - w0 * 0.5, y0); ctx.lineTo(c0 + w0 * 0.5, y0);
+              ctx.lineTo(c1 + w1 * 0.5, y1); ctx.lineTo(c1 - w1 * 0.5, y1);
+              ctx.closePath(); ctx.fill();
+              // Dashed lane lines
+              if (stripe) {
+                ctx.fillStyle = "rgba(255,255,255,0.88)";
+                [-0.17, 0.17].forEach(lx => {
+                  const lw0 = Math.max(1.5, w0 * 0.015), lw1 = Math.max(1.5, w1 * 0.015);
+                  ctx.beginPath();
+                  ctx.moveTo(c0 + w0 * lx - lw0, y0); ctx.lineTo(c0 + w0 * lx + lw0, y0);
+                  ctx.lineTo(c1 + w1 * lx + lw1, y1); ctx.lineTo(c1 + w1 * lx - lw1, y1);
+                  ctx.closePath(); ctx.fill();
+                });
+              }
+              // Roadside trees
+              if (i % 6 === 0) {
+                [-1, 1].forEach(side => {
+                  const tx = c0 + side * (w0 * 0.72 + 26 * p0);
+                  const sc = Math.max(0.18, p0);
+                  ctx.fillStyle = "#78350f";
+                  ctx.fillRect(tx - 4 * sc, y0 - 26 * sc, 8 * sc, 26 * sc);
+                  ctx.fillStyle = "#16a34a";
+                  ctx.beginPath(); ctx.arc(tx, y0 - 38 * sc, 22 * sc, 0, Math.PI * 2); ctx.fill();
+                  ctx.fillStyle = "#22c55e";
+                  ctx.beginPath(); ctx.arc(tx - 6 * sc, y0 - 44 * sc, 13 * sc, 0, Math.PI * 2); ctx.fill();
+                });
+              }
+            }
+
+            // Entities sorted far -> near
+            entities.sort((a, b) => b.z - a.z);
+            for (const ent of entities) {
+              const p = 1 - ent.z;
+              if (p < 0 || p > 1.05) continue;
+              const ey = horizonY + (H - horizonY) * (p * p);
+              const rw = 70 + (W * 0.92 - 70) * (p * p);
+              const cx = W / 2 + curve * 150 * ent.z * ent.z + ent.x * rw * 0.36;
+              const sc = Math.max(0.2, p * 1.15);
+              if (ent.kind === "star") {
+                ctx.font = `${Math.round(52 * sc)}px sans-serif`;
+                ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+                ctx.fillText("⭐", cx, ey - 2 * sc);
+              } else if (ent.kind === "boost") {
+                ctx.fillStyle = "#facc15";
+                ctx.beginPath(); ctx.ellipse(cx, ey, 34 * sc, 12 * sc, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.font = `${Math.round(28 * sc)}px sans-serif`;
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText("⚡", cx, ey - 8 * sc);
+              } else {
+                // 3D rear-view traffic car
+                const cw = 84 * sc, ch = 46 * sc;
+                ctx.fillStyle = "rgba(0,0,0,0.3)";
+                ctx.beginPath(); ctx.ellipse(cx, ey + 2, cw * 0.56, 8 * sc, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = ent.col;
+                rrect(cx - cw / 2, ey - ch, cw, ch, 10 * sc); ctx.fill();
+                ctx.fillStyle = "#bae6fd";
+                rrect(cx - cw * 0.36, ey - ch * 1.42, cw * 0.72, ch * 0.52, 8 * sc); ctx.fill();
+                // Rear lights
+                ctx.fillStyle = "#ef4444";
+                ctx.fillRect(cx - cw * 0.44, ey - ch * 0.38, cw * 0.18, ch * 0.22);
+                ctx.fillRect(cx + cw * 0.26, ey - ch * 0.38, cw * 0.18, ch * 0.22);
+              }
+            }
+
+            // Player 3D sports car (chase view)
+            const px = W / 2 + laneX * (W * 0.31);
+            const py = H - 24;
+            const blink = invuln > 0 && Math.floor(invuln * 10) % 2 === 0;
+            if (!blink) {
+              const tilt = ((keyR ? 1 : 0) - (keyL ? 1 : 0) + gyroSteer) * 0.08;
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(tilt);
+              // Ground shadow
+              ctx.fillStyle = "rgba(0,0,0,0.38)";
+              ctx.beginPath(); ctx.ellipse(0, 6, 74, 15, 0, 0, Math.PI * 2); ctx.fill();
+              // Wheels
+              ctx.fillStyle = "#0f172a";
+              ctx.fillRect(-66, -24, 20, 28);
+              ctx.fillRect(46, -24, 20, 28);
+              // Body
+              const bodyGrad = ctx.createLinearGradient(0, -68, 0, 0);
+              bodyGrad.addColorStop(0, "#fb923c"); bodyGrad.addColorStop(1, "#ea580c");
+              ctx.fillStyle = bodyGrad;
+              rrect(-62, -52, 124, 48, 16); ctx.fill();
+              // Cabin / windshield
+              ctx.fillStyle = "#0ea5e9";
+              rrect(-44, -84, 88, 36, 14); ctx.fill();
+              ctx.fillStyle = "rgba(255,255,255,0.45)";
+              rrect(-34, -79, 30, 12, 6); ctx.fill();
+              // Spoiler
+              ctx.fillStyle = "#7c2d12";
+              ctx.fillRect(-56, -60, 112, 9);
+              // Brake / turbo lights
+              ctx.fillStyle = keyBoost ? "#facc15" : "#ef4444";
+              ctx.fillRect(-54, -34, 24, 11);
+              ctx.fillRect(30, -34, 24, 11);
+              if (keyBoost) {
+                ctx.fillStyle = "#fef08a";
+                ctx.beginPath(); ctx.arc(-28, 0, 11, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(28, 0, 11, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.restore();
+            }
+          };
+
+          const tick = () => {
+            if (state.curGame !== "drive3d" || finished) { cleanup(); return; }
+            const dt = 0.016;
+            const targetSpd = keyBoost ? maxSpd * 1.28 : maxSpd * 0.85;
+            speed += (targetSpd - speed) * 0.08;
+            const steer = (keyR ? 1 : 0) - (keyL ? 1 : 0) + gyroSteer;
+            laneX = Math.max(-0.95, Math.min(0.95, laneX + steer * 0.026));
+
+            curveTimer -= dt;
+            if (curveTimer <= 0) {
+              curveTarget = (Math.random() - 0.5) * (0.65 + t * 0.14);
+              curveTimer = 2.2 + Math.random() * 2.5;
+            }
+            curve += (curveTarget - curve) * 0.012;
+
+            roadScroll += speed * dt;
+            dist += speed * dt * 0.15;
+            if (invuln > 0) invuln = Math.max(0, invuln - dt);
+
+            if (Math.random() < spawnRate) {
+              const r = Math.random();
+              const laneChoice = [-0.72, 0, 0.72][Math.floor(Math.random() * 3)];
+              entities.push({
+                z: 1.0, x: laneChoice,
+                kind: r < 0.42 ? "star" : (r < 0.52 ? "boost" : "car"),
+                col: carCols[Math.floor(Math.random() * carCols.length)]
+              });
+            }
+
+            const zSpeed = (speed / 260) * dt * 0.9;
+            for (let i = entities.length - 1; i >= 0; i--) {
+              const ent = entities[i];
+              ent.z -= zSpeed;
+              if (ent.z <= 0.09 && ent.z >= -0.02) {
+                const hit = Math.abs(ent.x - laneX) < 0.34;
+                if (hit) {
+                  if (ent.kind === "star") { stars++; sfx.ok(); entities.splice(i, 1); continue; }
+                  if (ent.kind === "boost") { speed = maxSpd * 1.45; sfx.tap(); entities.splice(i, 1); continue; }
+                  if (ent.kind === "car" && invuln <= 0) {
+                    lives--; invuln = 1.6; speed = maxSpd * 0.45; sfx.bad();
+                    entities.splice(i, 1);
+                    if (lives <= 0) {
+                      finished = true; cleanup();
+                      fb("💥 Kaza yaptın! Hadi tekrar deneyelim!");
+                      speak("Olsun, bir daha deneyelim.", "retry");
+                      setTimeout(() => { if (state.curGame === "drive3d") startGame("drive3d", t, state.endless); }, 1100);
+                      return;
+                    }
+                    continue;
+                  }
+                }
+              }
+              if (ent.z < -0.08) entities.splice(i, 1);
+            }
+
+            distChip.textContent = `🏁 ${Math.floor(dist)} / ${targetDist} m`;
+            spdChip.textContent = `🏎️ ${Math.round(speed * 0.45)} km/s`;
+            starChip.textContent = `⭐ ${stars}`;
+            lifeChip.textContent = "❤️".repeat(Math.max(0, lives));
+
+            drawScene();
+
+            if (dist >= targetDist) {
+              finished = true; cleanup();
+              sfx.ok(); confetti(24);
+              fb(`🏆 Yarışı tamamladın! ${stars} yıldız topladın!`);
+              speak("Tebrikler! Bölümü başarıyla tamamladın, yıldızları kaptın!", "win");
+              advanceRound();
+              return;
+            }
+            rafId = requestAnimationFrame(tick);
+          };
+          rafId = requestAnimationFrame(tick);
+        }
         else if (g === "arena") {
           const picks = ["pattern","math","odd","opp","time","habitat","traffic","emotion","matrix"];
           const sub = pick(picks);
