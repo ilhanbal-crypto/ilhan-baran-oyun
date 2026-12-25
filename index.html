@@ -2977,6 +2977,104 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
     }
 
+
+    /* === v.4.5: IN-PLACE 3D DEPTH + AGE & GENDER ATMOSPHERE (exact v.4.3 layout kept!) === */
+    #screen-home .hero-card-3d {
+      position: relative;
+      border: 2.5px solid rgba(255,255,255,0.92);
+      box-shadow:
+        0 26px 56px rgba(15, 23, 42, 0.18),
+        0 10px 0 rgba(14, 165, 233, 0.22),
+        inset 0 2px 0 rgba(255,255,255,0.96);
+      transition: background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+    body.theme-girl #screen-home .hero-card-3d {
+      border-color: rgba(251, 207, 232, 0.96);
+      box-shadow:
+        0 26px 56px rgba(190, 24, 93, 0.18),
+        0 10px 0 rgba(236, 72, 153, 0.24),
+        inset 0 2px 0 rgba(255,255,255,0.96);
+    }
+    body.age-baby #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(255,255,255,0.98), rgba(224,242,254,0.92));
+    }
+    body.theme-girl.age-baby #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(255,255,255,0.98), rgba(252,231,243,0.92));
+    }
+    body.age-kid #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(255,255,255,0.97), rgba(186,230,253,0.88));
+    }
+    body.theme-girl.age-kid #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(255,255,255,0.97), rgba(245,208,254,0.86));
+    }
+    body.age-hero #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(248,250,252,0.97), rgba(199,210,254,0.90));
+    }
+    body.theme-girl.age-hero #screen-home .hero-card-3d {
+      background: linear-gradient(170deg, rgba(255,251,235,0.97), rgba(249,168,212,0.45));
+    }
+
+    /* Tactile 3D glossy buttons & cards */
+    #screen-home .sil-choice {
+      box-shadow: 0 6px 0 rgba(15,23,42,0.12), 0 12px 22px rgba(15,23,42,0.10), inset 0 2px 0 rgba(255,255,255,0.8);
+      transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease, border-color 0.25s ease;
+    }
+    #screen-home .sil-choice:hover { transform: translateY(-2px); }
+    #screen-home .sil-choice:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(15,23,42,0.14); }
+
+    #screen-home .mascot-orb-3d {
+      box-shadow: 0 14px 26px rgba(15,23,42,0.18), 0 6px 0 rgba(14,165,233,0.18), inset 0 3px 6px rgba(255,255,255,0.9);
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    body.theme-girl #screen-home .mascot-orb-3d {
+      box-shadow: 0 14px 26px rgba(190,24,93,0.18), 0 6px 0 rgba(236,72,153,0.20), inset 0 3px 6px rgba(255,255,255,0.9);
+    }
+    #screen-home .mascot-orb-3d:hover { transform: scale(1.12) translateY(-4px); }
+
+    #screen-home .feat-pill-3d {
+      box-shadow: 0 6px 0 rgba(15,23,42,0.12), 0 12px 20px rgba(15,23,42,0.10), inset 0 2px 0 rgba(255,255,255,0.55);
+      transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+    }
+    #screen-home .feat-pill-3d:hover { transform: translateY(-2px); }
+
+    #screen-home .age-filter-card {
+      box-shadow: 0 10px 24px rgba(15,23,42,0.09), 0 5px 0 rgba(14,165,233,0.18), inset 0 2px 0 rgba(255,255,255,0.95);
+      border-width: 2px;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+    body.theme-girl #screen-home .age-filter-card {
+      box-shadow: 0 10px 24px rgba(190,24,93,0.10), 0 5px 0 rgba(236,72,153,0.20), inset 0 2px 0 rgba(255,255,255,0.95);
+      border-color: rgba(236,72,153,0.35);
+    }
+    #screen-home .age-preset-btn {
+      box-shadow: 0 4px 0 rgba(15,23,42,0.10);
+      transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), background 0.25s ease, color 0.25s ease;
+    }
+    #screen-home .age-preset-btn:hover { transform: translateY(-1px); }
+    #screen-home .age-preset-btn:active { transform: translateY(2px); }
+
+    #screen-home .home-toy {
+      filter: drop-shadow(0 18px 22px rgba(15,23,42,0.20));
+      transition: transform 0.24s ease-out;
+      will-change: transform;
+    }
+
+    #screen-home #btn-start:not(:disabled) {
+      box-shadow: 0 9px 0 #15803d, 0 20px 30px rgba(22,163,74,0.32), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+    body.theme-girl #screen-home #btn-start:not(:disabled) {
+      background: linear-gradient(180deg, #f472b6, #db2777);
+      box-shadow: 0 9px 0 #9d174d, 0 20px 30px rgba(219,39,119,0.32), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+
+    @keyframes orbBounce3d {
+      0% { transform: scale(1) rotate(0deg); }
+      38% { transform: scale(1.22) rotate(-8deg); }
+      72% { transform: scale(0.94) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .orb-bounce-3d { animation: orbBounce3d 0.45s cubic-bezier(.34,1.56,.64,1) !important; }
   </style>
 </head>
 <body>
@@ -3132,7 +3230,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.3.7</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.6</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3279,7 +3377,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.3.7</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.4.6</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3577,7 +3675,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         theme: "mixed", soundOn: true, tier: 0, streak: 0, stars: starsMatrix,
         voiceRate: 0.92, voiceName: "", voiceGender: "female", voiceMode: "tts", customClips: {}, customVol: 1, customFx: 1, mathMinutes: 45, parentPinHash: "", sudProg: [0,0,0,0,0], kidTheme: "boy", kidName: "", kidPhoto: "", silIdx: 0
       }, loadSaved(), {
-        endless: false, freePlay: false, curGame: null, curTier: 0, round: 0, totalRounds: 5,
+        endless: false, freePlay: false, endlessLevel: 1, _keepEndlessLv: false, curGame: null, curTier: 0, round: 0, totalRounds: 5,
         mistakes: 0, locked: false, mazeGrid: [], mazePos: [0,0],
         mazeHasKey: false, mazeGems: 0, mazeTotalGems: 0, mazeSize: 5
       });
@@ -4064,6 +4162,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           b.classList.toggle("active", Number(b.dataset.min) === ageRange.min && Number(b.dataset.max) === ageRange.max);
         });
         try { localStorage.setItem(AGE_FILTER_KEY, JSON.stringify(ageRange)); } catch(e){}
+        if (typeof updateHome3DWorld === "function") updateHome3DWorld(true);
       };
       const initAgeSlider = () => {
         const minI = $("age-min-inp"), maxI = $("age-max-inp"), pres = $("age-presets");
@@ -4198,8 +4297,23 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
       function advanceRound() {
         state.round += 1; state.locked = false;
-        if (state.freePlay) { state.round = 0; state.locked = false; renderCurrentGame(); return; }
-        if (state.endless) { startGame(pick(GAMES.filter(gm => gm.id !== "mario" || isMarioUnlocked())).id, rand(5), true); return; }
+        if (state.freePlay) {
+          state.endlessLevel = Math.max(state.endlessLevel || (state.curTier + 1), state.curTier + 1) + 1;
+          state.curTier = Math.min(4, state.endlessLevel - 1);
+          state.tier = state.curTier;
+          const pts = $("play-tier-select"); if (pts) pts.value = String(state.curTier);
+          state.round = 0; state.locked = false;
+          fb(`∞ Seviye ${state.endlessLevel} başladı!`);
+          renderCurrentGame();
+          return;
+        }
+        if (state.endless) {
+          state.endlessLevel = (state.endlessLevel || 1) + 1;
+          state._keepEndlessLv = true;
+          const nextTier = Math.min(4, state.endlessLevel - 1);
+          startGame(pick(GAMES.filter(gm => gm.id !== "mario" || isMarioUnlocked())).id, nextTier, true);
+          return;
+        }
         if (state.round >= state.totalRounds) {
           const idx = GAMES.findIndex(g=>g.id===state.curGame);
           const earned = state.mistakes <= 1 ? 3 : state.mistakes <= 4 ? 2 : 1;
@@ -4270,11 +4384,16 @@ to { transform: translateY(6px) rotate(6deg); } }
 
         bRetry.onclick = () => {
           ov.remove();
+          state._keepEndlessLv = Boolean(state.endless || state.freePlay);
           startGame(gameId, curTier, state.endless);
         };
         bNext.onclick = () => {
           ov.remove();
-          const nextTier = Math.min(4, (nextLvl - 1) % 5);
+          if (state.freePlay || state.endless) {
+            state.endlessLevel = Math.max((state.endlessLevel || 1) + 1, nextLvl);
+            state._keepEndlessLv = true;
+          }
+          const nextTier = Math.min(4, Math.max(0, nextLvl - 1));
           startGame(gameId, nextTier, state.endless);
         };
         btns.append(bRetry, bNext);
@@ -4286,6 +4405,11 @@ to { transform: translateY(6px) rotate(6deg); } }
       function startGame(gameId, tier, endless) {
         if (gameId === "mario" && !isMarioUnlocked()) { openMarioLockModal(); return; }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
+        if (state._keepEndlessLv) {
+          state._keepEndlessLv = false;
+        } else {
+          state.endlessLevel = Math.max(1, (Number(tier) || 0) + 1);
+        }
         const pts = $("play-tier-select"); if (pts) pts.value = String(tier);
         state.round = 0; state.mistakes = 0; state.locked = false;
         state.totalRounds = endless ? 1 : ((gameId === "moto" || gameId === "drive3d" || gameId === "snake3d" || gameId === "stuntbike" || gameId === "holeio" || gameId === "familysort" || gameId === "bubblestorm" || gameId === "countcontrol" || gameId === "game2048" || gameId === "jigsaw" || gameId === "draw" || gameId === "magic3d" || gameId === "cube3d" || gameId === "stories" || gameId === "puzzle" || gameId === "tetris" || gameId === "sudoku" || gameId === "coding" || gameId === "snake" || gameId === "mario" || gameId === "write_num" || gameId === "piano" || gameId === "elifba_mem") ? 1 : gameId === "memory" ? 2 : gameId === "maze" ? 2 : 5);
@@ -4322,7 +4446,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         stopMoto();
         renderDots(); fb("");
         const g = state.curGame, t = state.curTier, body = $("play-body"); body.innerHTML = "";
-        const badge = state.endless ? "🎲 Sonsuz Mod" : `${TIER_NAMES[t]} • Tur ${state.round+1}/${state.totalRounds}`;
+        const badge = state.endless ? `🎲 Sonsuz • Sv. ${state.endlessLevel || 1}` : state.freePlay ? `∞ Seviye ${state.endlessLevel || (t+1)} • ${TIER_NAMES[t]}` : `${TIER_NAMES[t]} • Tur ${state.round+1}/${state.totalRounds}`;
 
         // 1. SHADOW (4, 5, 6, 8, 10 objects!)
         if (g === "shadow") {
@@ -7132,8 +7256,26 @@ to { transform: translateY(6px) rotate(6deg); } }
 
         // 34. TETRIS
         else if (g === "tetris") {
-          const goalLines = [1, 2, 3, 4, 5][t];
-          const cols = 10, rows = 14, cell = 30;
+          const isInfMode = Boolean(state.endless || state.freePlay);
+          const displayLv = isInfMode ? Math.max(1, state.endlessLevel || (t + 1)) : (t + 1);
+          const extraLv = Math.max(0, displayLv - 5);
+
+          // Progressive grid resolution: squares shrink from Level 1 (big) to Level 5 (fine & pro),
+          // and continue scaling up to 20x30 in endless mode!
+          const GRID_CFGS = [
+            { cols: 8,  rows: 12, cell: 52 }, // Lv 1
+            { cols: 10, rows: 15, cell: 42 }, // Lv 2
+            { cols: 12, rows: 18, cell: 36 }, // Lv 3
+            { cols: 14, rows: 21, cell: 31 }, // Lv 4
+            { cols: 16, rows: 24, cell: 27 }  // Lv 5
+          ];
+          const baseCfg = GRID_CFGS[Math.min(4, t)];
+          const cols = extraLv > 0 ? Math.min(20, 16 + Math.floor(extraLv / 2)) : baseCfg.cols;
+          const rows = extraLv > 0 ? Math.min(30, 24 + extraLv) : baseCfg.rows;
+          const cell = extraLv > 0 ? Math.max(21, Math.floor(432 / cols)) : baseCfg.cell;
+          const goalLines = isInfMode ? (t < 4 ? [1, 2, 3, 4, 5][t] : 5 + extraLv) : [1, 2, 3, 4, 5][t];
+          const dropMs = Math.max(120, Math.round(780 - (t * 95) - (extraLv * 38)));
+
           const board = Array.from({length: rows}, () => Array(cols).fill(""));
           const SHAPES = [
             { m:[[1,1,1,1]], c:"#06b6d4" },
@@ -7153,11 +7295,25 @@ to { transform: translateY(6px) rotate(6deg); } }
 
           setHeader("Blok Tetris", `Blokları diz ve ${goalLines} satır tamamla!`, badge);
           const hud = document.createElement("div"); hud.className = "moto-hud";
-          hud.innerHTML = `<span class="hud-chip active" id="tet-lines">🧱 Satır: 0 / ${goalLines}</span>`;
+          hud.innerHTML = `<span class="hud-chip active" id="tet-lines">🧱 Satır: 0 / ${goalLines}</span>` +
+                          `<span class="hud-chip">📐 ${cols}×${rows}</span>` +
+                          `<span class="hud-chip">${isInfMode ? `∞ Sv. ${displayLv}` : `Seviye ${displayLv}`}</span>`;
 
-          const wrap = document.createElement("div"); wrap.className = "arc-wrap"; wrap.style.maxWidth = "320px";
-          const cv = document.createElement("canvas"); cv.width = cols * cell; cv.height = rows * cell;
-          const ctx = cv.getContext("2d"); wrap.appendChild(cv);
+          const wrap = document.createElement("div");
+          wrap.className = "arc-wrap";
+          wrap.style.maxWidth = "520px";
+          wrap.style.width = "100%";
+          wrap.style.margin = "0 auto";
+          const cv = document.createElement("canvas");
+          cv.width = cols * cell;
+          cv.height = rows * cell;
+          cv.style.width = "100%";
+          cv.style.height = "auto";
+          cv.style.display = "block";
+          cv.style.borderRadius = "14px";
+          cv.style.boxShadow = "0 12px 30px rgba(2,6,23,0.45)";
+          const ctx = cv.getContext("2d");
+          wrap.appendChild(cv);
 
           const collide = (px, py, pm) => {
             for (let r = 0; r < pm.length; r++) for (let c = 0; c < pm[r].length; c++) {
@@ -7170,19 +7326,76 @@ to { transform: translateY(6px) rotate(6deg); } }
           };
           const rotateM = (m) => m[0].map((_, i) => m.map(r => r[i]).reverse());
 
+          const drawBlock = (gx, gy, color, alpha=1) => {
+            const x = gx * cell, y = gy * cell;
+            const pad = Math.max(1, Math.floor(cell * 0.04));
+            const s = cell - pad * 2;
+            const bev = Math.max(2, Math.floor(cell * 0.14));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.fillRect(x + pad, y + pad, s, s);
+            // top & left highlight bevel
+            ctx.fillStyle = "rgba(255,255,255,0.34)";
+            ctx.fillRect(x + pad, y + pad, s, bev);
+            ctx.fillRect(x + pad, y + pad, bev, s);
+            // bottom & right shadow bevel
+            ctx.fillStyle = "rgba(15,23,42,0.34)";
+            ctx.fillRect(x + pad, y + pad + s - bev, s, bev);
+            ctx.fillRect(x + pad + s - bev, y + pad, bev, s);
+            // crisp inner sheen
+            ctx.strokeStyle = "rgba(255,255,255,0.18)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + pad + 0.5, y + pad + 0.5, s - 1, s - 1);
+            ctx.restore();
+          };
+
           const drawTet = () => {
-            ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
-            ctx.strokeStyle = "rgba(255,255,255,0.06)";
-            for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) ctx.strokeRect(x*cell, y*cell, cell, cell);
-            for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-              if (board[r][c]) {
-                ctx.fillStyle = board[r][c]; ctx.fillRect(c*cell+1, r*cell+1, cell-2, cell-2);
-              }
+            const bg = ctx.createLinearGradient(0, 0, 0, cv.height);
+            bg.addColorStop(0, "#0b1120");
+            bg.addColorStop(1, "#16203a");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, cv.width, cv.height);
+
+            // Subtle crisp grid
+            ctx.strokeStyle = "rgba(148,163,184,0.10)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = 0; x <= cols; x++) {
+              ctx.moveTo(x * cell + 0.5, 0);
+              ctx.lineTo(x * cell + 0.5, cv.height);
             }
+            for (let y = 0; y <= rows; y++) {
+              ctx.moveTo(0, y * cell + 0.5);
+              ctx.lineTo(cv.width, y * cell + 0.5);
+            }
+            ctx.stroke();
+
+            for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+              if (board[r][c]) drawBlock(c, r, board[r][c], 1);
+            }
+
             if (cur) {
-              ctx.fillStyle = cur.c;
+              // Ghost drop shadow preview
+              let gy = cur.y;
+              while (!collide(cur.x, gy + 1, cur.m)) gy += 1;
+              if (gy > cur.y) {
+                for (let r = 0; r < cur.m.length; r++) for (let c = 0; c < cur.m[r].length; c++) {
+                  if (cur.m[r][c]) {
+                    const px = (cur.x + c) * cell + 2, py = (gy + r) * cell + 2;
+                    ctx.save();
+                    ctx.strokeStyle = cur.c;
+                    ctx.globalAlpha = 0.45;
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([4, 3]);
+                    ctx.strokeRect(px, py, cell - 4, cell - 4);
+                    ctx.restore();
+                  }
+                }
+              }
+              // Active piece
               for (let r = 0; r < cur.m.length; r++) for (let c = 0; c < cur.m[r].length; c++) {
-                if (cur.m[r][c]) ctx.fillRect((cur.x+c)*cell+1, (cur.y+r)*cell+1, cell-2, cell-2);
+                if (cur.m[r][c]) drawBlock(cur.x + c, cur.y + r, cur.c, 1);
               }
             }
           };
@@ -7200,7 +7413,7 @@ to { transform: translateY(6px) rotate(6deg); } }
                 const el = $("tet-lines"); if (el) el.textContent = `🧱 Satır: ${linesCleared} / ${goalLines}`;
                 if (linesCleared >= goalLines && !finished) {
                   finished = true; stopMoto();
-                  markCorrect(null, "🧱 Harika! Tetris tamamlandı!");
+                  markCorrect(null, isInfMode ? `🧱 Harika! Seviye ${displayLv} tamamlandı!` : "🧱 Harika! Tetris tamamlandı!");
                   return;
                 }
               }
@@ -7217,6 +7430,8 @@ to { transform: translateY(6px) rotate(6deg); } }
             if (rot) {
               const nm = rotateM(cur.m);
               if (!collide(cur.x, cur.y, nm)) { cur.m = nm; tone(480, 0.04); }
+              else if (!collide(cur.x - 1, cur.y, nm)) { cur.x -= 1; cur.m = nm; tone(480, 0.04); }
+              else if (!collide(cur.x + 1, cur.y, nm)) { cur.x += 1; cur.m = nm; tone(480, 0.04); }
             } else if (!collide(cur.x + dx, cur.y + dy, cur.m)) {
               cur.x += dx; cur.y += dy;
             } else if (dy > 0) {
@@ -7224,11 +7439,19 @@ to { transform: translateY(6px) rotate(6deg); } }
             }
             drawTet();
           };
+          const hardDropTet = () => {
+            if (finished || mathLocked || state.curGame !== "tetris") return;
+            while (!collide(cur.x, cur.y + 1, cur.m)) cur.y += 1;
+            tone(300, 0.06);
+            lockPiece();
+            drawTet();
+          };
           window._arcKey = (k) => {
             if (k === "ArrowLeft" || k === "a") moveTet(-1, 0);
             else if (k === "ArrowRight" || k === "d") moveTet(1, 0);
             else if (k === "ArrowDown" || k === "s") moveTet(0, 1);
             else if (k === "ArrowUp" || k === "w" || k === " ") moveTet(0, 0, true);
+            else if (k === "Enter") hardDropTet();
           };
 
           const ctrls = document.createElement("div"); ctrls.className = "arc-ctrls";
@@ -7240,7 +7463,8 @@ to { transform: translateY(6px) rotate(6deg); } }
             mkB("⬅️", "", () => moveTet(-1, 0)),
             mkB("🔄", "orange", () => moveTet(0, 0, true)),
             mkB("➡️", "", () => moveTet(1, 0)),
-            mkB("⬇️", "green", () => moveTet(0, 1))
+            mkB("⬇️", "green", () => moveTet(0, 1)),
+            mkB("⏬", "blue", () => hardDropTet())
           );
 
           // Touch / swipe directly on Tetris canvas (tap=rotate, swipe left/right/down)
@@ -7269,7 +7493,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           extraInterval = setInterval(() => {
             if (state.curGame !== "tetris" || !$("screen-play").classList.contains("active")) { stopMoto(); return; }
             if (!mathLocked) moveTet(0, 1);
-          }, Math.max(360, 760 - t * 85));
+          }, dropMs);
         }
 
         // 35. MINI SUDOKU (MAX SIZE • 4x4 & 6x6)
@@ -12765,14 +12989,15 @@ to { transform: translateY(6px) rotate(6deg); } }
           stageBox.appendChild(cv);
 
           const tipEl = document.createElement("div"); tipEl.className = "cc-tip";
-          tipEl.textContent = "Kalemle tek bir çizgi çizip bırak — musluk açılır ve su bardağa akar! Az mürekkep = 3 ⭐";
+          tipEl.textContent = "İnce çizgini engellerin üstünden/etrafından çiz! Bırakınca çizgi yerçekimiyle düşer ve musluk açılır! Az mürekkep = 3 ⭐";
           wrap.append(bar, stageBox, tipEl);
           body.appendChild(wrap);
 
           let lvlIdx = save.level;
           let lv = LEVELS[lvlIdx];
-          let inkPts = []; // user drawn polyline
+          let inkPts = []; // user drawn polyline (becomes dynamic rigid body when flowing!)
           let inkUsed = 0;
+          let lineVy = 0, lineW = 0, lineSettled = false;
           let drawing = false;
           let flowing = false;
           let drops = [];
@@ -12791,7 +13016,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             lvlIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
             save.level = lvlIdx; persist(); rebuildLvlSel();
             lv = LEVELS[lvlIdx];
-            inkPts = []; inkUsed = 0; drawing = false; flowing = false;
+            inkPts = []; inkUsed = 0; lineVy = 0; lineW = 0; lineSettled = false; drawing = false; flowing = false;
             drops = []; steam = []; filledCount = 0; showHint = false; won = false;
             spawnAcc = 0; totalSpawned = 0;
             inkFill.style.width = "100%";
@@ -12808,11 +13033,61 @@ to { transform: translateY(6px) rotate(6deg); } }
             return { x: (e.clientX - r.left) * (W / Math.max(1, r.width)), y: (e.clientY - r.top) * (H / Math.max(1, r.height)) };
           };
 
+          const ptToSegDist = (px, py, x1, y1, x2, y2) => {
+            const vx = x2 - x1, vy = y2 - y1;
+            const l2 = vx*vx + vy*vy;
+            if (l2 < 0.001) return Math.hypot(px - x1, py - y1);
+            const tt = Math.max(0, Math.min(1, ((px - x1)*vx + (py - y1)*vy) / l2));
+            return Math.hypot(px - (x1 + vx*tt), py - (y1 + vy*tt));
+          };
+          const segIntersects = (ax, ay, bx, by, cx, cy, dx, dy) => {
+            const ccw = (p1x,p1y,p2x,p2y,p3x,p3y) => (p3y-p1y)*(p2x-p1x) > (p2y-p1y)*(p3x-p1x);
+            return ccw(ax,ay,cx,cy,dx,dy) !== ccw(bx,by,cx,cy,dx,dy) && ccw(ax,ay,bx,by,cx,cy) !== ccw(ax,ay,bx,by,dx,dy);
+          };
+          const getSolidSegments = () => {
+            const [gx, gy] = lv.glass;
+            const gL = gx - GLASS_W / 2, gR = gx + GLASS_W / 2, gB = gy + GLASS_H;
+            const [tx, ty] = lv.tap;
+            return [
+              ...lv.walls,
+              ...lv.hazards,
+              [gL, gy, gL + 6, gB],
+              [gR, gy, gR - 6, gB],
+              [gL + 6, gB, gR - 6, gB],
+              [tx - 24, ty - 14, tx + 24, ty - 14],
+              [tx - 24, ty + 14, tx + 24, ty + 14],
+              [tx - 24, ty - 14, tx - 24, ty + 14],
+              [tx + 24, ty - 14, tx + 24, ty + 14]
+            ];
+          };
+          const isPointBlocked = (px, py, pad = 12) => {
+            if (px < 8 || px > W - 8 || py < 8 || py > H - 8) return true;
+            const [gx, gy] = lv.glass;
+            if (px > gx - GLASS_W/2 - 6 && px < gx + GLASS_W/2 + 6 && py > gy - 6 && py < gy + GLASS_H + 8) return true;
+            const [tx, ty] = lv.tap;
+            if (px > tx - 28 && px < tx + 28 && py < ty + 20) return true;
+            const segs = [...lv.walls, ...lv.hazards];
+            for (const s of segs) {
+              if (ptToSegDist(px, py, s[0], s[1], s[2], s[3]) < pad) return true;
+            }
+            return false;
+          };
+          const isMoveBlocked = (p1, p2) => {
+            if (isPointBlocked(p2.x, p2.y, 12)) return true;
+            const segs = getSolidSegments();
+            for (const s of segs) {
+              if (segIntersects(p1.x, p1.y, p2.x, p2.y, s[0], s[1], s[2], s[3])) return true;
+            }
+            return false;
+          };
+
           cv.addEventListener("pointerdown", (e) => {
             if (won || flowing) return;
             getAC();
+            const p = getCanvasPt(e);
+            if (isPointBlocked(p.x, p.y, 12)) return;
             drawing = true;
-            inkPts = [getCanvasPt(e)];
+            inkPts = [p];
             inkUsed = 0;
             try { cv.setPointerCapture(e.pointerId); } catch(_){}
           });
@@ -12821,7 +13096,8 @@ to { transform: translateY(6px) rotate(6deg); } }
             const p = getCanvasPt(e);
             const last = inkPts[inkPts.length - 1];
             const d = Math.hypot(p.x - last.x, p.y - last.y);
-            if (d >= 7 && inkUsed + d <= lv.maxInk) {
+            if (d >= 6 && inkUsed + d <= lv.maxInk) {
+              if (isMoveBlocked(last, p)) return;
               inkPts.push(p);
               inkUsed += d;
               const pct = Math.max(0, 100 - (inkUsed / lv.maxInk) * 100);
@@ -12908,6 +13184,75 @@ to { transform: translateY(6px) rotate(6deg); } }
               if (s.life <= 0) steam.splice(i, 1);
             }
 
+            if (flowing && inkPts.length >= 2) {
+              // Apply gravity to the drawn pencil line!
+              const solidSegs = getSolidSegments();
+              const linePad = 11.5; // solid half-thickness (9 wall + 2.5 line)
+              lineVy += 520 * dt;
+              const dyStep = Math.min(10, lineVy * dt);
+              // Move down
+              for (let k = 0; k < inkPts.length; k++) inkPts[k].y += dyStep;
+
+              // Check support collisions against walls, hazards, glass rim, and floor
+              let hitCount = 0, maxPen = 0, hitSumX = 0;
+              for (let k = 0; k < inkPts.length; k++) {
+                const pt = inkPts[k];
+                if (pt.y > H - 6) {
+                  const pen = pt.y - (H - 6);
+                  if (pen > maxPen) maxPen = pen;
+                  hitCount++; hitSumX += pt.x;
+                }
+                for (let s = 0; s < solidSegs.length; s++) {
+                  const sg = solidSegs[s];
+                  const dist = ptToSegDist(pt.x, pt.y, sg[0], sg[1], sg[2], sg[3]);
+                  if (dist < linePad) {
+                    const pen = linePad - dist;
+                    if (pen > maxPen) maxPen = pen;
+                    hitCount++; hitSumX += pt.x;
+                  }
+                }
+              }
+
+              if (hitCount > 0) {
+                for (let k = 0; k < inkPts.length; k++) inkPts[k].y -= maxPen;
+                lineVy *= 0.18;
+                if (Math.abs(lineVy) < 18) lineVy = 0;
+                // Compute gentle rigid-body tilt around contact point if center of mass overhangs!
+                let cx = 0, cy = 0;
+                for (let k = 0; k < inkPts.length; k++) { cx += inkPts[k].x; cy += inkPts[k].y; }
+                cx /= inkPts.length; cy /= inkPts.length;
+                const avgHitX = hitSumX / hitCount;
+                const lever = cx - avgHitX;
+                if (Math.abs(lever) > 12) {
+                  lineW += Math.sign(lever) * Math.min(1.6, Math.abs(lever) * 0.014) * dt;
+                  lineW = Math.max(-1.2, Math.min(1.2, lineW * 0.94));
+                } else {
+                  lineW *= 0.85;
+                }
+                // Apply gentle rotation only if it doesn't push points deep inside floor
+                if (Math.abs(lineW) > 0.01) {
+                  const ang = lineW * dt * 0.55;
+                  const ca = Math.cos(ang), sa = Math.sin(ang);
+                  const pivotX = avgHitX, pivotY = cy;
+                  let blocked = false;
+                  for (let k = 0; k < inkPts.length; k++) {
+                    const nx = pivotX + (inkPts[k].x - pivotX)*ca - (inkPts[k].y - pivotY)*sa;
+                    const ny = pivotY + (inkPts[k].x - pivotX)*sa + (inkPts[k].y - pivotY)*ca;
+                    if (ny > H - 4 || nx < 4 || nx > W - 4) { blocked = true; break; }
+                  }
+                  if (!blocked) {
+                    for (let k = 0; k < inkPts.length; k++) {
+                      const ox = inkPts[k].x - pivotX, oy = inkPts[k].y - pivotY;
+                      inkPts[k].x = pivotX + ox*ca - oy*sa;
+                      inkPts[k].y = pivotY + ox*sa + oy*ca;
+                    }
+                  } else {
+                    lineW = 0;
+                  }
+                }
+              }
+            }
+
             if (flowing && !won) {
               spawnAcc += dt;
               while (spawnAcc >= 0.055 && totalSpawned < MAX_DROPS) {
@@ -12927,7 +13272,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
               // Drawn ink line segments
               for (let k = 0; k < inkPts.length - 1; k++) {
-                collideSegment(d, inkPts[k].x, inkPts[k].y, inkPts[k+1].x, inkPts[k+1].y, 6.5);
+                collideSegment(d, inkPts[k].x, inkPts[k].y, inkPts[k+1].x, inkPts[k+1].y, 2.2);
               }
               // Static walls
               lv.walls.forEach(w => collideSegment(d, w[0], w[1], w[2], w[3], 9));
@@ -13002,11 +13347,11 @@ to { transform: translateY(6px) rotate(6deg); } }
 
             // User drawn pencil ink line
             if (inkPts.length >= 2) {
-              ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.lineJoin = "round";
+              ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
               ctx.beginPath();
               inkPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
               ctx.stroke();
-              ctx.strokeStyle = "#334155"; ctx.lineWidth = 5;
+              ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.7;
               ctx.stroke();
             }
 
@@ -17274,8 +17619,9 @@ to { transform: translateY(6px) rotate(6deg); } }
         btnFreePlay.onclick = () => {
           sfx.tap();
           state.freePlay = !state.freePlay;
+          if (state.freePlay) state.endlessLevel = Math.max(1, (state.curTier || 0) + 1);
           syncFreePlayUI();
-          fb(state.freePlay ? "∞ Süresiz Mod AÇIK! Süre durdu, oyun kesintisiz devam eder." : "Normal moda dönüldü.");
+          fb(state.freePlay ? `∞ Süresiz Mod AÇIK! Seviye ${state.endlessLevel}’den sınırsız yükselir.` : "Normal moda dönüldü.");
           if (!state.freePlay) updateTimerUI();
         };
       }
@@ -17351,14 +17697,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         if (bb) bb.classList.toggle("active", !isGirl);
         if (bg) bg.classList.toggle("active", isGirl);
 
-        const hm = $("hero-mascots");
-        if (hm) {
-          const spans = hm.querySelectorAll(":scope > span");
-          if (spans.length >= 2) {
-            spans[0].textContent = isGirl ? "🦄" : "🦖";
-            spans[1].textContent = isGirl ? "🦋" : "🚗";
-          }
-        }
+        if (typeof updateHome3DWorld === "function") updateHome3DWorld(true);
         syncProfileUI();
         save();
       }
@@ -17739,9 +18078,84 @@ to { transform: translateY(6px) rotate(6deg); } }
       $("btn-sound").textContent=state.soundOn?"🔊":"🔇";
       document.querySelectorAll(".theme-btn").forEach(x=>x.classList.toggle("active",x.dataset.theme===state.theme));
       document.querySelectorAll(".tier-btn").forEach(x=>x.classList.toggle("active",Number(x.dataset.tier)===state.tier));
+      // === v.4.5: In-Place Adaptive Age x Gender 3D World ===
+      function updateHome3DWorld(animate) {
+        const isGirl = state && state.kidTheme === "girl";
+        const mn = (typeof ageRange === "object" && ageRange) ? Number(ageRange.min || 0) : 0;
+        const mx = (typeof ageRange === "object" && ageRange) ? Number(ageRange.max ?? 10) : 10;
+        const stage = mx <= 4 ? "baby" : (mn >= 7 ? "hero" : "kid");
+        document.body.classList.remove("age-baby", "age-kid", "age-hero");
+        document.body.classList.add("age-" + stage);
+
+        const WORLD = {
+          boy: {
+            baby: { m: ["🐻", "🚂"], toys: ["🧸","🎈","🚂","🧱","⭐","🎵"] },
+            kid:  { m: ["🦖", "🚗"], toys: ["⭐","🧩","🚀","🎮","🏆","🎵"] },
+            hero: { m: ["🚀", "🤖"], toys: ["⚡","🤖","🚀","🏆","🎯","🎧"] }
+          },
+          girl: {
+            baby: { m: ["🐰", "🧸"], toys: ["🧸","🌸","🎈","⭐","🌈","🎵"] },
+            kid:  { m: ["🦄", "🦋"], toys: ["🦄","✨","🌸","🎨","👑","🎵"] },
+            hero: { m: ["🌟", "⚡"], toys: ["🌟","💫","🎧","🏆","🎨","🚀"] }
+          }
+        };
+        const cfg = (isGirl ? WORLD.girl : WORLD.boy)[stage];
+
+        const hm = $("hero-mascots");
+        if (hm) {
+          const glyphs = hm.querySelectorAll(".m-glyph");
+          if (glyphs.length >= 2) {
+            glyphs[0].textContent = cfg.m[0];
+            glyphs[1].textContent = cfg.m[1];
+          }
+          if (animate) {
+            hm.querySelectorAll(".mascot-orb-3d").forEach(el => {
+              el.classList.remove("orb-bounce-3d");
+              void el.offsetWidth;
+              el.classList.add("orb-bounce-3d");
+            });
+          }
+        }
+        document.querySelectorAll("#screen-home .home-toy span").forEach((sp, i) => {
+          if (cfg.toys[i]) sp.textContent = cfg.toys[i];
+        });
+      }
+      updateHome3DWorld(false);
+
+      // Clickable 3D mascot bounce + playful tap sound
+      document.querySelectorAll("#hero-mascots .mascot-orb-3d").forEach(orb => {
+        orb.addEventListener("click", () => {
+          sfx.tap();
+          orb.classList.remove("orb-bounce-3d");
+          void orb.offsetWidth;
+          orb.classList.add("orb-bounce-3d");
+        });
+      });
+
+      // Gentle depth parallax ONLY on floating background toys (card stays rock-solid!)
+      (function bindToyParallax(){
+        const home = $("screen-home");
+        if (!home || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+        const toys = home.querySelectorAll(".home-toy");
+        home.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          const r = home.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+          const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+          toys.forEach((t, i) => {
+            const d = 12 + (i % 3) * 10;
+            t.style.transform = `translate3d(${(nx * d).toFixed(1)}px, ${(ny * d).toFixed(1)}px, 0)`;
+          });
+        });
+        home.addEventListener("pointerleave", () => {
+          toys.forEach((t) => { t.style.transform = ""; });
+        });
+      })();
+
       updateHUD(); renderMap();
     })();
-  </script>
+  
+    </script>
 
   <div class="modal-backdrop" id="pin-prompt-modal">
     <div class="modal-box math-lock-box">
@@ -17756,7 +18170,12 @@ to { transform: translateY(6px) rotate(6deg); } }
     </div>
   </div>
 
-
-<script>if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
