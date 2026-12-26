@@ -3225,9 +3225,9 @@ to { transform: translateY(6px) rotate(6deg); } }
       padding: 6px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 3px 0 rgba(15,23,42,0.10);
       transition: transform 0.12s ease, background 0.2s ease;
     }
-    .fav-tab-btn.active { background: #ef4444; color: #fff; border-color: #b91c1c; box-shadow: 0 3px 0 #991b1b; }
-    .fav-tab-btn[data-favtab="all"].active { background: #0284c7; border-color: #0369a1; box-shadow: 0 3px 0 #075985; }
-    body.theme-girl .fav-tab-btn[data-favtab="all"].active { background: #ef3068; border-color: #b81d52; box-shadow: 0 3px 0 #9d174d; }
+    .fav-tab-btn.active { background: #ef4444 !important; color: #fff !important; border-color: #b91c1c !important; box-shadow: 0 3px 0 #991b1b !important; }
+    .fav-tab-btn[data-favtab="all"].active { background: #0284c7 !important; color: #fff !important; border-color: #0369a1 !important; box-shadow: 0 3px 0 #075985 !important; }
+    body.theme-girl .fav-tab-btn[data-favtab="all"].active { background: #ef3068 !important; color: #fff !important; border-color: #b81d52 !important; box-shadow: 0 3px 0 #9d174d !important; }
     .map-node { position: relative; }
     .node-fav-btn {
       position: absolute; top: 7px; right: 7px; z-index: 4;
@@ -3244,6 +3244,8 @@ to { transform: translateY(6px) rotate(6deg); } }
       background: #fef3c7; color: #b45309; border: 2px solid #fbbf24;
       box-shadow: 0 3px 0 rgba(180,83,9,0.22);
     }
+    .hero-avatar-3d-wrap { position: relative; }
+    #accessory-modal, #parent-report-modal { z-index: 9998 !important; }
     .avatar-acc-badge {
       position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
       font-size: 38px; line-height: 1; z-index: 5; pointer-events: none;
@@ -3457,7 +3459,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.6.4</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.7.0</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3605,7 +3607,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.6.4</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.7.0</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3648,17 +3650,29 @@ to { transform: translateY(6px) rotate(6deg); } }
   <div class="modal-backdrop" id="parent-report-modal">
     <div class="modal-box" style="max-width:480px;">
       <h2 class="stage-title" style="margin-bottom:4px;">📊 Ebeveyn Gelişim Özeti</h2>
-      <div class="subtitle" id="pr-date-lbl" style="font-size:13px;">Bugünkü aktivite özeti</div>
-      <div class="pr-stat-row">
-        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-mins">0 dk</div><div class="pr-stat-lbl">Bugünkü Süre</div></div>
-        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-plays">0</div><div class="pr-stat-lbl">Oyun Sayısı</div></div>
-        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-streak">🔥 1</div><div class="pr-stat-lbl">Günlük Seri</div></div>
+      <div id="pr-gate-view">
+        <div class="subtitle" style="font-size:14px;margin-bottom:10px;">Ebeveyn doğrulaması için işlemi çözün:</div>
+        <div id="pr-gate-q" style="font-size:28px;font-weight:900;color:#0f172a;margin-bottom:10px;">6 × 7 = ?</div>
+        <input id="pr-gate-inp" type="number" inputmode="numeric" placeholder="?" style="width:120px;font-size:24px;padding:8px;border-radius:14px;border:3px solid #38bdf8;text-align:center;font-weight:900;margin-bottom:8px;" />
+        <div id="pr-gate-fb" style="min-height:20px;font-size:13px;font-weight:800;color:#dc2626;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="big-btn small" id="pr-gate-ok">Doğrula ✅</button>
+          <button type="button" class="big-btn small orange" id="pr-gate-cancel">İptal</button>
+        </div>
       </div>
-      <div style="font-size:13px;font-weight:900;color:#334155;margin-bottom:8px;text-align:left;" id="pr-stars-total">Toplam Yıldız: 0 / 165</div>
-      <div id="pr-cat-bars" style="margin-bottom:14px;"></div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="big-btn small orange" id="pr-reset-btn">Bugünü Sıfırla</button>
-        <button type="button" class="big-btn small" id="pr-close-btn">Kapat</button>
+      <div id="pr-report-view" style="display:none;">
+        <div class="subtitle" id="pr-date-lbl" style="font-size:13px;">Bugünkü aktivite özeti</div>
+        <div class="pr-stat-row">
+          <div class="pr-stat-box"><div class="pr-stat-val" id="pr-mins">0 dk</div><div class="pr-stat-lbl">Bugünkü Süre</div></div>
+          <div class="pr-stat-box"><div class="pr-stat-val" id="pr-plays">0</div><div class="pr-stat-lbl">Oyun Sayısı</div></div>
+          <div class="pr-stat-box"><div class="pr-stat-val" id="pr-streak">🔥 1</div><div class="pr-stat-lbl">Günlük Seri</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:900;color:#334155;margin-bottom:8px;text-align:left;" id="pr-stars-total">Toplam Yıldız: 0 / 165</div>
+        <div id="pr-cat-bars" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="big-btn small orange" id="pr-reset-btn">Bugünü Sıfırla</button>
+          <button type="button" class="big-btn small" id="pr-close-btn">Kapat</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4510,7 +4524,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           }
         }
         GAMES.forEach((g,idx) => {
-          if (!q && !gameMatchesAge(g)) return;
+          if (!q && !(typeof window.__ibIsFavMode === 'function' && window.__ibIsFavMode()) && !gameMatchesAge(g)) return;
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
           if (typeof window.__ibFavFilter === "function" && !window.__ibFavFilter(g.id)) return;
           const earned = Math.max(0, ...state.stars[idx]);
@@ -18587,7 +18601,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         });
       }
 
-      updateHUD(); renderMap(); if (typeof window.__ibV64Init === 'function') window.__ibV64Init({ GAMES, gameMatchesAge, isDriveUnlocked, isMarioUnlocked, startGame, getUniqueGameStars, sfx, renderMap });
+      window.__ibV64Deps = { GAMES, gameMatchesAge, isDriveUnlocked, isMarioUnlocked, isCheatMode, startGame, getUniqueGameStars, sfx, renderMap }; updateHUD(); renderMap(); if (typeof window.__ibV64Init === 'function') window.__ibV64Init(window.__ibV64Deps);
     })();
   
     </script>
@@ -18614,16 +18628,23 @@ to { transform: translateY(6px) rotate(6deg); } }
     const STREAK_KEY = "ib_streak_v1";
     const STATS_KEY = "ib_parent_stats_v1";
 
+    const PAPYON_SVG = '<svg viewBox="0 0 64 36" width="38" height="22" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="M32 18 L6 4 Q2 18 6 32 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 18 L58 4 Q62 18 58 32 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><rect x="25" y="10" width="14" height="16" rx="5" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/></svg>';
     const ACCESSORIES = [
-      { id: "none",   ico: "—",  name: "Yok",       req: 0 },
-      { id: "cap",    ico: "🧢", name: "Şapka",     req: 0 },
-      { id: "glass",  ico: "😎", name: "Gözlük",    req: 5 },
-      { id: "crown",  ico: "👑", name: "Taç",       req: 12 },
-      { id: "bow",    ico: "🎀", name: "Fiyonk",    req: 18 },
-      { id: "phones", ico: "🎧", name: "Kulaklık",  req: 25 },
-      { id: "wizard", ico: "🧙", name: "Büyücü",    req: 35 },
-      { id: "rocket", ico: "🚀", name: "Astronot",  req: 50 }
+      { id: "none",   ico: "—",        name: "Yok",       req: 0 },
+      { id: "papyon", ico: PAPYON_SVG, name: "Papyon",    req: 3, gender: "boy",  html: true, pos: "bottom" },
+      { id: "bow",    ico: "🎀",       name: "Fiyonk",    req: 3, gender: "girl" },
+      { id: "cap",    ico: "🧢",       name: "Şapka",     req: 6 },
+      { id: "glass",  ico: "😎",       name: "Gözlük",    req: 10 },
+      { id: "crown",  ico: "👑",       name: "Taç",       req: 15 },
+      { id: "phones", ico: "🎧",       name: "Kulaklık",  req: 25 },
+      { id: "wizard", ico: "🧙",       name: "Büyücü",    req: 35 },
+      { id: "rocket", ico: "🚀",       name: "Astronot",  req: 50 }
     ];
+    const isGirlTheme = () => document.body.classList.contains("theme-girl");
+    const visibleAccessories = () => {
+      const g = isGirlTheme() ? "girl" : "boy";
+      return ACCESSORIES.filter(a => !a.gender || a.gender === g);
+    };
 
     const CAT_COLORS = {
       "Matematik": "#0284c7",
@@ -18711,9 +18732,12 @@ to { transform: translateY(6px) rotate(6deg); } }
       return favMode === "all" || favs.has(gameId);
     };
 
+    window.__ibIsFavMode = function() { return favMode === "fav"; };
+
     window.__ibAttachFavBtn = function(cardEl, gameId) {
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("span");
+      btn.setAttribute("role", "button");
+      btn.setAttribute("tabindex", "0");
       btn.className = "node-fav-btn";
       const renderHeart = () => {
         const on = favs.has(gameId);
@@ -18721,7 +18745,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         btn.title = on ? "Favorilerden çıkar" : "Favorilere ekle";
       };
       renderHeart();
-      btn.addEventListener("click", (e) => {
+      const toggleFav = (e) => {
         e.stopPropagation();
         e.preventDefault();
         if (favs.has(gameId)) favs.delete(gameId); else favs.add(gameId);
@@ -18730,7 +18754,9 @@ to { transform: translateY(6px) rotate(6deg); } }
         syncFavTabs();
         if (api && api.sfx && api.sfx.tap) api.sfx.tap();
         if (favMode === "fav" && api && api.renderMap) api.renderMap();
-      });
+      };
+      btn.addEventListener("click", toggleFav);
+      btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggleFav(e); });
       cardEl.appendChild(btn);
     };
 
@@ -18748,7 +18774,8 @@ to { transform: translateY(6px) rotate(6deg); } }
       let seed = parseInt(seedStr, 10) || 1;
       const picks = [];
       const pool = eligible.slice();
-      while (picks.length < Math.min(3, pool.length)) {
+      const target = Math.min(3, pool.length);
+      while (picks.length < target && pool.length > 0) {
         seed = (seed * 9301 + 49297) % 233280;
         const idx = seed % pool.length;
         picks.push(pool.splice(idx, 1)[0]);
@@ -18766,23 +18793,51 @@ to { transform: translateY(6px) rotate(6deg); } }
       });
     }
 
+    function getEffectiveAccId() {
+      let cur = localStorage.getItem(ACC_KEY);
+      const girl = isGirlTheme();
+      if (!cur) return "none";
+      if (girl && cur === "papyon") cur = "bow";
+      if (!girl && cur === "bow") cur = "papyon";
+      const cheat = !!(api && typeof api.isCheatMode === "function" && api.isCheatMode());
+      const stars = api ? api.getUniqueGameStars() : 0;
+      const item = ACCESSORIES.find(a => a.id === cur);
+      if (!item || (!cheat && stars < item.req)) return "none";
+      return cur;
+    }
     function applyAccessoryBadge() {
-      const cur = localStorage.getItem(ACC_KEY) || "none";
+      const cur = getEffectiveAccId();
       const item = ACCESSORIES.find(a => a.id === cur) || ACCESSORIES[0];
       const badge = document.getElementById("avatar-accessory-badge");
-      if (badge) badge.textContent = item.id === "none" ? "" : item.ico;
+      if (!badge) return;
+      if (item.id === "none") {
+        badge.innerHTML = "";
+        badge.style.top = "-18px";
+        badge.style.bottom = "";
+      } else if (item.html) {
+        badge.innerHTML = item.ico;
+        badge.style.top = item.pos === "bottom" ? "" : "-18px";
+        badge.style.bottom = item.pos === "bottom" ? "-8px" : "";
+      } else {
+        badge.textContent = item.ico;
+        badge.style.top = "-18px";
+        badge.style.bottom = "";
+      }
     }
 
     function openAccessoryModal() {
+      const cheat = !!(api && typeof api.isCheatMode === "function" && api.isCheatMode());
       const stars = api ? api.getUniqueGameStars() : 0;
-      const cur = localStorage.getItem(ACC_KEY) || "none";
+      const cur = getEffectiveAccId();
       const info = document.getElementById("acc-stars-info");
-      if (info) info.textContent = "Toplam Yıldızın: ⭐ " + stars + " • Yeni aksesuarları aç ve tak!";
+      if (info) info.textContent = cheat
+        ? "👑 ağayabeleş aktif • Tüm aksesuarlar açık!"
+        : "Toplam Yıldızın: ⭐ " + stars + " • Yeni aksesuarları aç ve tak!";
       const grid = document.getElementById("acc-grid");
       if (grid) {
         grid.innerHTML = "";
-        ACCESSORIES.forEach(a => {
-          const unlocked = stars >= a.req;
+        visibleAccessories().forEach(a => {
+          const unlocked = cheat || stars >= a.req;
           const el = document.createElement("button");
           el.type = "button";
           el.className = "acc-item" + (cur === a.id ? " selected" : "") + (!unlocked ? " locked" : "");
@@ -18840,25 +18895,81 @@ to { transform: translateY(6px) rotate(6deg); } }
       syncFavTabs();
       renderDailyPicks();
 
+      const switchFavTab = (mode) => {
+        favMode = mode;
+        syncFavTabs();
+        if (api && typeof api.renderMap === "function") api.renderMap();
+        const gridEl = document.getElementById("map-grid");
+        if (gridEl && favMode === "fav" && favs.size === 0) {
+          gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px 16px;background:rgba(255,255,255,0.9);border-radius:20px;border:2px dashed #fda4af;color:#9d174d;font-weight:800;">Henüz favori oyun eklemedin.<br>Oyun kartlarının sağ üstündeki 🤍 kalbine dokunarak buraya ekleyebilirsin!</div>';
+        }
+      };
       const fAll = document.getElementById("fav-tab-all");
       const fFav = document.getElementById("fav-tab-fav");
-      if (fAll) fAll.onclick = () => { favMode = "all"; syncFavTabs(); api.renderMap(); };
-      if (fFav) fFav.onclick = () => { favMode = "fav"; syncFavTabs(); api.renderMap(); };
+      if (fAll) fAll.onclick = () => switchFavTab("all");
+      if (fFav) fFav.onclick = () => switchFavTab("fav");
+      if (!window.__ibFavDelegated) {
+        window.__ibFavDelegated = true;
+        document.addEventListener("click", (e) => {
+          const tab = e.target && e.target.closest ? e.target.closest(".fav-tab-btn") : null;
+          if (!tab) return;
+          e.preventDefault();
+          const mode = tab.getAttribute("data-favtab") === "fav" ? "fav" : "all";
+          switchFavTab(mode);
+        });
+      }
 
       const accBtn = document.getElementById("btn-open-accessories");
       if (accBtn) accBtn.onclick = openAccessoryModal;
       const accClose = document.getElementById("acc-close");
       if (accClose) accClose.onclick = () => document.getElementById("accessory-modal").classList.remove("open");
 
-      const prBtn = document.getElementById("btn-open-parent-report");
-      if (prBtn) prBtn.onclick = () => {
+      let prGateAns = 0;
+      const openParentGate = () => {
         const vm = document.getElementById("voice-modal");
         if (vm) vm.classList.remove("open");
+        const cheat = !!(api && typeof api.isCheatMode === "function" && api.isCheatMode());
+        if (cheat) {
+          document.getElementById("pr-gate-view").style.display = "none";
+          document.getElementById("pr-report-view").style.display = "block";
+          showParentReport();
+          return;
+        }
         const a = 3 + Math.floor(Math.random() * 6);
         const b = 3 + Math.floor(Math.random() * 6);
-        const ans = window.prompt("Ebeveyn doğrulaması: " + a + " × " + b + " = ?");
-        if (ans !== null && Number(ans.trim()) === a * b) showParentReport();
+        prGateAns = a * b;
+        const gq = document.getElementById("pr-gate-q");
+        const gi = document.getElementById("pr-gate-inp");
+        const gf = document.getElementById("pr-gate-fb");
+        const gv = document.getElementById("pr-gate-view");
+        const rv = document.getElementById("pr-report-view");
+        if (gq) gq.textContent = a + " × " + b + " = ?";
+        if (gi) gi.value = "";
+        if (gf) gf.textContent = "";
+        if (gv) gv.style.display = "block";
+        if (rv) rv.style.display = "none";
+        const m = document.getElementById("parent-report-modal");
+        if (m) m.classList.add("open");
+        if (gi) setTimeout(() => gi.focus(), 60);
       };
+      const prBtn = document.getElementById("btn-open-parent-report");
+      if (prBtn) prBtn.onclick = openParentGate;
+      const prGateOk = document.getElementById("pr-gate-ok");
+      if (prGateOk) prGateOk.onclick = () => {
+        const gi = document.getElementById("pr-gate-inp");
+        const gf = document.getElementById("pr-gate-fb");
+        if (gi && Number(String(gi.value).trim()) === prGateAns) {
+          document.getElementById("pr-gate-view").style.display = "none";
+          document.getElementById("pr-report-view").style.display = "block";
+          showParentReport();
+        } else if (gf) {
+          gf.textContent = "Yanlış cevap, tekrar deneyin.";
+        }
+      };
+      const prGateInp = document.getElementById("pr-gate-inp");
+      if (prGateInp) prGateInp.addEventListener("keydown", (e) => { if (e.key === "Enter" && prGateOk) prGateOk.click(); });
+      const prGateCancel = document.getElementById("pr-gate-cancel");
+      if (prGateCancel) prGateCancel.onclick = () => document.getElementById("parent-report-modal").classList.remove("open");
       const prClose = document.getElementById("pr-close-btn");
       if (prClose) prClose.onclick = () => document.getElementById("parent-report-modal").classList.remove("open");
       const prReset = document.getElementById("pr-reset-btn");
@@ -18867,11 +18978,24 @@ to { transform: translateY(6px) rotate(6deg); } }
         showParentReport();
       };
 
+      document.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest("#sil-boy, #sil-girl, .sil-choice")) {
+          setTimeout(() => { applyAccessoryBadge(); }, 40);
+        }
+      });
       document.querySelectorAll(".age-preset-btn, #age-min-inp, #age-max-inp").forEach(el => {
         el.addEventListener("change", () => setTimeout(renderDailyPicks, 60));
         el.addEventListener("click", () => setTimeout(renderDailyPicks, 60));
       });
     };
+
+    // Boot immediately using deps exported by main Script 1!
+    if (window.__ibV64Deps) {
+      window.__ibV64Init(window.__ibV64Deps);
+      if (typeof window.__ibV64Deps.renderMap === "function") {
+        window.__ibV64Deps.renderMap();
+      }
+    }
 
     // PWA Update Toast & Service Worker Registration (stripped automatically in Canvas preview)
     if ("serviceWorker" in navigator) {
