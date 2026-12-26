@@ -3350,7 +3350,7 @@ to { transform: translateY(6px) rotate(6deg); } }
             </select>
             <span class="round-badge" id="play-badge">Tur 1 / 5</span>
           </div>
-          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="play-right-stack" style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
             <button type="button" class="freeplay-btn" id="btn-freeplay" aria-pressed="false" title="Açıkken süre durur ve oyun bitmeden kesintisiz devam eder">∞ Süresiz Mod</button>
             <button type="button" class="freeplay-btn fitscreen-btn" id="btn-fitscreen" aria-pressed="false" title="Oyunu tüm telefon ve tabletlerde ekrana tam sığdır">⛶ Tam Sığdır</button>
           </div>
@@ -3369,7 +3369,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.5.2</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.5.4</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3516,7 +3516,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.5.2</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.5.4</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3546,7 +3546,22 @@ to { transform: translateY(6px) rotate(6deg); } }
     </div>
   </div>
 
-  <script>
+    <div class="modal-backdrop" id="wa-call-modal" aria-hidden="true">
+    <div class="modal-box wa-modal-card">
+      <h2 class="stage-title" style="color:#15803d;margin-bottom:4px;">📞 Özel İletişim</h2>
+      <div style="font-size:13px;font-weight:700;color:#334155;">+90 532 507 89 14 • Yalnızca ağayabeleş</div>
+      <div class="wa-opt-list">
+        <a class="wa-opt-btn wa-opt-wa" id="wa-link-wa" href="https://wa.me/905325078914?text=Merhaba" target="_blank" rel="noopener noreferrer">💬 WhatsApp'tan Ulaş / Ara</a>
+        <a class="wa-opt-btn wa-opt-tel" id="wa-link-tel" href="tel:+905325078914">📱 Normal Telefonla Ara</a>
+        <a class="wa-opt-btn wa-opt-web" id="wa-link-web" href="https://meet.jit.si/AgaYabelesOzelArama" target="_blank" rel="noopener noreferrer">🌐 İnternetten Sesli Görüşme (WhatsApp'sız)</a>
+        <button type="button" class="wa-opt-btn" id="wa-copy-num" style="border:none;cursor:pointer;background:linear-gradient(180deg,#64748b,#334155);">📋 Numarayı Kopyala (+90 532 507 89 14)</button>
+      </div>
+      <p class="wa-note">Not: Tarayıcı güvenlik kuralları gereği ek sunucu (VoIP) olmadan GSM hattına doğrudan internet araması başlatılamaz. Uygulamasız internet görüşmesi için üstteki <b>Sesli Görüşme</b> bağlantısını kullanabilirsin.</p>
+      <button type="button" class="big-btn" id="wa-modal-close" style="padding:10px 22px;font-size:15px;">Kapat</button>
+    </div>
+  </div>
+
+<script>
     (function () {
 
       // --- iOS 12 / Safari 12 Polyfills ---
@@ -18330,12 +18345,27 @@ to { transform: translateY(6px) rotate(6deg); } }
       const waBtnTop = $("btn-whatsapp"), waModal = $("wa-call-modal"), waClose = $("wa-modal-close");
       if (waBtnTop && waModal) {
         waBtnTop.classList.toggle("wa-visible", isCheatMode());
-        waBtnTop.addEventListener("click", () => {
-          if (!isCheatMode()) return;
+        waBtnTop.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           sfx.tap();
           waModal.classList.add("open");
           waModal.setAttribute("aria-hidden", "false");
         });
+        const waCopy = $("wa-copy-num");
+        if (waCopy) {
+          waCopy.addEventListener("click", () => {
+            const num = "+905325078914";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(num).then(() => {
+                waCopy.textContent = "✅ Kopyalandı: +90 532 507 89 14";
+                setTimeout(() => { waCopy.textContent = "📋 Numarayı Kopyala (+90 532 507 89 14)"; }, 1800);
+              }).catch(() => { prompt("Numarayı kopyala:", num); });
+            } else {
+              prompt("Numarayı kopyala:", num);
+            }
+          });
+        }
       }
       if (waClose && waModal) {
         waClose.addEventListener("click", () => {
@@ -18410,19 +18440,6 @@ to { transform: translateY(6px) rotate(6deg); } }
   </div>
 
 
-  <div class="modal-backdrop" id="wa-call-modal" aria-hidden="true">
-    <div class="modal-box wa-modal-card">
-      <h2 class="stage-title" style="color:#15803d;margin-bottom:4px;">📞 Özel İletişim</h2>
-      <div style="font-size:13px;font-weight:700;color:#334155;">+90 532 507 89 14 • Yalnızca ağayabeleş</div>
-      <div class="wa-opt-list">
-        <a class="wa-opt-btn wa-opt-wa" href="https://wa.me/905325078914?text=Merhaba" target="_blank" rel="noopener noreferrer">💬 WhatsApp'tan Ulaş / Ara</a>
-        <a class="wa-opt-btn wa-opt-tel" href="tel:+905325078914">📱 Normal Telefonla Ara</a>
-        <a class="wa-opt-btn wa-opt-web" href="https://meet.jit.si/AgaYabelesOzelArama" target="_blank" rel="noopener noreferrer">🌐 İnternetten Sesli Görüşme (WhatsApp'sız)</a>
-      </div>
-      <p class="wa-note">Not: Tarayıcı güvenlik kuralları gereği ek sunucu (VoIP) olmadan GSM hattına doğrudan internet araması başlatılamaz. Uygulamasız internet görüşmesi için üstteki <b>Sesli Görüşme</b> bağlantısını kullanabilirsin.</p>
-      <button type="button" class="big-btn" id="wa-modal-close" style="padding:10px 22px;font-size:15px;">Kapat</button>
-    </div>
-  </div>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
