@@ -3075,6 +3075,19 @@ to { transform: translateY(6px) rotate(6deg); } }
       100% { transform: scale(1) rotate(0deg); }
     }
     .orb-bounce-3d { animation: orbBounce3d 0.45s cubic-bezier(.34,1.56,.64,1) !important; }
+
+    .wa-topbar-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #4ade80, #16a34a) !important;
+      border: 2px solid #bbf7d0 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 0 #15803d, 0 6px 14px rgba(22,163,74,0.32);
+    }
+    .wa-topbar-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .wa-topbar-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #15803d; }
   </style>
 </head>
 <body>
@@ -3098,6 +3111,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <span class="timer-hint">Süreyi Değiştir</span>
     </div>
     <div class="right-controls">
+      <a class="icon-btn wa-topbar-btn" id="btn-whatsapp" href="https://wa.me/905325078914?text=Merhaba" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp'tan Ara" title="WhatsApp'tan Ara (+90 532 507 89 14)">📞</a>
       <button class="icon-btn" id="btn-voice-cfg" aria-label="Ses Ayarları" title="Ses Ayarları">⚙️</button>
       <button class="icon-btn" id="btn-sound" aria-label="Ses" title="Ses">🔊</button>
     </div>
@@ -3230,7 +3244,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.6</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.9</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3377,7 +3391,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.4.6</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.4.9</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -15489,7 +15503,7 @@ to { transform: translateY(6px) rotate(6deg); } }
 
           const gasWrap = document.createElement("div"); gasWrap.className = "sb-btn-wrap";
           const bGas = document.createElement("button"); bGas.type = "button"; bGas.className = "sb-btn gas"; bGas.textContent = "❯"; bGas.title = "Gaz (↑ / W)";
-          const gasCap = document.createElement("span"); gasCap.className = "sb-key-cap"; gasCap.textContent = "↑ / W";
+          const gasCap = document.createElement("span"); gasCap.className = "sb-key-cap"; gasCap.textContent = "↑ / W / →";
           gasWrap.append(bGas, gasCap);
 
           oRight.append(brkWrap, gasWrap);
@@ -15651,8 +15665,8 @@ to { transform: translateY(6px) rotate(6deg); } }
             if (finished) return;
 
             const grav = 860;
-            const gasAccel = 560 + t * 24;
-            const maxVx = 510 + t * 32;
+            const gasAccel = 960 + t * 50;
+            const maxVx = 780 + t * 48;
             const anyGround = rearOn || frontOn;
 
             if (anyGround) coyote = 0.14; else coyote = Math.max(0, coyote - dt);
@@ -15671,22 +15685,26 @@ to { transform: translateY(6px) rotate(6deg); } }
             }
 
             // Acceleration / braking / wheelie torque
-            if (rearOn) {
-              if (kGas) {
-                vx = Math.min(maxVx, vx + gasAccel * dt);
-                vang -= 2.35 * dt; // subtle torque wheelie
-                if (Math.random() < 0.65) {
+            // Works on ANY wheel contact or brief coyote window so bumps never kill acceleration!
+            const wantForward = kGas || (kTR && !kBrake);
+            if (anyGround || coyote > 0) {
+              if (wantForward) {
+                const effAccel = kGas ? gasAccel : gasAccel * 0.88;
+                vx = Math.min(maxVx, vx + effAccel * dt);
+                if (kGas && rearOn && !kTR) vang -= 0.95 * dt; // gentle controlled wheelie
+                if (Math.random() < 0.72) {
                   const rx = bx - Math.cos(ang) * WHEEL_BASE, ry = by - Math.sin(ang) * WHEEL_BASE + 14;
-                  dust.push({ x: rx, y: ry, vx: -vx * 0.25 - 40 - Math.random() * 50, vy: -25 - Math.random() * 45, r: 4 + Math.random() * 5, life: 0.45, col: Math.random() < 0.4 ? "#a8a29e" : "#e2e8f0" });
+                  dust.push({ x: rx, y: ry, vx: -vx * 0.28 - 55 - Math.random() * 60, vy: -28 - Math.random() * 48, r: 4 + Math.random() * 5, life: 0.42, col: Math.random() < 0.4 ? "#a8a29e" : "#e2e8f0" });
                 }
               } else if (kBrake) {
-                vx = Math.max(-180, vx - 620 * dt);
-                vang += 1.6 * dt;
+                vx = Math.max(-220, vx - 680 * dt);
+                vang += 1.4 * dt;
               } else {
-                vx *= Math.pow(0.84, dt * 6);
+                vx *= Math.pow(0.92, dt * 6);
               }
-            } else if (frontOn && kBrake) {
-              vx = Math.max(-120, vx - 420 * dt);
+            } else if (kGas && vx < maxVx * 0.92) {
+              // Slight air-launch carry so ramps feel fast & smooth
+              vx = Math.min(maxVx, vx + 90 * dt);
             }
 
             // Balance / mid-air flip torque
@@ -15749,7 +15767,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               ang += diff * 0.36;
               vang *= 0.45;
               // Follow slope launch speed naturally
-              vx += Math.sin(target) * 210 * dt;
+              vx += Math.sin(target) * (kGas || kTR ? 110 : 210) * dt;
             } else if (newRear && !newFront && gr) {
               // Single rear wheel: natural wheelie!
               if (Math.abs(vx) > 95 && normAngle(ang - gr.slope) < -0.26) {

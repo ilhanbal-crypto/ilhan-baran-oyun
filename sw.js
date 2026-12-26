@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zeka-macerasi-v4-60';
+const CACHE_NAME = 'zeka-macerasi-v4-90';
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
