@@ -3088,6 +3088,60 @@ to { transform: translateY(6px) rotate(6deg); } }
     }
     .wa-topbar-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .wa-topbar-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #15803d; }
+
+    /* === v.5.0: TABLET / TOUCH HARDENING FOR ALL GAMES + ADMIN CALL MODAL === */
+    #screen-play canvas,
+    .arc-wrap, .arc-wrap canvas,
+    .arc-btn, .sb-btn, .sb-btn-wrap,
+    .g2048-board, .g2048-wrap,
+    .jigsaw-board, .jigsaw-piece, .jigsaw-tray,
+    .cctrl-wrap, .cw-wrap, .hg-wrap, .sud-grid, .tet-wrap {
+      touch-action: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    #screen-play canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    .wa-modal-card {
+      text-align: center;
+      max-width: 360px;
+      width: 92%;
+    }
+    .wa-opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 10px;
+    }
+    .wa-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .wa-opt-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .wa-opt-btn:active { transform: translateY(3px); }
+    .wa-opt-wa { background: linear-gradient(180deg, #4ade80, #16a34a); }
+    .wa-opt-tel { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+    .wa-opt-web { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
+    .wa-note {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #475569;
+      margin: 8px 0 12px;
+    }
   </style>
 </head>
 <body>
@@ -3111,7 +3165,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       <span class="timer-hint">Süreyi Değiştir</span>
     </div>
     <div class="right-controls">
-      <a class="icon-btn wa-topbar-btn" id="btn-whatsapp" href="https://wa.me/905325078914?text=Merhaba" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp'tan Ara" title="WhatsApp'tan Ara (+90 532 507 89 14)">📞</a>
+      <button type="button" class="icon-btn wa-topbar-btn" id="btn-whatsapp" style="display:none;" aria-label="Özel Arama" title="Özel Arama (+90 532 507 89 14)">📞</button>
       <button class="icon-btn" id="btn-voice-cfg" aria-label="Ses Ayarları" title="Ses Ayarları">⚙️</button>
       <button class="icon-btn" id="btn-sound" aria-label="Ses" title="Ses">🔊</button>
     </div>
@@ -3244,7 +3298,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.4.9</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.5.0</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3391,7 +3445,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.4.9</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.5.0</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3777,7 +3831,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       function getKidName() {
         return (state.kidName || "").trim();
       }
-      const CHEAT_CODE = "ağayaherşeybeleş";
+      const CHEAT_CODE = "ağayabeleş";
       function isCheatMode() {
         return getKidName().toLocaleLowerCase("tr-TR") === CHEAT_CODE;
       }
@@ -17672,6 +17726,8 @@ to { transform: translateY(6px) rotate(6deg); } }
         if (pma) pma.innerHTML = avatarHTML;
         const rmBtn = $("btn-remove-photo");
         if (rmBtn) rmBtn.style.display = state.kidPhoto ? "inline-flex" : "none";
+        const waBtn = $("btn-whatsapp");
+        if (waBtn) waBtn.style.display = isCheatMode() ? "inline-flex" : "none";
         
 
         const titleEl = $("hero-title");
@@ -18170,6 +18226,37 @@ to { transform: translateY(6px) rotate(6deg); } }
         });
       })();
 
+
+      // === v.5.0: Admin-only Call Modal & Tablet Long-Press Guard ===
+      const waBtnTop = $("btn-whatsapp"), waModal = $("wa-call-modal"), waClose = $("wa-modal-close");
+      if (waBtnTop && waModal) {
+        waBtnTop.style.display = isCheatMode() ? "inline-flex" : "none";
+        waBtnTop.addEventListener("click", () => {
+          if (!isCheatMode()) return;
+          sfx.tap();
+          waModal.classList.add("open");
+          waModal.setAttribute("aria-hidden", "false");
+        });
+      }
+      if (waClose && waModal) {
+        waClose.addEventListener("click", () => {
+          waModal.classList.remove("open");
+          waModal.setAttribute("aria-hidden", "true");
+        });
+        waModal.addEventListener("click", (e) => {
+          if (e.target === waModal) {
+            waModal.classList.remove("open");
+            waModal.setAttribute("aria-hidden", "true");
+          }
+        });
+      }
+      // Prevent tablet long-press context menu while holding game controls/canvases
+      document.addEventListener("contextmenu", (e) => {
+        if (e.target && e.target.closest && e.target.closest("#screen-play canvas, .arc-btn, .sb-btn, .arc-wrap, .jigsaw-piece, .g2048-board")) {
+          e.preventDefault();
+        }
+      });
+
       updateHUD(); renderMap();
     })();
   
@@ -18188,6 +18275,20 @@ to { transform: translateY(6px) rotate(6deg); } }
     </div>
   </div>
 
+
+  <div class="modal-backdrop" id="wa-call-modal" aria-hidden="true">
+    <div class="modal-box wa-modal-card">
+      <h2 class="stage-title" style="color:#15803d;margin-bottom:4px;">📞 Özel İletişim</h2>
+      <div style="font-size:13px;font-weight:700;color:#334155;">+90 532 507 89 14 • Yalnızca ağayabeleş</div>
+      <div class="wa-opt-list">
+        <a class="wa-opt-btn wa-opt-wa" href="https://wa.me/905325078914?text=Merhaba" target="_blank" rel="noopener noreferrer">💬 WhatsApp'tan Ulaş / Ara</a>
+        <a class="wa-opt-btn wa-opt-tel" href="tel:+905325078914">📱 Normal Telefonla Ara</a>
+        <a class="wa-opt-btn wa-opt-web" href="https://meet.jit.si/AgaYabelesOzelArama" target="_blank" rel="noopener noreferrer">🌐 İnternetten Sesli Görüşme (WhatsApp'sız)</a>
+      </div>
+      <p class="wa-note">Not: Tarayıcı güvenlik kuralları gereği ek sunucu (VoIP) olmadan GSM hattına doğrudan internet araması başlatılamaz. Uygulamasız internet görüşmesi için üstteki <b>Sesli Görüşme</b> bağlantısını kullanabilirsin.</p>
+      <button type="button" class="big-btn" id="wa-modal-close" style="padding:10px 22px;font-size:15px;">Kapat</button>
+    </div>
+  </div>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
