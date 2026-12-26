@@ -200,6 +200,10 @@
     .map-node.tile-red    { background: #fee2e2; border-color: #f87171; box-shadow: 0 6px 0 #b91c1c; }
     .map-node.tile-indigo { background: #e0e7ff; border-color: #818cf8; box-shadow: 0 6px 0 #4338ca; }
     .map-node.tile-pink   { background: #fce7f3; border-color: #f472b6; box-shadow: 0 6px 0 #be185d; }
+    .map-node.tile-amber  { background: #fef3c7; border-color: #fbbf24; box-shadow: 0 6px 0 #b45309; }
+    .map-node.tile-blue   { background: #dbeafe; border-color: #60a5fa; box-shadow: 0 6px 0 #1d4ed8; }
+    .map-node.tile-cyan   { background: #cffafe; border-color: #22d3ee; box-shadow: 0 6px 0 #0e7490; }
+    .map-node.tile-green  { background: #dcfce7; border-color: #4ade80; box-shadow: 0 6px 0 #15803d; }
     .map-node.done { border-color: #22c55e; box-shadow: 0 6px 0 #15803d; }
 
     .node-badge {
@@ -3190,6 +3194,97 @@ to { transform: translateY(6px) rotate(6deg); } }
     #screen-home .hero-card-3d {
       transition: background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease !important;
     }
+  
+    /* === v6.4: Daily 3, Favorites, Streak, Accessories, Parent Report, PWA Update Toast === */
+    .map-smart-bar { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+    .map-daily-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.94), rgba(254,249,195,0.88));
+      border: 2.5px solid #fbbf24; border-radius: 22px; padding: 10px 12px;
+      box-shadow: 0 5px 0 rgba(217,119,6,0.22), 0 10px 20px rgba(15,23,42,0.08);
+    }
+    body.theme-girl .map-daily-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,218,227,0.90));
+      border-color: #ff779e; box-shadow: 0 5px 0 rgba(239,48,104,0.22);
+    }
+    .map-daily-title { font-size: 14px; font-weight: 900; color: #92400e; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    body.theme-girl .map-daily-title { color: #9d174d; }
+    .map-daily-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .map-daily-grid { grid-template-columns: 1fr; } }
+    .daily-pick-btn {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 16px;
+      background: #ffffff; border: 2px solid #e2e8f0; cursor: pointer; text-align: left;
+      font-weight: 800; font-size: 13px; color: #1e293b;
+      box-shadow: 0 3px 0 rgba(15,23,42,0.10); transition: transform 0.12s ease;
+    }
+    .daily-pick-btn:active { transform: translateY(2px); }
+    .daily-pick-ico { font-size: 24px; line-height: 1; flex-shrink: 0; }
+    .daily-pick-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .map-fav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .fav-tab-btn {
+      border: 2px solid #cbd5e1; background: #fff; color: #334155; font-weight: 900; font-size: 13px;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 3px 0 rgba(15,23,42,0.10);
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .fav-tab-btn.active { background: #ef4444; color: #fff; border-color: #b91c1c; box-shadow: 0 3px 0 #991b1b; }
+    .fav-tab-btn[data-favtab="all"].active { background: #0284c7; border-color: #0369a1; box-shadow: 0 3px 0 #075985; }
+    body.theme-girl .fav-tab-btn[data-favtab="all"].active { background: #ef3068; border-color: #b81d52; box-shadow: 0 3px 0 #9d174d; }
+    .map-node { position: relative; }
+    .node-fav-btn {
+      position: absolute; top: 7px; right: 7px; z-index: 4;
+      width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.88); font-size: 15px; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.16); transition: transform 0.12s ease;
+      padding: 0;
+    }
+    .node-fav-btn:active { transform: scale(0.88); }
+    .streak-pill-home {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 12px; border-radius: 999px; font-weight: 900; font-size: 13px;
+      background: #fef3c7; color: #b45309; border: 2px solid #fbbf24;
+      box-shadow: 0 3px 0 rgba(180,83,9,0.22);
+    }
+    .avatar-acc-badge {
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 38px; line-height: 1; z-index: 5; pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(15,23,42,0.25));
+      transition: transform 0.2s ease;
+    }
+    .acc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    @media (max-width: 440px) { .acc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .acc-item {
+      border: 2.5px solid #cbd5e1; border-radius: 18px; padding: 10px 6px; background: #fff;
+      cursor: pointer; text-align: center; font-weight: 800; font-size: 12px; color: #1e293b;
+      box-shadow: 0 3px 0 rgba(15,23,42,0.10); transition: transform 0.12s ease;
+    }
+    .acc-item.selected { border-color: #16a34a; background: #dcfce7; box-shadow: 0 3px 0 #15803d; }
+    .acc-item.locked { opacity: 0.55; background: #f1f5f9; }
+    .acc-item .acc-ico { font-size: 30px; display: block; margin-bottom: 4px; }
+    .pr-stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+    .pr-stat-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 6px; text-align: center; }
+    .pr-stat-val { font-size: 22px; font-weight: 900; color: #0f172a; }
+    .pr-stat-lbl { font-size: 11px; font-weight: 800; color: #64748b; }
+    .pr-cat-row { margin-bottom: 8px; text-align: left; }
+    .pr-cat-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; color: #334155; margin-bottom: 3px; }
+    .pr-cat-track { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .pr-cat-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .pwa-update-toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10050;
+      display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px;
+      background: #0f172a; color: #ffffff; font-weight: 800; font-size: 13px;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.38); border: 2px solid #38bdf8;
+      max-width: calc(100vw - 24px);
+    }
+    .pwa-update-toast.show { display: inline-flex; }
+    .pwa-update-btn {
+      border: none; background: #38bdf8; color: #0f172a; font-weight: 900; font-size: 12px;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .pwa-dismiss-btn {
+      border: none; background: transparent; color: #94a3b8; font-weight: 900; font-size: 16px;
+      cursor: pointer; padding: 0 4px; line-height: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -3249,6 +3344,7 @@ to { transform: translateY(6px) rotate(6deg); } }
           <span class="mascot-orb-3d mascot-left" aria-hidden="true"><i class="m-glyph">🦖</i></span>
           <div class="hero-avatar-3d-wrap">
             <div class="hero-avatar-orbit" aria-hidden="true"></div>
+            <span class="avatar-acc-badge" id="avatar-accessory-badge" aria-hidden="true"></span>
             <div class="hero-avatar-ring clickable-avatar" id="hero-avatar-btn" title="Fotoğraf eklemek veya değiştirmek için dokun">
               <div id="hero-avatar-inner" style="width:100%;height:100%;"></div>
               <span class="avatar-cam-badge" aria-hidden="true">📷</span>
@@ -3267,6 +3363,8 @@ to { transform: translateY(6px) rotate(6deg); } }
             <button type="button" class="photo-chip-btn" id="btn-upload-photo">📁 Fotoğraf Yükle</button>
             
             <button type="button" class="photo-chip-btn danger" id="btn-remove-photo" style="display:none;">🗑️ Kaldır</button>
+            <button type="button" class="photo-chip-btn" id="btn-open-accessories">✨ Aksesuar</button>
+            <span class="streak-pill-home" id="home-streak-pill" title="Günlük oynama serisi">🔥 1 Gün</span>
           </div>
           <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
           <input type="file" id="photo-cam-fallback" accept="image/*" capture="user" style="display:none;" />
@@ -3312,6 +3410,16 @@ to { transform: translateY(6px) rotate(6deg); } }
         <h2 class="stage-title">Macera Haritası (55 Oyun)</h2>
         <input type="search" class="map-search" id="map-search" placeholder="🔎 Oyun ara... (örn: labirent, sayı, trafik)" />
         <div class="map-age-banner" id="map-age-banner" style="display:none;"></div>
+        <div class="map-smart-bar" id="map-smart-bar">
+          <div class="map-daily-box" id="map-daily-box">
+            <div class="map-daily-title"><span>🌟 Günün 3 Oyunu</span><span id="map-daily-hint" style="font-size:12px;opacity:.8;">Yaş aralığına özel seçildi</span></div>
+            <div class="map-daily-grid" id="map-daily-grid"></div>
+          </div>
+          <div class="map-fav-tabs">
+            <button type="button" class="fav-tab-btn active" data-favtab="all" id="fav-tab-all">🎮 Tümü</button>
+            <button type="button" class="fav-tab-btn" data-favtab="fav" id="fav-tab-fav">❤️ Favorilerim (0)</button>
+          </div>
+        </div>
         <div class="map-grid" id="map-grid"></div>
       </div>
     </section>
@@ -3349,7 +3457,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   </main>
 
   <footer class="app-footer">
-    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.6.0</button>
+    <button type="button" class="footer-credit-link" id="btn-open-about" aria-label="Uygulama hakkında bilgi">i.b.bal-2026-v.6.4</button>
   </footer>
 
   <!-- Sticker Modal -->
@@ -3408,6 +3516,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         <input type="file" id="rec-file-input" accept="audio/*" style="display:none;" />
       </div>
       <div style="margin-top:14px;">
+        <button class="big-btn small" type="button" id="btn-open-parent-report" style="background:linear-gradient(180deg,#0ea5e9,#0284c7);margin-right:8px;">📊 Ebeveyn Özeti</button>
         <button class="big-btn small" type="button" id="btn-close-voice">TAMAM</button>
       </div>
     </div>
@@ -3496,7 +3605,7 @@ to { transform: translateY(6px) rotate(6deg); } }
   <!-- About İlhan Baran Modal -->
   <div class="modal-backdrop" id="about-modal">
     <div class="modal-box about-modal-box">
-      <span class="about-ver-tag">i.b.bal-2026-v.6.0</span>
+      <span class="about-ver-tag">i.b.bal-2026-v.6.4</span>
       <div class="win-gif-frame" style="margin-top:4px;">
         <img src="tebrik.gif" alt="İlhan Baran" />
       </div>
@@ -3526,7 +3635,41 @@ to { transform: translateY(6px) rotate(6deg); } }
     </div>
   </div>
 
-    <div class="modal-backdrop" id="wa-call-modal" aria-hidden="true">
+    
+  <div class="modal-backdrop" id="accessory-modal">
+    <div class="modal-box" style="max-width:460px;">
+      <h2 class="stage-title" style="margin-bottom:4px;">✨ Avatar Aksesuarları</h2>
+      <div class="subtitle" id="acc-stars-info" style="font-size:14px;">Yıldızlarınla yeni şapka, taç ve rozetler aç!</div>
+      <div class="acc-grid" id="acc-grid"></div>
+      <button type="button" class="big-btn small" id="acc-close">Tamam</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="parent-report-modal">
+    <div class="modal-box" style="max-width:480px;">
+      <h2 class="stage-title" style="margin-bottom:4px;">📊 Ebeveyn Gelişim Özeti</h2>
+      <div class="subtitle" id="pr-date-lbl" style="font-size:13px;">Bugünkü aktivite özeti</div>
+      <div class="pr-stat-row">
+        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-mins">0 dk</div><div class="pr-stat-lbl">Bugünkü Süre</div></div>
+        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-plays">0</div><div class="pr-stat-lbl">Oyun Sayısı</div></div>
+        <div class="pr-stat-box"><div class="pr-stat-val" id="pr-streak">🔥 1</div><div class="pr-stat-lbl">Günlük Seri</div></div>
+      </div>
+      <div style="font-size:13px;font-weight:900;color:#334155;margin-bottom:8px;text-align:left;" id="pr-stars-total">Toplam Yıldız: 0 / 165</div>
+      <div id="pr-cat-bars" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="big-btn small orange" id="pr-reset-btn">Bugünü Sıfırla</button>
+        <button type="button" class="big-btn small" id="pr-close-btn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pwa-update-toast" id="pwa-update-toast" role="status" aria-live="polite">
+    <span>✨ Yeni sürüm hazır!</span>
+    <button type="button" class="pwa-update-btn" id="pwa-update-reload">Yenile</button>
+    <button type="button" class="pwa-dismiss-btn" id="pwa-update-dismiss" aria-label="Kapat">×</button>
+  </div>
+
+  <div class="modal-backdrop" id="wa-call-modal" aria-hidden="true">
     <div class="modal-box wa-modal-card">
       <h2 class="stage-title" style="color:#15803d;margin-bottom:4px;">📞 Özel İletişim</h2>
       <div style="font-size:13px;font-weight:700;color:#334155;">+90 532 507 89 14 • Yalnızca ağayabeleş</div>
@@ -4369,6 +4512,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         GAMES.forEach((g,idx) => {
           if (!q && !gameMatchesAge(g)) return;
           if (q && !(g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q))) return;
+          if (typeof window.__ibFavFilter === "function" && !window.__ibFavFilter(g.id)) return;
           const earned = Math.max(0, ...state.stars[idx]);
           const isDriveLock = (g.id === "drive3d" && !driveOpen);
           const isMarioLock = (g.id === "mario" && !marioOpen);
@@ -4408,6 +4552,7 @@ to { transform: translateY(6px) rotate(6deg); } }
               </div>`;
             btn.addEventListener("click", () => { sfx.tap(); startGame(g.id, t, false); });
           }
+          if (!isLocked && typeof window.__ibAttachFavBtn === "function") window.__ibAttachFavBtn(btn, g.id);
           grid.appendChild(btn);
         });
       }
@@ -4540,6 +4685,7 @@ to { transform: translateY(6px) rotate(6deg); } }
       }
 
       function startGame(gameId, tier, endless) {
+        if (typeof window.__ibTrackPlay === "function") window.__ibTrackPlay(gameId);
         if (gameId === "mario" && !isMarioUnlocked()) { openMarioLockModal(); return; }
         state.curGame = gameId; state.curTier = tier; state.tier = tier; state.endless = Boolean(endless);
         if (state._keepEndlessLv) {
@@ -18294,9 +18440,9 @@ to { transform: translateY(6px) rotate(6deg); } }
         const BOY_PALETTE  = ["#cbeaff", "#b6dafa", "#99c4ee", "#74acdb", "#4b93cd"];
         const GIRL_PALETTE = ["#ffdae3", "#fdc6d7", "#fcc7d7", "#fdacc3", "#ff779e", "#ef3068"];
         const lerp = (a, b, k) => Math.round(a + (b - a) * k);
-        const lerpHex = (c1, c2, k) => {
+        const lerpHex = (c1, c2, k, a = 0.24) => {
           const p = (h, i) => parseInt(h.slice(i, i + 2), 16);
-          return `rgb(${lerp(p(c1,1),p(c2,1),k)}, ${lerp(p(c1,3),p(c2,3),k)}, ${lerp(p(c1,5),p(c2,5),k)})`;
+          return `rgba(${lerp(p(c1,1),p(c2,1),k)}, ${lerp(p(c1,3),p(c2,3),k)}, ${lerp(p(c1,5),p(c2,5),k)}, ${a})`;
         };
         const samplePalette = (pal, t) => {
           const clamped = Math.max(0, Math.min(1, t));
@@ -18317,9 +18463,11 @@ to { transform: translateY(6px) rotate(6deg); } }
         const isDarkSurface = isGirl ? ageNorm > 0.72 : ageNorm > 0.78;
         if (cardEl) {
           cardEl.style.setProperty("background", `linear-gradient(170deg, ${cTop} 0%, ${cBot} 100%)`, "important");
+          cardEl.style.setProperty("backdrop-filter", "blur(6px)", "important");
+          cardEl.style.setProperty("-webkit-backdrop-filter", "blur(6px)", "important");
           cardEl.style.setProperty("border-color", isGirl
-            ? (isDarkSurface ? "rgba(255,218,227,0.9)" : "rgba(253,172,195,0.85)")
-            : (isDarkSurface ? "rgba(182,218,250,0.9)" : "rgba(153,196,238,0.85)"), "important");
+            ? (isDarkSurface ? "rgba(255,218,227,0.36)" : "rgba(253,172,195,0.32)")
+            : (isDarkSurface ? "rgba(182,218,250,0.36)" : "rgba(153,196,238,0.32)"), "important");
         }
         if (heroTitle) {
           heroTitle.style.color = isDarkSurface ? "#ffffff" : (isGirl ? "#be185d" : "#0c4a6e");
@@ -18439,7 +18587,7 @@ to { transform: translateY(6px) rotate(6deg); } }
         });
       }
 
-      updateHUD(); renderMap();
+      updateHUD(); renderMap(); if (typeof window.__ibV64Init === 'function') window.__ibV64Init({ GAMES, gameMatchesAge, isDriveUnlocked, isMarioUnlocked, startGame, getUniqueGameStars, sfx, renderMap });
     })();
   
     </script>
@@ -18457,6 +18605,299 @@ to { transform: translateY(6px) rotate(6deg); } }
     </div>
   </div>
 
+
+
+  <script>
+  (function(){
+    const FAV_KEY = "ib_fav_games_v1";
+    const ACC_KEY = "ib_avatar_acc_v1";
+    const STREAK_KEY = "ib_streak_v1";
+    const STATS_KEY = "ib_parent_stats_v1";
+
+    const ACCESSORIES = [
+      { id: "none",   ico: "—",  name: "Yok",       req: 0 },
+      { id: "cap",    ico: "🧢", name: "Şapka",     req: 0 },
+      { id: "glass",  ico: "😎", name: "Gözlük",    req: 5 },
+      { id: "crown",  ico: "👑", name: "Taç",       req: 12 },
+      { id: "bow",    ico: "🎀", name: "Fiyonk",    req: 18 },
+      { id: "phones", ico: "🎧", name: "Kulaklık",  req: 25 },
+      { id: "wizard", ico: "🧙", name: "Büyücü",    req: 35 },
+      { id: "rocket", ico: "🚀", name: "Astronot",  req: 50 }
+    ];
+
+    const CAT_COLORS = {
+      "Matematik": "#0284c7",
+      "Mantık & Zeka": "#7c3aed",
+      "Hafıza & Dikkat": "#0d9488",
+      "Dil & Elif-Bâ": "#db2777",
+      "Yaratıcılık": "#ea580c",
+      "Aksiyon & Spor": "#16a34a"
+    };
+
+    const todayStr = () => {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    };
+    const loadJSON = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e){ return def; } };
+    const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+
+    let favs = new Set(loadJSON(FAV_KEY, []));
+    let favMode = "all";
+    let api = null;
+
+    function classifyGame(g) {
+      const s = ((g && g.id) + " " + (g && g.name)).toLowerCase();
+      if (/math|count|num|2048|sayı|toplam|çıkar|çarp|kesir/.test(s)) return "Matematik";
+      if (/elif|eng|word|harf|ingilizce|masal|stories/.test(s)) return "Dil & Elif-Bâ";
+      if (/mem|hafıza|eşleştir|fark|dikkat|shadow|gölge/.test(s)) return "Hafıza & Dikkat";
+      if (/draw|paint|piano|music|magic|cube|çiz|piyano|boya/.test(s)) return "Yaratıcılık";
+      if (/drive|mario|snake|stunt|hole|bubble|run|race|war|yarış|yılan|motor|balon|ordu|savaş/.test(s)) return "Aksiyon & Spor";
+      return "Mantık & Zeka";
+    }
+
+    function updateStreak() {
+      const t = todayStr();
+      const st = loadJSON(STREAK_KEY, { count: 0, lastDate: "" });
+      if (st.lastDate !== t) {
+        const y = new Date(); y.setDate(y.getDate() - 1);
+        const yStr = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+        st.count = (st.lastDate === yStr) ? (st.count + 1) : 1;
+        st.lastDate = t;
+        saveJSON(STREAK_KEY, st);
+      }
+      const pill = document.getElementById("home-streak-pill");
+      if (pill) pill.textContent = "🔥 " + st.count + " Gün";
+      return st.count;
+    }
+
+    function getTodayStats() {
+      const t = todayStr();
+      let st = loadJSON(STATS_KEY, { date: t, seconds: 0, plays: 0, byCat: {} });
+      if (st.date !== t) st = { date: t, seconds: 0, plays: 0, byCat: {} };
+      return st;
+    }
+
+    window.__ibTrackPlay = function(gameId) {
+      if (!api) return;
+      const g = api.GAMES.find(x => x.id === gameId);
+      const st = getTodayStats();
+      st.plays += 1;
+      const cat = classifyGame(g);
+      st.byCat[cat] = (st.byCat[cat] || 0) + 1;
+      saveJSON(STATS_KEY, st);
+    };
+
+    // Track active play seconds every 5s when #screen-play is visible
+    setInterval(() => {
+      const sp = document.getElementById("screen-play");
+      if (sp && sp.classList.contains("active") && !document.hidden) {
+        const st = getTodayStats();
+        st.seconds += 5;
+        saveJSON(STATS_KEY, st);
+      }
+    }, 5000);
+
+    function syncFavTabs() {
+      const fAll = document.getElementById("fav-tab-all");
+      const fFav = document.getElementById("fav-tab-fav");
+      if (fAll) fAll.classList.toggle("active", favMode === "all");
+      if (fFav) {
+        fFav.classList.toggle("active", favMode === "fav");
+        fFav.textContent = "❤️ Favorilerim (" + favs.size + ")";
+      }
+    }
+
+    window.__ibFavFilter = function(gameId) {
+      return favMode === "all" || favs.has(gameId);
+    };
+
+    window.__ibAttachFavBtn = function(cardEl, gameId) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "node-fav-btn";
+      const renderHeart = () => {
+        const on = favs.has(gameId);
+        btn.textContent = on ? "❤️" : "🤍";
+        btn.title = on ? "Favorilerden çıkar" : "Favorilere ekle";
+      };
+      renderHeart();
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (favs.has(gameId)) favs.delete(gameId); else favs.add(gameId);
+        saveJSON(FAV_KEY, Array.from(favs));
+        renderHeart();
+        syncFavTabs();
+        if (api && api.sfx && api.sfx.tap) api.sfx.tap();
+        if (favMode === "fav" && api && api.renderMap) api.renderMap();
+      });
+      cardEl.appendChild(btn);
+    };
+
+    function renderDailyPicks() {
+      const grid = document.getElementById("map-daily-grid");
+      if (!grid || !api) return;
+      grid.innerHTML = "";
+      const eligible = api.GAMES.filter(g => {
+        if (g.id === "drive3d" && !api.isDriveUnlocked()) return false;
+        if (g.id === "mario" && !api.isMarioUnlocked()) return false;
+        return api.gameMatchesAge(g);
+      });
+      if (!eligible.length) return;
+      const seedStr = todayStr().replace(/-/g, "");
+      let seed = parseInt(seedStr, 10) || 1;
+      const picks = [];
+      const pool = eligible.slice();
+      while (picks.length < Math.min(3, pool.length)) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const idx = seed % pool.length;
+        picks.push(pool.splice(idx, 1)[0]);
+      }
+      picks.forEach(g => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "daily-pick-btn";
+        b.innerHTML = `<span class="daily-pick-ico">${g.icon === "IMG" ? "🌀" : g.icon}</span><span class="daily-pick-txt">${g.name}</span>`;
+        b.addEventListener("click", () => {
+          if (api.sfx && api.sfx.tap) api.sfx.tap();
+          api.startGame(g.id, 1, false);
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    function applyAccessoryBadge() {
+      const cur = localStorage.getItem(ACC_KEY) || "none";
+      const item = ACCESSORIES.find(a => a.id === cur) || ACCESSORIES[0];
+      const badge = document.getElementById("avatar-accessory-badge");
+      if (badge) badge.textContent = item.id === "none" ? "" : item.ico;
+    }
+
+    function openAccessoryModal() {
+      const stars = api ? api.getUniqueGameStars() : 0;
+      const cur = localStorage.getItem(ACC_KEY) || "none";
+      const info = document.getElementById("acc-stars-info");
+      if (info) info.textContent = "Toplam Yıldızın: ⭐ " + stars + " • Yeni aksesuarları aç ve tak!";
+      const grid = document.getElementById("acc-grid");
+      if (grid) {
+        grid.innerHTML = "";
+        ACCESSORIES.forEach(a => {
+          const unlocked = stars >= a.req;
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = "acc-item" + (cur === a.id ? " selected" : "") + (!unlocked ? " locked" : "");
+          el.innerHTML = `<span class="acc-ico">${a.ico}</span><div>${a.name}</div><div style="font-size:10px;opacity:.75;">${unlocked ? (cur === a.id ? "Takılı" : "Açık") : "🔒 " + a.req + " ⭐"}</div>`;
+          el.addEventListener("click", () => {
+            if (!unlocked) return;
+            try { localStorage.setItem(ACC_KEY, a.id); } catch(e){}
+            applyAccessoryBadge();
+            if (api && api.sfx && api.sfx.tap) api.sfx.tap();
+            openAccessoryModal();
+          });
+          grid.appendChild(el);
+        });
+      }
+      const m = document.getElementById("accessory-modal");
+      if (m) m.classList.add("open");
+    }
+
+    function showParentReport() {
+      const st = getTodayStats();
+      const streak = updateStreak();
+      const stars = api ? api.getUniqueGameStars() : 0;
+      const mins = Math.max(0, Math.round(st.seconds / 60));
+      const dEl = document.getElementById("pr-date-lbl");
+      if (dEl) dEl.textContent = "Tarih: " + st.date + " • Bugünkü aktivite özeti";
+      const mEl = document.getElementById("pr-mins");
+      if (mEl) mEl.textContent = mins + " dk";
+      const pEl = document.getElementById("pr-plays");
+      if (pEl) pEl.textContent = String(st.plays);
+      const sEl = document.getElementById("pr-streak");
+      if (sEl) sEl.textContent = "🔥 " + streak;
+      const stEl = document.getElementById("pr-stars-total");
+      if (stEl) stEl.textContent = "Toplam Benzersiz Yıldız: ⭐ " + stars + " / 165";
+      const bars = document.getElementById("pr-cat-bars");
+      if (bars) {
+        bars.innerHTML = "";
+        const maxV = Math.max(1, ...Object.values(st.byCat));
+        Object.keys(CAT_COLORS).forEach(cat => {
+          const val = st.byCat[cat] || 0;
+          const pct = Math.round((val / maxV) * 100);
+          const row = document.createElement("div");
+          row.className = "pr-cat-row";
+          row.innerHTML = `<div class="pr-cat-head"><span>${cat}</span><span>${val} oyun</span></div><div class="pr-cat-track"><div class="pr-cat-fill" style="width:${pct}%;background:${CAT_COLORS[cat]};"></div></div>`;
+          bars.appendChild(row);
+        });
+      }
+      const m = document.getElementById("parent-report-modal");
+      if (m) m.classList.add("open");
+    }
+
+    window.__ibV64Init = function(deps) {
+      api = deps;
+      updateStreak();
+      applyAccessoryBadge();
+      syncFavTabs();
+      renderDailyPicks();
+
+      const fAll = document.getElementById("fav-tab-all");
+      const fFav = document.getElementById("fav-tab-fav");
+      if (fAll) fAll.onclick = () => { favMode = "all"; syncFavTabs(); api.renderMap(); };
+      if (fFav) fFav.onclick = () => { favMode = "fav"; syncFavTabs(); api.renderMap(); };
+
+      const accBtn = document.getElementById("btn-open-accessories");
+      if (accBtn) accBtn.onclick = openAccessoryModal;
+      const accClose = document.getElementById("acc-close");
+      if (accClose) accClose.onclick = () => document.getElementById("accessory-modal").classList.remove("open");
+
+      const prBtn = document.getElementById("btn-open-parent-report");
+      if (prBtn) prBtn.onclick = () => {
+        const vm = document.getElementById("voice-modal");
+        if (vm) vm.classList.remove("open");
+        const a = 3 + Math.floor(Math.random() * 6);
+        const b = 3 + Math.floor(Math.random() * 6);
+        const ans = window.prompt("Ebeveyn doğrulaması: " + a + " × " + b + " = ?");
+        if (ans !== null && Number(ans.trim()) === a * b) showParentReport();
+      };
+      const prClose = document.getElementById("pr-close-btn");
+      if (prClose) prClose.onclick = () => document.getElementById("parent-report-modal").classList.remove("open");
+      const prReset = document.getElementById("pr-reset-btn");
+      if (prReset) prReset.onclick = () => {
+        saveJSON(STATS_KEY, { date: todayStr(), seconds: 0, plays: 0, byCat: {} });
+        showParentReport();
+      };
+
+      document.querySelectorAll(".age-preset-btn, #age-min-inp, #age-max-inp").forEach(el => {
+        el.addEventListener("change", () => setTimeout(renderDailyPicks, 60));
+        el.addEventListener("click", () => setTimeout(renderDailyPicks, 60));
+      });
+    };
+
+    // PWA Update Toast & Service Worker Registration (stripped automatically in Canvas preview)
+    if ("serviceWorker" in navigator) {
+      const showToast = () => {
+        const t = document.getElementById("pwa-update-toast");
+        if (t) t.classList.add("show");
+      };
+      const rl = document.getElementById("pwa-update-reload");
+      if (rl) rl.onclick = () => location.reload();
+      const dm = document.getElementById("pwa-update-dismiss");
+      if (dm) dm.onclick = () => document.getElementById("pwa-update-toast").classList.remove("show");
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then(reg => {
+          if (reg.waiting && navigator.serviceWorker.controller) showToast();
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", () => {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) showToast();
+            });
+          });
+        }).catch(() => {});
+      });
+    }
+  })();
+  </script>
 
 </body>
 </html>
